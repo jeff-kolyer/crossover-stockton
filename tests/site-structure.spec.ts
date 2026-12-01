@@ -104,6 +104,9 @@ test('homepage links to Animal Services Explorer and CSV dataset is accessible',
   await page.getByRole('button', { name: 'Field records' }).click();
   await expect(page.locator('main')).toContainText('7,183');
 
+  await page.getByRole('button', { name: 'Investigations' }).click();
+  await expect(page.locator('main')).toContainText('Identifying sterilized animals');
+
   await page.getByRole('button', { name: 'Sources' }).click();
   const csvLink = page.getByRole('link', { name: /Download redacted field-call dataset/i });
   await expect(csvLink).toBeVisible();
