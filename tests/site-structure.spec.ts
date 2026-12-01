@@ -93,15 +93,16 @@ test('homepage links to Animal Services Explorer and CSV dataset is accessible',
   await expect(page.getByRole('heading', { name: 'Understanding the animal care gap' })).toBeVisible();
   const exploreLink = page.getByRole('link', { name: 'Explore the data' });
   await expect(exploreLink).toHaveAttribute('href', '/explore/animal-care/');
+  await expect(exploreLink).toHaveAttribute('target', '_blank');
 
   await page.goto('/explore/animal-care/');
-  await expect(page.locator('header .brand')).toContainText('Animal Services Explorer');
-  await expect(page.locator('header .brand')).toContainText('Stockton, CA');
-  await expect(page.getByRole('link', { name: /Back to Crossover/i })).toHaveAttribute('href', '/');
+  await expect(page.locator('header .brand-link')).toContainText('crossover');
+  await expect(page.locator('header .brand-link')).toHaveAttribute('href', '/');
+  await expect(page.locator('header')).toContainText('Stockton, CA');
+  await expect(page.locator('header')).toContainText('Animal Services Data Explorer');
+  await expect(page.locator('header')).toContainText('Understanding the lives of animals through public records.');
   await page.getByRole('button', { name: 'Field records' }).click();
   await expect(page.locator('main')).toContainText('7,183');
-  await page.locator('header .brand-link').click();
-  await expect(page.getByRole('button', { name: 'Overview' })).toHaveClass(/active/);
 
   await page.getByRole('button', { name: 'Sources' }).click();
   const csvLink = page.getByRole('link', { name: /Download redacted field-call dataset/i });
