@@ -240,10 +240,12 @@ function detailPath(p) {
 }
 function detailTask(t) {
   const pp = related(t.id), rr = t.basis.map(id => records.get(id)).filter(Boolean);
+  const href = t.url && /^\/(?!\/)/.test(t.url) ? t.url : cleanURL(t.url);
   return panelTop('Task · ' + t.id, t.title, typeNames[t.type] || displayKind(t.type)) +
     '<div class="task-editor"><div><label for="task-state">Task status</label><small>Changes are saved in this browser.</small></div>' + selectBox('task-state', 'Task status', Object.entries(statuses), t.status) + '</div>' +
     (t.summary ? block('Context', para(t.summary)) : '') + (t.instructions ? block('What to do', para(t.instructions)) : '') +
-    (t.started ? facts([['Started', prettyDate(t.started)]]) : '') +
+    (href ? '<p><a class="btn source-btn" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(t.urlLabel || 'Open resource') + '</a></p>' : '') +
+    (t.started || t.completed ? facts([['Started', t.started ? prettyDate(t.started) : ''], ['Completed', t.completed ? prettyDate(t.completed) : '']]) : '') +
     (pp.length ? block('Linked pathways', '<div class="inset-list">' + join(pp.map(p => miniPath(p))) + '</div>') : '') +
     (rr.length ? block('Supporting evidence', '<div class="inset-list">' + join(rr.map(r => recordRow(r, true))) + '</div>') : '') +
     (records.has(t.id) ? inLink(child('r', t.id), 'Open task record', 'text-link') : '');

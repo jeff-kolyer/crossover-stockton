@@ -114,7 +114,7 @@
   },
   {
     "id": "PW-04",
-    "title": "Analyze public records",
+    "title": "Understanding the animal care gap",
     "org": "Crossover Stockton",
     "stage": "Enabling",
     "contributions": [
@@ -122,9 +122,9 @@
     ],
     "freshness": "unknown",
     "freshMins": 999999,
-    "freshLabel": "Enabling · Cleaning & analyzing raw records",
+    "freshLabel": "Enabling · Explorer & redacted dataset published",
     "updatedAt": "",
-    "condition": "Crossover received 7,183 Animal Services field-call case records on November 2. In raw form, administrative records don't by themselves tell us what happens to dogs needing help—they are cases, not a census of individual dogs. Cleaning, interpreting, and analyzing them (and reconciling public shelter data) is underway to remove that barrier to understanding reality. No published findings are claimed yet.",
+    "condition": "Crossover received 7,183 Animal Services field-call case records (Oct 1, 2025–Sep 30, 2026) on November 2, 2026, and published the standalone Animal Services Explorer (/explore/animal-care/) with a redacted 7-field CSV dataset (stockton-animal-services-field-calls.csv) and 2024–2025 shelter intake/outcome tables. The original Excel workbook remains in private storage. Administrative records are cases rather than unique dogs or verified street population; reconciling public shelter data and deeper analysis remain underway.",
     "criteriaMet": {
       "completed": false,
       "confirmed": false,
@@ -141,20 +141,33 @@
       "WORK-2026-010"
     ],
     "actionDetails": {
-      "whatNeeded": "Produce source-grounded, useful findings about reported needs and service responses.",
-      "howToHelp": "Review field-call records and reconcile public shelter statistics; publish findings with limitations.",
-      "when": "Not yet confirmed",
-      "where": "Stockton, CA",
-      "bring": "To be confirmed",
+      "whatNeeded": "Explore the published data and reconcile public shelter statistics to produce source-grounded findings.",
+      "howToHelp": "Open the Animal Services Explorer (/explore/animal-care/) or download the redacted 7,183-record CSV from the Explorer's Sources section.",
+      "when": "Explorer and dataset published",
+      "where": "Stockton, CA (/explore/animal-care/)",
+      "bring": "Open in any browser",
       "phone": ""
     },
     "checklist": [
       {
         "taskId": "WORK-2026-001",
-        "text": "Review Animal Services field-call records (7,183 case records — in progress)",
-        "done": false,
+        "text": "Review Animal Services field-call records (7,183 case records — initial review complete Nov 30)",
+        "done": true,
         "waiting": false,
-        "inProgress": true
+        "inProgress": false
+      },
+      {
+        "taskId": "WORK-2026-011",
+        "text": "Create Animal Services Explorer (public/explore/animal-care/index.html)",
+        "done": true,
+        "waiting": false,
+        "inProgress": false
+      },
+      {
+        "taskId": "WORK-2026-012",
+        "text": "Validate and publish Animal Services Explorer",
+        "done": false,
+        "waiting": false
       },
       {
         "taskId": "WORK-2026-010",

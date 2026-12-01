@@ -84,3 +84,42 @@ test('public navigation and layout fit each viewport', async ({ page }, testInfo
   });
   expect(workHeader).toEqual(publicHeader);
 });
+
+test('homepage links to Animal Services Explorer and CSV dataset is accessible', async ({ page, request }, testInfo) => {
+  const errors: string[] = [];
+  page.on('pageerror', err => errors.push(err.message));
+
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Understanding the animal care gap' })).toBeVisible();
+  const exploreLink = page.getByRole('link', { name: 'Explore the data' });
+  await expect(exploreLink).toHaveAttribute('href', '/explore/animal-care/');
+
+  await page.goto('/explore/animal-care/');
+  await expect(page.locator('header .brand')).toContainText('Animal Services Explorer');
+  await expect(page.locator('header .brand')).toContainText('Stockton, CA');
+  await expect(page.getByRole('link', { name: /Back to Crossover/i })).toHaveAttribute('href', '/');
+  await page.getByRole('button', { name: 'Field records' }).click();
+  await expect(page.locator('main')).toContainText('7,183');
+  await page.locator('header .brand-link').click();
+  await expect(page.getByRole('button', { name: 'Overview' })).toHaveClass(/active/);
+
+  await page.getByRole('button', { name: 'Sources' }).click();
+  const csvLink = page.getByRole('link', { name: /Download redacted field-call dataset/i });
+  await expect(csvLink).toBeVisible();
+  await expect(csvLink).toHaveAttribute('href', './stockton-animal-services-field-calls.csv');
+
+  const dimensions = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
+  expect(dimensions.scroll, `Explorer overflows at ${testInfo.project.name}`).toBeLessThanOrEqual(dimensions.width + 1);
+
+  const csvRes = await request.get('/explore/animal-care/stockton-animal-services-field-calls.csv');
+  expect(csvRes.status()).toBe(200);
+  const csvLines = (await csvRes.text()).trimEnd().split('\n');
+  expect(csvLines.length).toBe(7184);
+  expect(csvLines[0]).toBe('"Date","Type","Subtype","Status","Resolution","ZIP","Animals"');
+
+  await page.goto('/workspace.html#pathways/p/PW-04/t/WORK-2026-011');
+  const taskExplorerLink = page.locator('#panel').getByRole('link', { name: 'Open Animal Services Explorer' });
+  await expect(taskExplorerLink).toBeVisible();
+  await expect(taskExplorerLink).toHaveAttribute('href', '/explore/animal-care/');
+  expect(errors).toEqual([]);
+});

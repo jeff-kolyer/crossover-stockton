@@ -2,6 +2,19 @@ import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
 export default defineConfig({
+  plugins: [
+    {
+      name: 'explore-directory-index',
+      configureServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          if (req.url === '/explore/animal-care' || req.url === '/explore/animal-care/') {
+            req.url = '/explore/animal-care/index.html';
+          }
+          next();
+        });
+      }
+    }
+  ],
   build: {
     rollupOptions: {
       input: {

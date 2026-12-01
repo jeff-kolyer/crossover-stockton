@@ -1642,27 +1642,27 @@
     "publisher": "Crossover Stockton",
     "date": "2026-11-02",
     "checked": "2026-11-03",
-    "sourceUrl": null,
+    "sourceUrl": "https://crossoverstockton.org/explore/animal-care/",
     "sourceLabel": "Received Stockton Animal Services field-call records",
-    "summary": "Stockton Animal Services provided the requested field-service records by email on November 2, 2026. Crossover confirmed receipt on November 3 and began reviewing the records on November 4. The spreadsheet contains 7,183 case records; analysis and findings remain pending.",
-    "limits": "Crossover account; the underlying correspondence or original file is not published in this preview.",
-    "artifact": "Crossover activity record",
+    "summary": "Stockton Animal Services provided the requested field-service workbook (dated 2026-10-20) by email on November 2, 2026; Crossover confirmed receipt on November 3 and began review on November 4. The original Excel file (7,183 case records covering October 1, 2025 through September 30, 2026) is preserved in private storage outside the public repository. A redacted 7-field dataset (Date, Type, Subtype, Status, Resolution, ZIP, Animals — excluding personal identifiers, officer names, case IDs, street addresses, and exact coordinates) is published in the Animal Services Explorer (https://crossoverstockton.org/explore/animal-care/) and downloadable CSV (https://crossoverstockton.org/explore/animal-care/stockton-animal-services-field-calls.csv). Limitations: rows are unlinked administrative call records, not deduplicated unique dogs, and missing values are retained as '-'.",
+    "limits": "Original SAS Excel workbook (dated 2026-10-20, received 2026-11-02) is preserved in private storage outside the public repository. Published CSV (7,183 rows, Oct 1, 2025–Sep 30, 2026) retains 7 fields (Date, Type, Subtype, Status, Resolution, ZIP, Animals) and excludes personal identifiers, officer names, case IDs, street addresses, and exact coordinates. Records are not deduplicated and do not establish unique dogs or shelter outcomes.",
+    "artifact": "Animal Services Explorer & redacted field-call CSV",
     "rows": [
       {
         "id": "account",
         "label": "Activity account",
-        "value": "Stockton Animal Services provided the requested field-service records by email on November 2, 2026. Crossover confirmed receipt on November 3 and began reviewing the records on November 4. The spreadsheet contains 7,183 case records; analysis and findings remain pending.",
+        "value": "Stockton Animal Services provided the requested field-service workbook (dated 2026-10-20) by email on November 2, 2026; Crossover confirmed receipt on November 3 and began review on November 4. The original Excel file (7,183 case records covering October 1, 2025 through September 30, 2026) is preserved in private storage outside the public repository. A redacted 7-field dataset (Date, Type, Subtype, Status, Resolution, ZIP, Animals — excluding personal identifiers, officer names, case IDs, street addresses, and exact coordinates) is published in the Animal Services Explorer (https://crossoverstockton.org/explore/animal-care/) and downloadable CSV (https://crossoverstockton.org/explore/animal-care/stockton-animal-services-field-calls.csv). Limitations: rows are unlinked administrative call records, not deduplicated unique dogs, and missing values are retained as '-'.",
         "unit": "",
         "page": "activity",
-        "note": "Records arrived November 2 and receipt was confirmed November 3. Review began November 4; this receipt record does not establish case outcomes."
+        "note": "Original Excel retained privately outside the repo; personal identifiers, officer names, case IDs, street addresses, and exact coordinates excluded."
       }
     ],
     "claims": [],
     "custody": [
       "Crossover record crossover-2026-11-02-sas-field-call-records-received.",
-      "Occurred 2026-11-02.",
-      "Recorded 2026-11-03.",
-      "Original artifact not attached to this preview."
+      "Occurred 2026-11-02; receipt confirmed 2026-11-03.",
+      "Original SAS Excel file preserved in private storage outside the public repository.",
+      "Redacted 7-field dataset published at /explore/animal-care/stockton-animal-services-field-calls.csv."
     ],
     "response": "No additional agency response is included in this record.",
     "tags": [
@@ -1782,23 +1782,23 @@
     "id": "WORK-2026-001",
     "title": "Review Animal Services field-call records",
     "kind": "Crossover work item",
-    "status": "Open",
+    "status": "Done",
     "publisher": "Crossover Stockton",
     "date": "2026-11-04",
-    "checked": "2026-11-04",
+    "checked": "2026-11-30",
     "sourceUrl": null,
     "sourceLabel": "Review Animal Services field-call records",
-    "summary": "Stockton Animal Services provided 7,183 field-call case records on November 2, and Crossover began reviewing them on November 4; analysis and findings remain pending. We are documenting the date range, fields, definitions, redactions, and limitations without treating calls as unique dogs or verified street population.",
+    "summary": "Completed initial review and analysis of the 7,183 field-call case records received from Stockton Animal Services on November 2, 2026 (covering October 1, 2025–September 30, 2026), which led to the creation of the Animal Services Explorer. Existing history and evidence references are preserved; final data validation and publication are tracked separately.",
     "artifact": "source review",
-    "limits": "This is an open work item. The planned action has not yet been completed.",
+    "limits": "Completed initial review and analysis of the 7,183 received field-call records (which led to creating the Animal Services Explorer); final data validation and publication are tracked separately.",
     "rows": [
       {
         "id": "progress",
         "label": "Progress",
-        "value": "in progress",
+        "value": "done",
         "unit": "",
         "page": "Work plan",
-        "note": "Review began Nov 4 on 7,183 cases; analysis and findings remain pending"
+        "note": "Initial review and analysis of 7,183 field-call records completed Nov 30, 2026; led to creating the Animal Services Explorer. Final data validation is tracked separately."
       },
       {
         "id": "next-step",
@@ -1820,13 +1820,13 @@
     "claims": [],
     "custody": [
       "Crossover task task-review-sas-field-call-records.",
-      "Current status: in progress.",
+      "Current status: done.",
       "Started 2026-11-04.",
+      "Completed 2026-11-30.",
       "Basis record: crossover-2026-10-20-sas-field-call-records-request.",
-      "Basis record: crossover-2026-11-02-sas-field-call-records-received.",
-      "No completion record is attached."
+      "Basis record: crossover-2026-11-02-sas-field-call-records-received."
     ],
-    "response": "No response is recorded for this unfinished task.",
+    "response": "Initial review and analysis of the 7,183 field-call records completed November 30, 2026; led to the creation of the Animal Services Explorer.",
     "tags": [
       "source_review"
     ],
@@ -2149,5 +2149,94 @@
       "source_review"
     ],
     "originalId": "task-reconcile-sas-public-data-baseline"
+  },
+  {
+    "id": "WORK-2026-011",
+    "title": "Create Animal Services Explorer",
+    "kind": "Crossover work item",
+    "status": "Done",
+    "publisher": "Crossover Stockton",
+    "date": "2026-11-30",
+    "checked": "2026-11-30",
+    "sourceUrl": null,
+    "sourceLabel": "Create Animal Services Explorer",
+    "summary": "Created an interactive, standalone webpage enabling exploration of Animal Services field-call records and 2024–2025 shelter statistics (artifact: public/explore/animal-care/index.html).",
+    "artifact": "standalone webpage (public/explore/animal-care/index.html)",
+    "limits": "Completed standalone webpage creation; final data validation and public deployment are tracked separately.",
+    "rows": [
+      {
+        "id": "progress",
+        "label": "Progress",
+        "value": "done",
+        "unit": "",
+        "page": "Work plan",
+        "note": "Created interactive, standalone webpage at public/explore/animal-care/index.html on Nov 30, 2026."
+      },
+      {
+        "id": "basis",
+        "label": "Basis",
+        "value": "1 existing record (CPRA-2026-001-RECEIPT)",
+        "unit": "",
+        "page": "Work plan",
+        "note": "Record IDs are in the provenance trail."
+      }
+    ],
+    "claims": [],
+    "custody": [
+      "Crossover task task-create-animal-services-explorer.",
+      "Current status: done.",
+      "Completed 2026-11-30.",
+      "Artifact: public/explore/animal-care/index.html.",
+      "Basis record: crossover-2026-11-02-sas-field-call-records-received."
+    ],
+    "response": "Created interactive standalone Animal Services Explorer at public/explore/animal-care/index.html.",
+    "tags": [
+      "source_review"
+    ],
+    "originalId": "task-create-animal-services-explorer"
+  },
+  {
+    "id": "WORK-2026-012",
+    "title": "Validate and publish Animal Services Explorer",
+    "kind": "Crossover work item",
+    "status": "Open",
+    "publisher": "Crossover Stockton",
+    "date": "Not dated",
+    "checked": "Not dated",
+    "sourceUrl": null,
+    "sourceLabel": "Validate and publish Animal Services Explorer",
+    "summary": "Verify the Explorer against source records, complete the privacy review, provide a downloadable redacted dataset, and publish the Explorer with a prominent link from the Crossover homepage. Mark complete only after successful deployment and verification.",
+    "artifact": "source review",
+    "limits": "This is an open work item. Mark complete only after successful deployment and verification.",
+    "rows": [
+      {
+        "id": "progress",
+        "label": "Progress",
+        "value": "open",
+        "unit": "",
+        "page": "Work plan",
+        "note": "Pending final deployment and live verification."
+      },
+      {
+        "id": "basis",
+        "label": "Basis",
+        "value": "1 existing record (CPRA-2026-001-RECEIPT)",
+        "unit": "",
+        "page": "Work plan",
+        "note": "Record IDs are in the provenance trail."
+      }
+    ],
+    "claims": [],
+    "custody": [
+      "Crossover task task-validate-publish-animal-services-explorer.",
+      "Current status: open.",
+      "Basis record: crossover-2026-11-02-sas-field-call-records-received.",
+      "No completion record is attached."
+    ],
+    "response": "No response is recorded for this unfinished task.",
+    "tags": [
+      "source_review"
+    ],
+    "originalId": "task-validate-publish-animal-services-explorer"
   }
 ]

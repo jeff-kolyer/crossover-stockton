@@ -15,7 +15,7 @@ export const typeIcon = category => ({Tasks:'clipboard',Activities:'note',Record
 const cardCopy = {
   'PW-01': {match:'Volunteer at Stockton Animal Services', title:'Volunteer at the animal shelter', summary:'Check how volunteers can walk shelter dogs or take one out for the day.', image:'shelter', alt:'A volunteer beside a shelter dog', official:'GOV-2026-007'},
   'PW-02': {match:'Direct kibble & clean water drop-off for street dogs', title:'Food and water for street dogs', summary:'Confirm what supplies are needed and how to get them to the dogs.', image:'food', alt:'Food being poured into bowls for dogs', official:'RESC-2026-005'},
-  'PW-04': {match:'Analyze public records', title:'Analyze public records', summary:'Review 7,183 field-call cases to learn what follows a report about a dog.', image:'desk', alt:'Records and a notebook laid out on a desk'}
+  'PW-04': {match:'Understanding the animal care gap', title:'Understanding the animal care gap', summary:'Explore 7,183 redacted field-call cases and 2024–2025 shelter statistics.', image:'desk', alt:'Records and a notebook laid out on a desk'}
 };
 export function presentation(p, seed) {
   const entry=cardCopy[p.id];
@@ -50,7 +50,7 @@ export function newest(records) {
 }
 export function normalizeTasks(catalog, ledger) {
   const ids=new Map(ledger.entries.map(e=>[e.sourceId,e.displayId]));
-  return catalog.tasks.map(t=>({id:ids.get(t.id)||t.id,title:t.title,status:t.status,type:t.type,summary:t.list_context||'',instructions:t.instructions||'',basis:(t.basis_record_ids||[]).map(id=>ids.get(id)||id),started:t.started_at||''}));
+  return catalog.tasks.map(t=>({id:ids.get(t.id)||t.id,title:t.title,status:t.status,type:t.type,summary:t.list_context||'',instructions:t.instructions||'',basis:(t.basis_record_ids||[]).map(id=>ids.get(id)||id),started:t.started_at||'',completed:t.completed_at||'',url:t.artifact_url||'',urlLabel:t.artifact_label||''}));
 }
 export function validSnapshot(data) {
   if (!data || !/^[a-f0-9]{40}$/.test(data.sha) || !Array.isArray(data.config?.confidenceCriteria)) return false;

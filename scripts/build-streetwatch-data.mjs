@@ -40,7 +40,7 @@ const records = ledger.map(({ sourceId, displayId }) => {
   }
   return record;
 });
-if (records.length !== 53 || curated.size !== 9 || presentation.size !== 44 || uiPresentation.size !== 53) {
+if (records.length !== 55 || curated.size !== 9 || presentation.size !== 46 || uiPresentation.size !== 55) {
   throw new Error('StreetWatch catalog membership changed; review the record ledger and presentation files.');
 }
 const output = `${JSON.stringify(records, null, 2)}\n`;

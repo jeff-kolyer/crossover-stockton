@@ -94,6 +94,17 @@ export function homePage() {
     </section>
 
     <section class="section">
+      <div class="wrap reading">
+        <p class="eyebrow">Local public records</p>
+        <h2>Understanding the animal care gap</h2>
+        <p>Before proposing solutions in Stockton, we need to see what is actually happening. Explore 2024–2025 Stockton Animal Services kennel intake and outcome figures alongside 7,183 redacted field-service call records (October 2025–September 2026) in our standalone data explorer.</p>
+        <div class="cta-row" style="margin-top:20px">
+          <a class="btn btn-primary" href="/explore/animal-care/">Explore the data</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft-band">
       <div class="wrap">
         <div class="reading">
           <p class="eyebrow">The crossover, from me to us</p>

@@ -212,6 +212,14 @@
     {
       "sourceId": "task-reconcile-sas-public-data-baseline",
       "displayId": "WORK-2026-010"
+    },
+    {
+      "sourceId": "task-create-animal-services-explorer",
+      "displayId": "WORK-2026-011"
+    },
+    {
+      "sourceId": "task-validate-publish-animal-services-explorer",
+      "displayId": "WORK-2026-012"
     }
   ]
 }

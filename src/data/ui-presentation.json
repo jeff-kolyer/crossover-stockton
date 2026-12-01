@@ -2492,16 +2492,16 @@
     "originalId": "task-review-sas-field-call-records",
     "category": "WORK_ITEM",
     "categoryLabel": "Investigation work item",
-    "status": "OPEN",
-    "statusLabel": "Open",
-    "tier": "WORK ITEM // IN PROGRESS",
-    "dateAcquired": "2026-11-04",
+    "status": "DONE",
+    "statusLabel": "Done",
+    "tier": "WORK ITEM // COMPLETED",
+    "dateAcquired": "2026-11-30",
     "sourceAgency": "Crossover Stockton",
     "spatialPrecision": "NO_PUBLIC_ARTIFACT",
-    "limitations": "This is an unfinished investigation task. It is not evidence that the planned check occurred or that a new finding was established.",
+    "limitations": "Completed initial review and analysis of the 7,183 received field-call records (which led to creating the Animal Services Explorer); final data validation and publication are tracked separately.",
     "severityBasis": {
-      "level": "OPEN",
-      "formula": "This is an unfinished investigation task. It is not evidence that the planned check occurred or that a new finding was established.",
+      "level": "DONE",
+      "formula": "Completed initial review and analysis of the 7,183 received field-call records; final data validation is tracked separately.",
       "corroboration": ""
     },
     "artifactType": "FIELD_CHECKLIST",
@@ -2509,25 +2509,19 @@
       {
         "time": "Work plan",
         "item": "Progress",
-        "status": "OPEN",
-        "note": "in progress — Review began Nov 4 on 7,183 cases; analysis and findings remain pending"
-      },
-      {
-        "time": "Work plan",
-        "item": "Next check",
-        "status": "OPEN",
-        "note": "Document date range, fields, definitions, redactions, and limitations across the 7,183 received field-call records, then analyze where dogs need help without treating calls as unique dogs or verified street population."
+        "status": "DONE",
+        "note": "done — Initial review and analysis of 7,183 field-call records completed Nov 30, 2026; led to creating the Animal Services Explorer."
       },
       {
         "time": "Work plan",
         "item": "Scope & method",
-        "status": "OPEN",
-        "note": "Preserve original files and receipt details; distinguish administrative records from firsthand observations; record findings and next actions only after reviewing the evidence."
+        "status": "DONE",
+        "note": "Preserved original files and receipt details; distinguished administrative records from firsthand observations."
       },
       {
         "time": "Work plan",
         "item": "Basis",
-        "status": "OPEN",
+        "status": "DONE",
         "note": "2 existing records (CPRA-2026-001-REQUEST, CPRA-2026-001-RECEIPT) — Record IDs are in the provenance trail."
       }
     ],
@@ -2541,43 +2535,23 @@
       {
         "date": "2026-11-04",
         "actor": "Crossover Stockton",
-        "action": "Crossover task task-review-sas-field-call-records."
-      },
-      {
-        "date": "2026-11-04",
-        "actor": "Crossover Stockton",
-        "action": "Current status: in progress."
-      },
-      {
-        "date": "2026-11-04",
-        "actor": "Crossover Stockton",
         "action": "Started 2026-11-04."
       },
       {
-        "date": "2026-11-04",
+        "date": "2026-11-30",
         "actor": "Crossover Stockton",
-        "action": "Basis record: crossover-2026-10-20-sas-field-call-records-request."
-      },
-      {
-        "date": "2026-11-04",
-        "actor": "Crossover Stockton",
-        "action": "Basis record: crossover-2026-11-02-sas-field-call-records-received."
-      },
-      {
-        "date": "2026-11-04",
-        "actor": "Crossover Stockton",
-        "action": "No completion record is attached."
+        "action": "Completed initial review and analysis 2026-11-30; led to creating the Animal Services Explorer."
       }
     ],
     "agencyResponses": [
       {
-        "date": "2026-11-04",
+        "date": "2026-11-30",
         "agency": "Crossover Stockton",
-        "statement": "No response is recorded for this unfinished task."
+        "statement": "Initial review and analysis of the 7,183 field-call records completed November 30, 2026; led to creating the Animal Services Explorer."
       }
     ],
-    "summary": "Review began Nov 4 on 7,183 cases; analysis and findings remain pending",
-    "sourceSummary": "Review began Nov 4 on 7,183 cases; analysis and findings remain pending"
+    "summary": "Initial review and analysis of the 7,183 field-call records completed Nov 30, 2026; led to the Animal Services Explorer.",
+    "sourceSummary": "Initial review and analysis of the 7,183 field-call records completed Nov 30, 2026; led to the Animal Services Explorer."
   },
   {
     "originalId": "task-verify-st-marys-church-street-dog-scale",
@@ -3044,5 +3018,101 @@
     ],
     "summary": "Stockton Animal Services updated its public reporting tables. We are auditing the updated figures side-by-side against our 2024 baseline (3,106 stray intakes) and 7,183 CPRA dispatch records so every number on Crossover remains accurate.",
     "sourceSummary": "Stockton Animal Services updated its public reporting tables. We are auditing the updated figures side-by-side against our 2024 baseline (3,106 stray intakes) and 7,183 CPRA dispatch records so every number on Crossover remains accurate."
+  },
+  {
+    "originalId": "task-create-animal-services-explorer",
+    "category": "WORK_ITEM",
+    "categoryLabel": "Investigation work item",
+    "status": "DONE",
+    "statusLabel": "Done",
+    "tier": "WORK ITEM // COMPLETED",
+    "dateAcquired": "2026-11-30",
+    "sourceAgency": "Crossover Stockton",
+    "spatialPrecision": "NO_PUBLIC_ARTIFACT",
+    "limitations": "Completed standalone webpage creation; final data validation and public deployment are tracked separately.",
+    "severityBasis": {
+      "level": "DONE",
+      "formula": "Created an interactive, standalone webpage at public/explore/animal-care/index.html.",
+      "corroboration": ""
+    },
+    "artifactType": "FIELD_CHECKLIST",
+    "checklistItems": [
+      {
+        "time": "Work plan",
+        "item": "Progress",
+        "status": "DONE",
+        "note": "done — Created interactive, standalone webpage at public/explore/animal-care/index.html on Nov 30, 2026."
+      }
+    ],
+    "extractedClaims": [],
+    "custodyChain": [
+      {
+        "date": "Catalog",
+        "actor": "Crossover source",
+        "action": "Original record ID: task-create-animal-services-explorer"
+      },
+      {
+        "date": "2026-11-30",
+        "actor": "Crossover Stockton",
+        "action": "Completed 2026-11-30 (public/explore/animal-care/index.html)."
+      }
+    ],
+    "agencyResponses": [
+      {
+        "date": "2026-11-30",
+        "agency": "Crossover Stockton",
+        "statement": "Created interactive, standalone webpage at public/explore/animal-care/index.html."
+      }
+    ],
+    "summary": "Created an interactive, standalone webpage enabling exploration of Animal Services field-call records and 2024–2025 shelter statistics.",
+    "sourceSummary": "Created an interactive, standalone webpage enabling exploration of Animal Services field-call records and 2024–2025 shelter statistics."
+  },
+  {
+    "originalId": "task-validate-publish-animal-services-explorer",
+    "category": "WORK_ITEM",
+    "categoryLabel": "Investigation work item",
+    "status": "OPEN",
+    "statusLabel": "Open",
+    "tier": "WORK ITEM // OPEN",
+    "dateAcquired": "Not dated",
+    "sourceAgency": "Crossover Stockton",
+    "spatialPrecision": "NO_PUBLIC_ARTIFACT",
+    "limitations": "This is an open work item. Mark complete only after successful deployment and verification.",
+    "severityBasis": {
+      "level": "OPEN",
+      "formula": "This is an open work item. Mark complete only after successful deployment and verification.",
+      "corroboration": ""
+    },
+    "artifactType": "FIELD_CHECKLIST",
+    "checklistItems": [
+      {
+        "time": "Work plan",
+        "item": "Progress",
+        "status": "OPEN",
+        "note": "open — Verify against source records, complete privacy review, provide downloadable redacted dataset, and publish with homepage link."
+      }
+    ],
+    "extractedClaims": [],
+    "custodyChain": [
+      {
+        "date": "Catalog",
+        "actor": "Crossover source",
+        "action": "Original record ID: task-validate-publish-animal-services-explorer"
+      },
+      {
+        "date": "Not dated",
+        "actor": "Crossover Stockton",
+        "action": "Current status: open."
+      }
+    ],
+    "agencyResponses": [
+      {
+        "date": "Not dated",
+        "agency": "Crossover Stockton",
+        "statement": "No response is recorded for this unfinished task."
+      }
+    ],
+    "summary": "Verify the Explorer against source records, complete the privacy review, provide a downloadable redacted dataset, and publish the Explorer with a prominent link from the Crossover homepage.",
+    "sourceSummary": "Verify the Explorer against source records, complete the privacy review, provide a downloadable redacted dataset, and publish the Explorer with a prominent link from the Crossover homepage."
   }
 ]

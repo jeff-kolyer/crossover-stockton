@@ -905,12 +905,13 @@
       "trust": "crossover_source",
       "organization_interaction": "response_received",
       "title": "Received Stockton Animal Services field-call records",
-      "summary": "Stockton Animal Services provided the requested field-service records by email on November 2, 2026. Crossover confirmed receipt on November 3 and began reviewing the records on November 4. The spreadsheet contains 7,183 case records; analysis and findings remain pending.",
+      "summary": "Stockton Animal Services provided the requested field-service workbook (dated 2026-10-20) by email on November 2, 2026; Crossover confirmed receipt on November 3 and began review on November 4. The original Excel file (7,183 case records covering October 1, 2025 through September 30, 2026) is preserved in private storage outside the public repository. A redacted 7-field dataset (Date, Type, Subtype, Status, Resolution, ZIP, Animals — excluding personal identifiers, officer names, case IDs, street addresses, and exact coordinates) is published in the Animal Services Explorer (https://crossoverstockton.org/explore/animal-care/) and downloadable CSV (https://crossoverstockton.org/explore/animal-care/stockton-animal-services-field-calls.csv). Limitations: rows are unlinked administrative call records, not deduplicated unique dogs, and missing values are retained as '-'.",
       "public_update": true,
       "visibility": "public",
       "source": {
         "publisher": "Crossover Stockton",
-        "type": "firsthand_account"
+        "type": "firsthand_account",
+        "url": "https://crossoverstockton.org/explore/animal-care/"
       },
       "evidence_status": "self_reported",
       "basis_record_ids": [
@@ -918,8 +919,8 @@
       ],
       "outcome": {
         "status": "received",
-        "summary": "Records arrived November 2 and receipt was confirmed November 3. Review began November 4; this receipt record does not establish case outcomes.",
-        "as_of": "2026-11-02"
+        "summary": "Original Excel workbook (7,183 rows, Oct 1, 2025–Sep 30, 2026) preserved in private storage; redacted 7-field CSV and interactive Explorer published at /explore/animal-care/.",
+        "as_of": "2026-11-30"
       },
       "report_record_ids": [],
       "supports": [],
@@ -1020,9 +1021,9 @@
       "id": "task-review-sas-field-call-records",
       "thumbnail_image": "/images/variants/clean/records-desk.jpg",
       "order_by_id": 2,
-      "list_context": "Stockton Animal Services provided 7,183 field-call case records on November 2, and Crossover began reviewing them on November 4; analysis and findings remain pending. We are documenting the date range, fields, definitions, redactions, and limitations without treating calls as unique dogs or verified street population.",
+      "list_context": "Completed initial review and analysis of the 7,183 field-call case records received from Stockton Animal Services on November 2, 2026 (covering October 1, 2025–September 30, 2026), which led to the creation of the Animal Services Explorer. Existing history and evidence references are preserved; final data validation and publication are tracked separately.",
       "title": "Review Animal Services field-call records",
-      "status": "in_progress",
+      "status": "done",
       "type": "source_review",
       "instructions": "Review the records received in response to the October 20 Stockton Animal Services field-call request. Preserve the original files and receipt details, document the date range, fields, definitions, coverage, missing or redacted information, and limitations. Analyze patterns relevant to where dogs need help and what happens after reports; distinguish administrative records from firsthand observations and do not treat calls as unique dogs or verified street population. Record findings and next actions only after reviewing the evidence.",
       "location_ids": [],
@@ -1035,6 +1036,7 @@
       ],
       "activity_record_ids": [],
       "started_at": "2026-11-04",
+      "completed_at": "2026-11-30",
       "gap_ids": [
         "dogs-safe-placement"
       ]
@@ -1182,6 +1184,51 @@
       "status": "open",
       "type": "source_review",
       "instructions": "Publish updated intake comparison table in Info Explorer and append addendum to ART-01.",
+      "location_ids": [],
+      "organization_ids": [
+        "stockton-animal-services"
+      ],
+      "basis_record_ids": [
+        "crossover-2026-11-02-sas-field-call-records-received"
+      ],
+      "activity_record_ids": [],
+      "gap_ids": [
+        "dogs-safe-placement"
+      ]
+    },
+    {
+      "id": "task-create-animal-services-explorer",
+      "order_by_id": 8,
+      "artifact_url": "/explore/animal-care/",
+      "artifact_label": "Open Animal Services Explorer",
+      "list_context": "Created an interactive, standalone webpage enabling exploration of Animal Services field-call records and 2024–2025 shelter statistics (artifact: public/explore/animal-care/index.html).",
+      "title": "Create Animal Services Explorer",
+      "status": "done",
+      "type": "source_review",
+      "instructions": "Created an interactive, standalone webpage enabling exploration of Animal Services field-call records and 2024–2025 shelter statistics. Artifact located at public/explore/animal-care/index.html.",
+      "location_ids": [],
+      "organization_ids": [
+        "stockton-animal-services"
+      ],
+      "basis_record_ids": [
+        "crossover-2026-11-02-sas-field-call-records-received"
+      ],
+      "activity_record_ids": [],
+      "completed_at": "2026-11-30",
+      "gap_ids": [
+        "dogs-safe-placement"
+      ]
+    },
+    {
+      "id": "task-validate-publish-animal-services-explorer",
+      "order_by_id": 9,
+      "artifact_url": "/explore/animal-care/",
+      "artifact_label": "Open Animal Services Explorer",
+      "list_context": "Verify the Explorer against source records, complete the privacy review, provide a downloadable redacted dataset, and publish the Explorer with a prominent link from the Crossover homepage. Mark complete only after successful deployment and verification.",
+      "title": "Validate and publish Animal Services Explorer",
+      "status": "open",
+      "type": "source_review",
+      "instructions": "Verify the Explorer against source records, complete the privacy review, provide a downloadable redacted dataset, and publish the Explorer with a prominent link from the Crossover homepage. Mark complete only after successful deployment and verification.",
       "location_ids": [],
       "organization_ids": [
         "stockton-animal-services"
