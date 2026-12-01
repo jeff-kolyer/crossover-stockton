@@ -106,13 +106,27 @@ test('homepage links to Animal Services Explorer and CSV dataset is accessible',
   await expect(page.locator('header')).toContainText('Stockton, CA');
   await expect(page.locator('header')).toContainText('Animal Services Data Explorer');
   await expect(page.locator('header')).toContainText('Understanding the lives of animals through public records.');
-  await page.getByRole('button', { name: 'Field records' }).click();
+  await page.locator('#nav').getByRole('link', { name: 'Field records' }).click();
+  await expect(page).toHaveURL(/\/explore\/animal-care\/#field-records$/);
   await expect(page.locator('main')).toContainText('7,183');
 
-  await page.getByRole('button', { name: 'Investigations' }).click();
+  await page.locator('#f_type').selectOption('Stray');
+  await expect(page).toHaveURL(/\/explore\/animal-care\/#field-records\?type=Stray$/);
+  await expect(page.locator('main')).toContainText('2,540');
+
+  await page.locator('#nav').getByRole('link', { name: 'Investigations' }).click();
+  await expect(page).toHaveURL(/\/explore\/animal-care\/#investigations$/);
   await expect(page.locator('main')).toContainText('Identifying sterilized animals');
 
-  await page.getByRole('button', { name: 'Sources' }).click();
+  await page.goBack();
+  await expect(page).toHaveURL(/\/explore\/animal-care\/#field-records\?type=Stray$/);
+  await expect(page.locator('main')).toContainText('2,540');
+
+  await page.reload();
+  await expect(page.locator('main')).toContainText('2,540');
+
+  await page.locator('#nav').getByRole('link', { name: 'Sources' }).click();
+  await expect(page).toHaveURL(/\/explore\/animal-care\/#sources$/);
   const csvLink = page.getByRole('link', { name: /Download redacted field-call dataset/i });
   await expect(csvLink).toBeVisible();
   await expect(csvLink).toHaveAttribute('href', './stockton-animal-services-field-calls.csv');
