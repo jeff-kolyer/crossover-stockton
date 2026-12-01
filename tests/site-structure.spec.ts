@@ -93,7 +93,7 @@ test('homepage links to Animal Services Explorer and CSV dataset is accessible',
   await expect(page.getByRole('heading', { name: 'Understanding the animal care gap' })).toBeVisible();
   const exploreLink = page.getByRole('link', { name: 'Explore the data' });
   await expect(exploreLink).toHaveAttribute('href', '/explore/animal-care/');
-  await expect(exploreLink).toHaveAttribute('target', '_blank');
+  await expect(exploreLink).not.toHaveAttribute('target', '_blank');
 
   await page.goto('/explore/animal-care/');
   await expect(page.locator('header .brand-link')).toContainText('crossover');
