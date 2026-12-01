@@ -57,6 +57,7 @@ export function homePage() {
           </div>
         </div>
         <p class="sources">Sources: ${source('https://humanepro.org/page/managing-community-cats', 'HumanePro')} and ${source('https://www.shelteranimalscount.org/2025-report', 'Shelter Animals Count 2025 report')}.</p>
+        <p style="margin-top:16px"><a class="text-link" href="/explore/animal-care/">Explore current data from Stockton →</a></p>
       </div>
     </section>
 
@@ -100,6 +101,7 @@ export function homePage() {
         <p>Before proposing solutions in Stockton, we need to see what is actually happening. Explore 2024–2025 Stockton Animal Services kennel intake and outcome figures alongside 7,183 redacted field-service call records (October 2025–September 2026) in our standalone data explorer.</p>
         <div class="cta-row" style="margin-top:20px">
           <a class="btn btn-primary" href="/explore/animal-care/">Explore the data</a>
+          <a class="btn btn-secondary" href="/community-cat">Spotlight: The Community Cat →</a>
         </div>
       </div>
     </section>

@@ -95,6 +95,11 @@ test('homepage links to Animal Services Explorer and CSV dataset is accessible',
   await expect(exploreLink).toHaveAttribute('href', '/explore/animal-care/');
   await expect(exploreLink).not.toHaveAttribute('target', '_blank');
 
+  await page.getByRole('link', { name: /Spotlight: The Community Cat/i }).click();
+  await expect(page).toHaveURL(/\/community-cat$/);
+  await expect(page.getByRole('heading', { name: 'The Community Cat' })).toBeVisible();
+  await expect(page.locator('main')).toContainText('Section 6.04.020');
+
   await page.goto('/explore/animal-care/');
   await expect(page.locator('header .brand-link')).toContainText('crossover');
   await expect(page.locator('header .brand-link')).toHaveAttribute('href', '/');
