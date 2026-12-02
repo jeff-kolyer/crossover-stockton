@@ -1,7 +1,7 @@
 export function communityCat() {
   return `<section class="page-hero">
     <div class="wrap reading">
-      <p class="eyebrow">Crossover Spotlight · Understanding the animal care gap</p>
+      <p class="eyebrow">Crossover Spotlight · Animal care</p>
       <h1>The Community Cat</h1>
       <p class="lead">If an animal belongs to the community, what responsibility does the community have for that animal?</p>
       <p class="caption" style="margin-top:14px">November 30, 2026 · Stockton, California</p>
