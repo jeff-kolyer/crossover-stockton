@@ -65,6 +65,15 @@ export function communityCat() {
 
   <section class="section editorial-section">
     <div class="wrap reading">
+      <h2>Organizing compassion</h2>
+      <p>Compassion alone does not guarantee appropriate care. In our proposed <a href="/community-animal-park">Community Animal Park</a>, we would welcome people who want to care for animals, but that care would need to be coordinated. Each animal may have different nutritional requirements, allergies, medical conditions, or behavioral needs. Uncoordinated feeding can harm an animal despite good intentions.</p>
+      <p>The principle is not to discourage compassion. <strong>It is to organize compassion around the actual needs of the animal.</strong></p>
+      <p>That is also a reasonable principle for Ripon’s community cats, provided the coordinated system has sufficient capacity and creates opportunities for willing people to participate meaningfully. Ripon’s feeding restrictions illustrate the need for coordination, but restricting participation is not a substitute for establishing a functioning care system—including exploring how better coordination tools could support local caregivers.</p>
+    </div>
+  </section>
+
+  <section class="section editorial-section soft-band">
+    <div class="wrap reading">
       <h2>From designation to responsibility</h2>
       <p>There are people throughout Stockton who voluntarily care for outdoor cats. Their work deserves recognition and support.</p>
       <p>But we need to understand the extent to which that care is available, coordinated and sustainable.</p>
@@ -80,7 +89,7 @@ export function communityCat() {
     </div>
   </section>
 
-  <section class="section editorial-section soft-band">
+  <section class="section editorial-section">
     <div class="wrap reading">
       <h2>If scarcity vanished, what would we actually do?</h2>
       <p>Imagine that money is no longer a constraint. You arrive in Ripon with unlimited resources and a genuine desire to care for every community cat.</p>
@@ -92,7 +101,7 @@ export function communityCat() {
     </div>
   </section>
 
-  <section class="section editorial-section">
+  <section class="section editorial-section soft-band">
     <div class="wrap reading">
       <h2>What makes a community?</h2>
       <p>We are a society capable of extraordinary technological achievements. Yet we must also examine our ability to meet the ordinary needs of life around us.</p>

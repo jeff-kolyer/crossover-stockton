@@ -515,9 +515,12 @@ h3 {
   box-shadow: none
 }
 
-.btn.primary:hover,
-.source-btn:hover {
-  opacity: .9
+.btn.primary:hover:not(:disabled),
+.source-btn:hover:not(:disabled) {
+  background: #2d312d;
+  border-color: #2d312d;
+  color: var(--page);
+  opacity: 1
 }
 
 .btn.applied,

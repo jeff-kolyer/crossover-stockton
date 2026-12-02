@@ -144,5 +144,14 @@ test('homepage links to Animal Services Explorer and CSV dataset is accessible',
   const taskExplorerLink = page.locator('#panel').getByRole('link', { name: 'Open Animal Services Explorer' });
   await expect(taskExplorerLink).toBeVisible();
   await expect(taskExplorerLink).toHaveAttribute('href', '/explore/animal-care/');
+
+  await page.goto('/workspace.html#evidence');
+  await page.locator('#record-filter').selectOption('Crossover article');
+  await expect(page.locator('#record-results')).toContainText('The Community Cat');
+  await page.locator('#record-filter').selectOption('Proposal');
+  await expect(page.locator('#record-results')).toContainText('The Community Animal Park');
+  await page.locator('#record-filter').selectOption('All');
+  await page.locator('#record-q').fill('Community Cat');
+  await expect(page.locator('#record-results')).toContainText('PUB-2026-001');
   expect(errors).toEqual([]);
 });

@@ -63,7 +63,7 @@ function reindex() {
 const pBy = id => pathways.find(p => p.id === id);
 const tBy = id => tasks.find(t => t.id === id);
 const pathTasks = p => (p.checklist || []).map(c => tBy(c.taskId)).filter(Boolean);
-const pathRecords = p => (p.linkedEvidence || []).map(id => records.get(id)).filter(r => r && recordType(r) !== 'Tasks');
+const pathRecords = p => (p.linkedEvidence || []).map(id => records.get(id)).filter(r => r && recordType(r) !== 'Task');
 const related = (id) => pathways.filter(p => (p.linkedEvidence || []).includes(id) || (p.checklist || []).some(t => t.taskId === id));
 const pathText = p => [p.id, p.title, p.org, p.condition, p.stage, presentation(p, seed).title, ...(p.contributions || [])].join(' ').toLowerCase();
 const recordText = r => [r.id, r.originalId, r.title, r.publisher, r.summary, r.kind, r.status, ...(r.tags || [])].join(' ').toLowerCase();
@@ -154,11 +154,11 @@ function taskRow(t, compact = false) {
 }
 function recordRow(r, compact = false) {
   const category = recordType(r), date = prettyDate(r.date, compact);
-  return inLink(child('r', r.id), '<span class="row-icon record-icon">' + icon(typeIcon(category), 19) + '</span><span class="row-body"><strong>' + esc(r.title) + '</strong><small>' + esc(compact ? r.publisher : r.id + ' · ' + r.publisher) + '</small></span><span class="row-date">' + esc(date) + '</span>' + icon('right', 16), 'data-row');
+  return inLink(child('r', r.id), '<span class="row-icon record-icon">' + icon(typeIcon(category), 19) + '</span><span class="row-body"><strong>' + esc(r.title) + '</strong><small>' + esc(compact ? r.publisher : r.id + ' · ' + category + ' · ' + r.publisher) + '</small></span><span class="row-date">' + esc(date) + '</span>' + icon('right', 16), 'data-row');
 }
 function secondaryPanels() {
   const tt = openTasks().sort((a, b) => (a.status === 'in_progress' ? -1 : 0) - (b.status === 'in_progress' ? -1 : 0)).slice(0, 3);
-  const rr = newest(db.records.filter(r => recordType(r) !== 'Tasks')).slice(0, 3);
+  const rr = newest(db.records.filter(r => recordType(r) !== 'Task')).slice(0, 3);
   return '<div class="secondary-grid"><section class="work-panel">' + groupTitle('Open tasks', inLink('tasks', 'View tasks', 'panel-link')) + (tt.length ? join(tt.map(t => taskRow(t, true))) : '<p class="panel-empty">All tasks are complete.</p>') + '</section><section class="work-panel">' + groupTitle('Latest evidence', inLink('evidence', 'View evidence', 'panel-link')) + (rr.length ? join(rr.map(r => recordRow(r, true))) : '<p class="panel-empty">No records yet.</p>') + '</section></div>';
 }
 function renderPathways() {
@@ -202,13 +202,9 @@ function recordResults() {
   return '<p class="result-label">' + plural(rr.length, 'record') + '</p>' + (rr.length ? '<div class="table-list">' + join(rr.map(r => recordRow(r))) + '</div>' : empty('files', 'No matching evidence', 'Try a different record type, agency, or keyword.', button('Clear search and type', 'data-action="clear-record"')));
 }
 function evidencePage() {
-  return sectionHead('How we know', 'Evidence', 'Public documents, observations, and work plans behind our pathways.', 'files') +
-    '<div class="data-tools">' + searchField('record-q', evidenceQuery, 'Search by title, agency, or record ID') + selectBox('record-filter', 'Filter records by type', [['All', 'All types'], ['Records', 'Records'], ['Activities', 'Activities'], ['Tasks', 'Tasks']], evidenceFilter) + '</div>' +
-    '<div id="record-results">' + recordResults() + '</div>' +
-    '<div class="simple-link-group">' +
-    inLink('pathways', 'Pathways <span>(' + pathways.length + ')</span> →', 'simple-link') +
-    inLink('tasks', 'Tasks <span>(' + openTasks().length + ')</span> →', 'simple-link') +
-    '</div>';
+  return sectionHead('How we know', 'Evidence', 'Public records, external reporting, field observations, Crossover articles, proposals, and tasks.', 'files') +
+    '<div class="data-tools">' + searchField('record-q', evidenceQuery, 'Search by title, agency, or record ID') + selectBox('record-filter', 'Filter records by type', [['All', 'All types'], ['Public record', 'Public records'], ['External reporting', 'External reporting'], ['Field observation', 'Field observations'], ['Crossover article', 'Crossover articles'], ['Proposal', 'Proposals'], ['Task', 'Tasks']], evidenceFilter) + '</div>' +
+    '<div id="record-results">' + recordResults() + '</div>';
 }
 function panelTop(eyebrow, title, subtitle = '') {
   return '<div class="panel-top"><span class="overline">' + esc(eyebrow) + '</span><h2 id="panel-title" tabindex="-1">' + esc(title) + '</h2>' + (subtitle ? '<p>' + esc(subtitle) + '</p>' : '') + '</div>';
@@ -256,12 +252,13 @@ function miniPath(p) {
 function detailRecord(r) {
   const pp = related(r.id), t = tBy(r.id);
   const rows = (r.rows || []).filter(x => x.value !== r.summary);
+  const srcHref = r.sourceUrl && /^\/(?!\/)/.test(r.sourceUrl) ? r.sourceUrl : cleanURL(r.sourceUrl);
   return panelTop(recordType(r) + ' · ' + r.id, r.title, r.publisher) +
     '<div class="detail-tags"><span class="plain-tag">' + esc(displayKind(r.kind)) + '</span><span class="plain-tag">' + esc(displayKind(r.status)) + '</span></div>' +
     facts([['Record date', prettyDate(r.date)], ['Last checked', prettyDate(r.checked)], ['Artifact', r.artifact]]) +
     block('What the record says', para(r.summary)) +
     (r.limits ? block('Limits of this evidence', para(r.limits)) : '') +
-    (cleanURL(r.sourceUrl) ? external(r.sourceUrl, r.sourceLabel || 'Open original source', 'btn source-btn') : '') +
+    (srcHref ? '<a class="btn source-btn" href="' + esc(srcHref) + '"' + (/^\/(?!\/)/.test(srcHref) ? '' : ' target="_blank" rel="noopener noreferrer"') + '>' + esc(r.sourceLabel || 'Open original source') + '</a>' : '') +
     (rows.length ? '<details class="detail-fold"><summary>Record details <b>' + rows.length + '</b></summary><div class="fold-content">' + join(rows.map(x => '<div class="record-field"><h4>' + esc(x.label) + '</h4>' + para(String(x.value ?? '') + (x.unit ? ' ' + x.unit : '')) + (x.note ? '<small>' + esc(x.note) + '</small>' : '') + '</div>')) + '</div></details>' : '') +
     (r.custody?.length ? '<details class="detail-fold"><summary>Source history</summary><ul>' + join(r.custody.map(s => '<li>' + esc(typeof s === 'string' ? s : s.action || '') + '</li>')) + '</ul></details>' : '') +
     (pp.length ? block('Linked pathways', '<div class="inset-list">' + join(pp.map(p => miniPath(p))) + '</div>') : '') +
@@ -280,7 +277,7 @@ function parentPath() {
 function updatePanel() {
   const p = parentPath();
   if (!p) return panelTop('Pathways', 'Pathway unavailable');
-  const checked = (p.linkedEvidence || []).filter(id => records.has(id) && recordType(records.get(id)) !== 'Tasks');
+  const checked = (p.linkedEvidence || []).filter(id => records.has(id) && recordType(records.get(id)) !== 'Task');
   const checks = join(db.config.confidenceCriteria.filter(c => c.key !== 'recent').map(c => '<label><input type="checkbox" name="criterion" value="' + esc(c.key) + '" ' + (p.criteriaMet?.[c.key] ? 'checked' : '') + '><span>' + esc(c.label) + '</span></label>'));
   return panelTop(p.id, 'Update pathway', 'Record what you have learned. Changes are saved in this browser.') + '<form id="update-form" class="stack-form">' +
     '<label for="edit-stage">Pathway stage</label>' + selectBox('edit-stage', 'Pathway stage', stageNames.map(s => [s, s]), p.stage) +

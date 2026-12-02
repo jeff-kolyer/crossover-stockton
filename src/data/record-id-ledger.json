@@ -220,6 +220,14 @@
     {
       "sourceId": "task-validate-publish-animal-services-explorer",
       "displayId": "WORK-2026-012"
+    },
+    {
+      "sourceId": "CROSSOVER-COMMUNITY-CAT",
+      "displayId": "PUB-2026-001"
+    },
+    {
+      "sourceId": "CROSSOVER-COMMUNITY-ANIMAL-PARK",
+      "displayId": "PUB-2026-002"
     }
   ]
 }

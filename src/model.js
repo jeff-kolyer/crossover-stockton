@@ -10,8 +10,16 @@ export const statuses = {open:'Open',in_progress:'In progress',waiting:'Waiting'
 export const taskIcons = {open:'circle',in_progress:'working',waiting:'waiting',done:'checkcircle'};
 export const typeNames = {source_review:'Source review',field_observation:'Field observation',organization_contact:'Organization contact',follow_up:'Follow-up'};
 export const sections = {help:'Help Today',pathways:'Pathways',tasks:'Tasks',evidence:'Evidence'};
-export const recordType = r => r.id.startsWith('WORK-') ? 'Tasks' : /^(FLD|CPRA|PLAN|EDT)-/.test(r.id) ? 'Activities' : 'Records';
-export const typeIcon = category => ({Tasks:'clipboard',Activities:'note',Records:'file'}[category] || 'file');
+export const recordType = r => {
+  if (r.id.startsWith('WORK-')) return 'Task';
+  if (/^(FLD|PLAN)-/.test(r.id)) return 'Field observation';
+  if (/^(SHEL|GOV|CPRA)-/.test(r.id)) return 'Public record';
+  if (/^(NEWS|RESC|CARE)-/.test(r.id)) return 'External reporting';
+  if (r.kind === 'Proposal') return 'Proposal';
+  if (/^(EDT|ART)-/.test(r.id) || r.kind === 'Crossover article') return 'Crossover article';
+  return 'Public record';
+};
+export const typeIcon = category => ({ Task: 'clipboard', 'Field observation': 'note' }[category] || 'file');
 const cardCopy = {
   'PW-01': {match:'Volunteer at Stockton Animal Services', title:'Volunteer at the animal shelter', summary:'Check how volunteers can walk shelter dogs or take one out for the day.', image:'shelter', alt:'A volunteer beside a shelter dog', official:'GOV-2026-007'},
   'PW-02': {match:'Direct kibble & clean water drop-off for street dogs', title:'Food and water for street dogs', summary:'Confirm what supplies are needed and how to get them to the dogs.', image:'food', alt:'Food being poured into bowls for dogs', official:'RESC-2026-005'},
