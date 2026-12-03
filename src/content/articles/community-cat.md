@@ -14,6 +14,7 @@ tags: community-cat, stewardship, municipal-code, ripon, article
 sources:
   - Stockton Municipal Code — Chapter 6.04, Animal Services | https://ecode360.com/43675306
   - Save Our Kitties Stockton — Trap-Neuter-Release | https://www.sokstockton.org/tnr
+  - Stockton Animal Services — 2025 kennel reports, Crossover Data Explorer | https://crossoverstockton.org/explore/animal-care/#explore?year=2025&kind=Outcomes&sp=Cat
 onward:
   - Explore the Animal Services Data Explorer | /explore/animal-care/
 ---
@@ -36,6 +37,10 @@ Under Stockton’s ordinance:
 - Community cats are excluded from the usual limit of three cats per premises.
 
 The ordinance recognizes their existence and accommodates their presence in the community. But recognition is not necessarily care.
+
+## The scale of community-cat care
+
+According to [Stockton Animal Services’ 2025 kennel reports](/explore/animal-care/#explore?year=2025&kind=Outcomes&sp=Cat), roughly three in ten recorded cat outcomes (1,073 of 3,880, or 27.7%) were returns to the field or spay/neuter releases: 566 and 507, respectively. This points to the importance of community-cat care beyond the shelter. The reports count outcome events across the jurisdictions served, not unique cats, and do not establish that every sterilization release involved a community cat or that ongoing care was arranged.
 
 ## The paradox
 
