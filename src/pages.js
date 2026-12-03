@@ -20,7 +20,13 @@ function crossover() {
 function postScarcity() {
   return intro('Post-Scarcity', 'Capacity gives us a choice.', 'AI, robotics, and automation may let people produce more with less compulsory labor. What we do with that capacity remains a human decision.') +
     section('', 'A need does not arrive with a budget.', '<p>An injured dog may need transport, surgery, recovery, and a stable home. It cannot pay for any of them. More productive capacity could make care less dependent on a person or animal’s purchasing power.</p><p>That future is not here just because a technology exists. The services have to be available, coordinated, and reliable.</p>') +
-    section('soft-band', 'Start with useful tools.', '<p>Records can be easier to search. Volunteers can coordinate. Clinics can spend less time on administration. These are nearer uses for AI, provided people remain responsible for decisions and outcomes.</p><p>Robotics may later help with physical work and ecological restoration. Each claim has to be tested where it is used.</p>') +
+    section('soft-band', 'Post-scarcity engineering in practice.', '<p>Records can be easier to search. Volunteers can coordinate. Clinics can spend less time on administration. These are nearer uses for AI and practical software, provided people remain responsible for decisions and outcomes. Robotics may later help with physical work and ecological restoration, and each claim has to be tested where it is used.</p>' +
+      '<p>In Stockton and nearby communities, Crossover is exploring how organized care works in practice—distinguishing ongoing investigation and design proposals from demonstrated outcomes:</p>' +
+      '<ul class="question-list">' +
+      '<li><strong><a href="/ripon-dilemma">The Ripon Dilemma</a>:</strong> Observing how Ripon’s authorized community-cat care is organized, and exploring how better coordination tools might extend caregiver capacity without replacing human responsibility.</li>' +
+      '<li><strong>Caring for street dogs (<a href="/work">The Work</a> · <a href="/explore/animal-care/#investigations">Data Explorer</a>):</strong> Coordinating people, resources, public records, and technology around real needs documented in Stockton’s shelter and field-service records.</li>' +
+      '<li><strong><a href="/community-animal-park">The Community Animal Park</a>:</strong> A design proposal exploring organized animal care and shared community stewardship enabled by growing capacity.</li>' +
+      '</ul>') +
     section('', 'Power needs direction.', `<p>The same tools can widen surveillance, inequality, and conflict. More capability does not choose its own purpose.</p><p>Crossover’s question is where growing capacity should go first—and how we will know whether it reached the living need.</p>${onward('/stewardship', 'What stewardship asks of us')}`);
 }
 

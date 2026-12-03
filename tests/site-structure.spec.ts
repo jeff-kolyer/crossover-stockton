@@ -108,6 +108,16 @@ test('homepage links to Animal Services Explorer and CSV dataset is accessible',
   await expect(page.locator('header')).toContainText('Stockton, CA');
   await expect(page.locator('header')).toContainText('Animal Services Data Explorer');
   await expect(page.locator('header')).toContainText('Understanding the lives of animals through public records.');
+  await expect(page.locator('main')).toContainText('Key findings (2025 kennel reports)');
+  await expect(page.locator('main')).toContainText('4,068 / 4,042');
+  await expect(page.locator('main')).toContainText('1,073 cats returned or released');
+
+  await page.goto('/post-scarcity');
+  await expect(page.locator('main')).toContainText('Post-scarcity engineering in practice.');
+  await expect(page.locator('main').getByRole('link', { name: 'The Ripon Dilemma' })).toHaveAttribute('href', '/ripon-dilemma');
+  await expect(page.locator('main').getByRole('link', { name: 'The Community Animal Park' })).toHaveAttribute('href', '/community-animal-park');
+
+  await page.goto('/explore/animal-care/');
   await page.locator('#nav').getByRole('link', { name: 'Field records' }).click();
   await expect(page).toHaveURL(/\/explore\/animal-care\/#field-records$/);
   await expect(page.locator('main')).toContainText('7,183');
