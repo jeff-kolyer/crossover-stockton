@@ -15,6 +15,7 @@ sources:
   - Stocktonia (Nov. 19, 2026) — Ripon approves restrictions on feeding stray cats as city works to manage growing population | https://stocktonia.org/news/local-government/2026/11/19/ripon-approves-restrictions-on-feeding-stray-cats-as-city-works-to-manage-growing-population/
   - City of Ripon — Meeting Agendas & Minutes | https://www.cityofripon.org/392/Meeting-Agendas-Minutes
   - CBS News Sacramento — Report on Ripon cat-feeding restrictions (Nov. 2026) | https://www.youtube.com/watch?v=x7_BDjM662k
+  - Stockton Animal Services — 2025 kennel reports, Crossover Data Explorer | https://crossoverstockton.org/explore/animal-care/#explore?year=2025&kind=Outcomes&sp=Cat
 onward:
   - Read Spotlight: The Community Cat | /community-cat
   - Read proposal: The Community Animal Park | /community-animal-park
@@ -37,6 +38,10 @@ According to [Stocktonia’s November 19, 2026 reporting](https://stocktonia.org
 - **Abandonment penalties:** Abandoning an animal becomes a misdemeanor punishable by up to six months in jail, a fine of up to $1,000, or both, plus potential cost recovery.
 - **Shelter capacity constraints:** Ripon’s animal shelter has 11 cat cages (7 for domestic cats and 4 for feral cats) and cannot house the existing stray cat population at Stouffer Park.
 - **Authorized volunteer partnership:** Ripon Police Chief Daniel Sauer told Stocktonia that the city has partnered with a volunteer organization to address the cats at Stouffer Park, and that written feeding authorization can be granted under Police Department procedures—while noting the program had already reached capacity and could not accommodate additional volunteers.
+
+## The scale of community-cat care
+
+According to [Stockton Animal Services’ 2025 kennel reports](/explore/animal-care/#explore?year=2025&kind=Outcomes&sp=Cat), roughly three in ten recorded cat outcomes (1,073 of 3,880, or 27.7%) were returns to the field or spay/neuter releases: 566 and 507, respectively. This points to the importance of community-cat care beyond the shelter. The reports count outcome events across the jurisdictions served, not unique cats, and do not establish that every sterilization release involved a community cat or that ongoing care was arranged.
 
 ## A microcosm of post-scarcity engineering
 
