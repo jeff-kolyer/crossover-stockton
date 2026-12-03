@@ -6,11 +6,11 @@ test('workspace loads Pathways by default, displays all three counted tabs, and 
   await expect(page.locator('.site-header')).toContainText('crossover');
   await expect(page.locator('.site-header')).toContainText('The Work');
 
-  // Three counted tabs: Pathways (3), Open Tasks (7), Evidence (57)
+  // Three counted tabs: Pathways (3), Open Tasks (7), Evidence (58)
   await expect(page.locator('#work-tabs a')).toHaveCount(3);
   await expect(page.locator('#work-tabs')).toContainText('3');
   await expect(page.locator('#work-tabs')).toContainText('7');
-  await expect(page.locator('#work-tabs')).toContainText('57');
+  await expect(page.locator('#work-tabs')).toContainText('58');
 
   // Simplified pathway list renders all 3 pathways
   await expect(page.locator('.simple-list .path-card')).toHaveCount(3);
@@ -39,7 +39,7 @@ test('Evidence -> record panel Back & Close preserve scroll and opener focus', a
   await page.goto('/workspace.html#evidence');
   await expect(page).toHaveURL(/workspace\.html#evidence$/);
   await expect(page).toHaveTitle('Evidence · Crossover Stockton');
-  await expect(page.locator('#record-results')).toContainText('57 records');
+  await expect(page.locator('#record-results')).toContainText('58 records');
 
   await page.evaluate(() => window.scrollTo(0, 320));
   const savedScroll = await page.evaluate(() => window.scrollY);
@@ -93,13 +93,13 @@ test('pathway -> linked record traversal, direct evidence links, and Tasks searc
   await page.locator('#panel [data-action="back"]').click();
   await expect(page.locator('#panel')).toBeHidden();
   await expect(page).toHaveURL(/workspace\.html#evidence$/);
-  await expect(page.locator('#record-results')).toContainText('57 records');
+  await expect(page.locator('#record-results')).toContainText('58 records');
 
   await page.goto('/workspace.html#evidence/r/SHEL-2024-001');
   await page.locator('#panel [data-action="close"]').click();
   await expect(page.locator('#panel')).toBeHidden();
   await expect(page).toHaveURL(/workspace\.html#evidence$/);
-  await expect(page.locator('#record-results')).toContainText('57 records');
+  await expect(page.locator('#record-results')).toContainText('58 records');
 
   // Tasks tab and search filter
   await page.locator('#work-tabs a[href="#tasks"]').click();

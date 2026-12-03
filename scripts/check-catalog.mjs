@@ -32,7 +32,7 @@ for (const task of catalog.tasks ?? []) {
   for (const id of task.activity_record_ids ?? []) if (!activityIds.has(id)) errors.push(`${task.id}: missing activity ${id}`);
 }
 const ids = (items) => new Set(items.map((item) => item.originalId));
-if (curated.length !== 11 || presentation.length !== 46 || ui.length !== 57 || ledger.length !== 57) errors.push('catalog collection size mismatch');
+if (curated.length !== 10 || presentation.length !== 46 || ui.length !== 56 || ledger.length !== 56) errors.push('catalog collection size mismatch');
 const curatedIds = ids(curated);
 const presentationIds = ids(presentation);
 const uiIds = ids(ui);

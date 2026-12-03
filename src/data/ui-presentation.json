@@ -3116,36 +3116,6 @@
     "sourceSummary": "Verify the Explorer against source records, complete the privacy review, provide a downloadable redacted dataset, and publish the Explorer with a prominent link from the Crossover homepage."
   },
   {
-    "originalId": "CROSSOVER-COMMUNITY-CAT",
-    "category": "CROSSOVER_ARTICLE",
-    "categoryLabel": "Crossover article",
-    "status": "PUBLISHED",
-    "statusLabel": "Crossover analysis",
-    "tier": "CROSSOVER SPOTLIGHT // ARTICLE",
-    "dateAcquired": "2026-11-30",
-    "sourceAgency": "Crossover Stockton",
-    "spatialPrecision": "NO_PUBLIC_ARTIFACT",
-    "limitations": "Crossover editorial analysis and investigation questions grounded in Stockton Municipal Code Chapter 6.04 and local reporting; not independent agency evidence.",
-    "severityBasis": {
-      "level": "PUBLISHED",
-      "formula": "Crossover Spotlight article examining community cat designation vs. care responsibility.",
-      "corroboration": ""
-    },
-    "artifactType": "EDITORIAL_ARTICLE",
-    "checklistItems": [],
-    "extractedClaims": [],
-    "custodyChain": [
-      {
-        "date": "2026-11-30",
-        "actor": "Crossover Stockton",
-        "action": "Published at /community-cat"
-      }
-    ],
-    "agencyResponses": [],
-    "summary": "Examines Stockton Municipal Code Section 6.04.020 ('community cat') alongside Section 6.04.330 care standards, TNR limits, Ripon feeding restrictions, and organizing compassion around individual animals.",
-    "sourceSummary": "Examines Stockton Municipal Code Section 6.04.020 ('community cat') alongside Section 6.04.330 care standards, TNR limits, Ripon feeding restrictions, and organizing compassion around individual animals."
-  },
-  {
     "originalId": "CROSSOVER-COMMUNITY-ANIMAL-PARK",
     "category": "CROSSOVER_PROPOSAL",
     "categoryLabel": "Proposal",

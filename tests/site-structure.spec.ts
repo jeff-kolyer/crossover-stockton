@@ -17,7 +17,9 @@ test('editorial pages, sources, and tracker routes remain usable', async ({ page
     ['/post-scarcity', 'Capacity gives us a choice.'],
     ['/stewardship', 'Care for the whole living system.'],
     ['/community-animal-park', 'The Community Animal Park'],
-    ['/work', 'Follow what happens after we decide to help.'],
+    ['/community-cat', 'The Community Cat'],
+    ['/ripon-dilemma', 'The Ripon Dilemma'],
+    ['/work', 'See clearly. Act locally.'],
     ['/about', 'How Crossover works in Stockton.']
   ]) {
     await page.goto(route);

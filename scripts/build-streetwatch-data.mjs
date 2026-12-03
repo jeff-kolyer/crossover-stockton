@@ -1,4 +1,5 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { loadMarkdownArticles } from './lib-articles.mjs';
 
 const root = 'src/data';
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
@@ -40,10 +41,12 @@ const records = ledger.map(({ sourceId, displayId }) => {
   }
   return record;
 });
-if (records.length !== 57 || curated.size !== 11 || presentation.size !== 46 || uiPresentation.size !== 57) {
+if (records.length !== 56 || curated.size !== 10 || presentation.size !== 46 || uiPresentation.size !== 56) {
   throw new Error('StreetWatch catalog membership changed; review the record ledger and presentation files.');
 }
-const output = `${JSON.stringify(records, null, 2)}\n`;
+const md = await loadMarkdownArticles();
+const allRecords = [...records, ...md.records];
+const output = `${JSON.stringify(allRecords, null, 2)}\n`;
 await mkdir('public/data', { recursive: true });
 await writeFile('public/data/records.json', output);
 
@@ -82,7 +85,11 @@ const uiRecords = records.map((record) => {
 });
 await mkdir('src/generated', { recursive: true });
 await writeFile(
-  'src/generated/records.js',
-  `export const PRIMARY_RECORDS = ${JSON.stringify(uiRecords)};\nexport const STREETWATCH_RECORDS = ${JSON.stringify(records)};\n`
+  'src/generated/articles.js',
+  `export const articlePages = ${JSON.stringify(md.pages)};\n`
 );
-console.log(`Built ${records.length} StreetWatch records from ${source.size} source records and ${curated.size} curated records.`);
+await writeFile(
+  'src/generated/records.js',
+  `export const PRIMARY_RECORDS = ${JSON.stringify(uiRecords)};\nexport const STREETWATCH_RECORDS = ${JSON.stringify(allRecords)};\n`
+);
+console.log(`Built ${allRecords.length} StreetWatch records (${source.size} source, ${curated.size} curated, ${md.records.length} markdown articles).`);

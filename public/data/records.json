@@ -2240,44 +2240,6 @@
     "originalId": "task-validate-publish-animal-services-explorer"
   },
   {
-    "id": "PUB-2026-001",
-    "title": "The Community Cat",
-    "kind": "Crossover article",
-    "status": "Crossover analysis",
-    "publisher": "Crossover Stockton",
-    "date": "2026-11-30",
-    "checked": "2026-11-30",
-    "sourceUrl": "/community-cat",
-    "sourceLabel": "Read Spotlight: The Community Cat",
-    "summary": "Examines Stockton Municipal Code Section 6.04.020 ('community cat') alongside Section 6.04.330 care standards, TNR limits, Ripon feeding restrictions, and what it means to organize compassion around individual animals.",
-    "limits": "Crossover editorial analysis and interpretation grounded in municipal code and local reporting; not independent agency evidence.",
-    "artifact": "Crossover Spotlight article (/community-cat)",
-    "rows": [
-      {
-        "id": "code-definition",
-        "label": "Municipal code",
-        "value": "Section 6.04.020 & 6.04.330",
-        "unit": "",
-        "page": "Chapter 6.04",
-        "note": "Defines community cat and states food, water, and shelter standards without assigning a caregiver for unowned cats."
-      }
-    ],
-    "claims": [],
-    "custody": [
-      "Published November 30, 2026 at /community-cat."
-    ],
-    "response": "Crossover analysis and investigation questions.",
-    "errata": [],
-    "tags": [
-      "community-cat",
-      "stewardship",
-      "municipal-code",
-      "ripon",
-      "article"
-    ],
-    "originalId": "CROSSOVER-COMMUNITY-CAT"
-  },
-  {
     "id": "PUB-2026-002",
     "title": "The Community Animal Park",
     "kind": "Proposal",
@@ -2313,5 +2275,63 @@
       "post-scarcity"
     ],
     "originalId": "CROSSOVER-COMMUNITY-ANIMAL-PARK"
+  },
+  {
+    "id": "PUB-2026-001",
+    "title": "The Community Cat",
+    "kind": "Crossover article",
+    "status": "Crossover analysis",
+    "publisher": "Crossover Stockton",
+    "date": "2026-11-30",
+    "checked": "2026-11-30",
+    "sourceUrl": "/community-cat",
+    "sourceLabel": "Read article: The Community Cat",
+    "summary": "Examines Stockton Municipal Code Section 6.04.020 ('community cat') alongside Section 6.04.330 care standards, TNR limits, Ripon feeding restrictions, and organizing compassion around individual animals.",
+    "limits": "Crossover editorial analysis and investigation questions grounded in Stockton Municipal Code Chapter 6.04 and local reporting; not independent agency evidence.",
+    "artifact": "Crossover article (/community-cat)",
+    "rows": [],
+    "claims": [],
+    "custody": [
+      "Published November 30, 2026 at /community-cat."
+    ],
+    "response": "Crossover analysis.",
+    "errata": [],
+    "tags": [
+      "community-cat",
+      "stewardship",
+      "municipal-code",
+      "ripon",
+      "article"
+    ],
+    "originalId": "MD-COMMUNITY-CAT"
+  },
+  {
+    "id": "PUB-2026-003",
+    "title": "The Ripon Dilemma",
+    "kind": "Crossover article",
+    "status": "Crossover analysis",
+    "publisher": "Crossover Stockton",
+    "date": "2026-12-02",
+    "checked": "2026-12-02",
+    "sourceUrl": "/ripon-dilemma",
+    "sourceLabel": "Read article: The Ripon Dilemma",
+    "summary": "Explores Ripon's Ordinance 941 and authorized Stouffer Park volunteer feeding partnership as a microcosm of post-scarcity engineering—distinguishing reported facts from open questions about the group's identity, capacity, and daily care.",
+    "limits": "Crossover editorial reflection grounded in Stocktonia's November 19, 2026 reporting and Ripon city records; Crossover has not yet conducted firsthand observations in Ripon.",
+    "artifact": "Crossover article (/ripon-dilemma)",
+    "rows": [],
+    "claims": [],
+    "custody": [
+      "Published December 2, 2026 at /ripon-dilemma."
+    ],
+    "response": "Crossover analysis.",
+    "errata": [],
+    "tags": [
+      "ripon",
+      "community-cat",
+      "post-scarcity",
+      "stewardship",
+      "article"
+    ],
+    "originalId": "MD-RIPON-DILEMMA"
   }
 ]

@@ -1,7 +1,7 @@
 import pathways from './data/pathways.json' with { type: 'json' };
 import { homePage } from './home.js';
 import { communityAnimalPark } from './article-park.js';
-import { communityCat } from './article-community-cat.js';
+import { articlePages } from './generated/articles.js';
 
 const repo = 'https://github.com/jeff-kolyer/crossover-stockton';
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -34,9 +34,9 @@ function stewardship() {
 
 function work() {
   const rows = pathways.map(pathway => `<a class="investigation-row" href="/workspace.html#pathways/p/${encodeURIComponent(pathway.id)}"><span class="status">${esc(pathway.stage)}</span><strong>${esc(pathway.title)}</strong><span class="investigation-org">${esc(pathway.org)}</span><span class="investigation-open">Open pathway <span aria-hidden="true">→</span></span></a>`).join('');
-  return intro('The Work · Stockton', 'Follow what happens after we decide to help.', 'Crossover is checking which routes to care exist for stray dogs and community cats in Stockton, where those routes stop, and what would make them dependable.') +
-    `<section class="section editorial-section soft-band"><div class="wrap"><div class="reading"><h2>Pathways in progress.</h2><p>These records describe what is being checked. A contact attempt is not confirmed access to care.</p></div><div class="investigation-list">${rows}</div></div></section>` +
-    `<section class="section editorial-section"><div class="wrap reading"><h2>Look behind a claim.</h2><p>Follow pathways, tasks, and evidence side by side—seeing what has been done, what remains open, and how a conclusion was reached.</p><div class="work-deep-links"><a href="/workspace.html#pathways">Pathways <span aria-hidden="true">→</span></a><a href="/workspace.html#tasks">Tasks <span aria-hidden="true">→</span></a><a href="/workspace.html#evidence">Evidence <span aria-hidden="true">→</span></a></div></div></section>`;
+  return intro('The Work · Stockton', 'See clearly. Act locally.', 'We observe how care is organized in Stockton, learn from those already doing the work, and discover where we can contribute.') +
+    `<section class="section editorial-section soft-band"><div class="wrap"><div class="reading"><h2>Pathways in progress.</h2><p>We explore how care already happens and develop new ways for people and technology to contribute.</p></div><div class="investigation-list">${rows}</div></div></section>` +
+    `<section class="section editorial-section"><div class="wrap reading"><h2>Explore the work.</h2><p>Follow our progress, see what we’ve learned, and discover what remains to be done.</p><div class="work-deep-links"><a href="/workspace.html#pathways">Pathways <span aria-hidden="true">→</span></a><a href="/workspace.html#tasks">Tasks <span aria-hidden="true">→</span></a><a href="/workspace.html#evidence">Evidence <span aria-hidden="true">→</span></a></div></div></section>`;
 }
 
 function about() {
@@ -77,14 +77,10 @@ export const pages = {
     description: 'A post-scarcity engineering proposal for turning stray-animal response into shared community stewardship.',
     render: communityAnimalPark
   },
-  '/community-cat': {
-    title: 'The Community Cat',
-    description: 'If an animal belongs to the community, what responsibility does the community have for that animal?',
-    render: communityCat
-  },
+  ...Object.fromEntries(Object.entries(articlePages).map(([route, a]) => [route, { title: a.title, description: a.description, render: () => a.html }])),
   '/work': {
     title: 'The Work',
-    description: 'Crossover is checking which routes to care exist for stray dogs and community cats in Stockton, where those routes stop, and what would make them dependable.',
+    description: 'We observe how care is organized in Stockton, learn from those already doing the work, and discover where we can contribute.',
     render: work
   },
   '/about': {
