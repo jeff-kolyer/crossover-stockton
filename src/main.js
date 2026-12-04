@@ -162,21 +162,22 @@ function secondaryPanels() {
   return '<div class="secondary-grid"><section class="work-panel">' + groupTitle('Open tasks', inLink('tasks', 'View tasks', 'panel-link')) + (tt.length ? join(tt.map(t => taskRow(t, true))) : '<p class="panel-empty">All tasks are complete.</p>') + '</section><section class="work-panel">' + groupTitle('Latest evidence', inLink('evidence', 'View evidence', 'panel-link')) + (rr.length ? join(rr.map(r => recordRow(r, true))) : '<p class="panel-empty">No records yet.</p>') + '</section></div>';
 }
 function renderPathways() {
-  const list = pathways.map(p => {
-    const c = presentation(p, seed), tasksCount = pathTasks(p).length, evidenceCount = pathRecords(p).length;
-    return inLink(child('p', p.id),
-      '<div class="pc-content"><div class="pc-kicker">' + badge(p.stage) + '<span class="id">' + esc(p.id) + '</span></div><h3>' + esc(c.title) + '</h3><div class="pc-org">' + esc(p.org) + '</div><p class="pc-summary">' + esc(c.summary) + '</p>' + nextCheckHTML(p) + '</div><div class="pc-foot"><div class="pc-meta"><span>' + icon('clipboard', 15) + plural(tasksCount, 'task') + '</span><span>' + icon('files', 15) + plural(evidenceCount, 'record') + '</span></div><span class="chevron">' + icon('right', 17) + '</span></div>',
-      'path-card');
+  const cols = stageNames.map(stage => {
+    const items = pathways.filter(p => p.stage === stage);
+    const cards = items.map(p => {
+      const c = presentation(p, seed), tasksCount = pathTasks(p).length, evidenceCount = pathRecords(p).length;
+      return inLink(child('p', p.id),
+        '<div class="pc-content"><div class="pc-kicker"><span class="id">' + esc(p.id) + '</span></div><h3>' + esc(c.title) + '</h3><div class="pc-org">' + esc(p.org) + '</div><p class="pc-summary">' + esc(c.summary) + '</p></div><div class="pc-foot"><div class="pc-meta"><span>' + icon('clipboard', 15) + plural(tasksCount, 'task') + '</span><span>' + icon('files', 15) + plural(evidenceCount, 'record') + '</span></div><span class="chevron">' + icon('right', 17) + '</span></div>',
+        'path-card mini');
+    });
+    return '<div class="board-col' + (stage === boardStage ? ' mobile-on' : '') + '"><div class="col-head">' + badge(stage) + '<span>' + items.length + '</span></div>' + (cards.length ? join(cards) : '<div class="col-empty">No pathways</div>') + '</div>';
   });
-  return sectionHead('Stockton', 'Pathways', 'Ways to make a difference we are checking in Stockton. Tap a pathway to see what we’ve tried, what’s next, and the evidence behind it.', 'route') +
-    '<section class="path-section" aria-labelledby="track-title"><h2 id="track-title" class="sr">Tracked pathways</h2><div class="simple-list">' + join(list) + '</div>' +
-    '<div class="simple-link-group">' +
-    inLink('tasks', 'Tasks <span>(' + openTasks().length + ')</span> →', 'simple-link') +
-    inLink('evidence', 'Evidence <span>(' + records.size + ')</span> →', 'simple-link') +
-    '</div></section>';
+  return sectionHead('Open working record', 'Pathways', '', 'route') +
+    '<div class="board-stage-picker"><label for="board-stage">Stage</label>' + selectBox('board-stage', 'Stage', stageNames.map(s => [s, s + ' (' + pathways.filter(p => p.stage === s).length + ')']), boardStage) + '</div>' +
+    '<section class="path-section" aria-labelledby="track-title"><h2 id="track-title" class="sr">Tracked pathways</h2><div class="kanban">' + join(cols) + '</div></section>';
 }
 function sectionHead(over, title, desc, iconName) {
-  return '<div class="section-head"><div class="section-symbol">' + icon(iconName, 24) + '</div><div><p class="section-over">' + esc(over) + '</p><h1 tabindex="-1">' + esc(title) + '</h1><p class="lead">' + esc(desc) + '</p></div></div>';
+  return '<div class="section-head"><div class="section-symbol">' + icon(iconName, 24) + '</div><div><p class="section-over">' + esc(over) + '</p><h1 tabindex="-1">' + esc(title) + '</h1>' + (desc ? '<p class="lead">' + esc(desc) + '</p>' : '') + '</div></div>';
 }
 function searchField(id, value, label) {
   return '<label class="search-field">' + icon('search', 18) + '<input id="' + id + '" type="search" value="' + esc(value) + '" placeholder="' + esc(label) + '" aria-label="' + esc(label) + '"></label>';
@@ -185,24 +186,22 @@ function selectBox(id, label, entries, value) {
   return '<label class="select-wrap"><span class="sr">' + esc(label) + '</span><select id="' + id + '" aria-label="' + esc(label) + '">' + join(entries.map(([k, l]) => '<option value="' + esc(k) + '" ' + (k === value ? 'selected' : '') + '>' + esc(l) + '</option>')) + '</select>' + icon('down', 16) + '</label>';
 }
 function taskResults() {
-  const tt = tasks.filter(t => (taskFilter === 'all' || t.status === taskFilter) && taskText(t).includes(taskQuery.trim().toLowerCase())).sort((a, b) => (a.status === 'in_progress' ? -1 : 0) - (b.status === 'in_progress' ? -1 : 0));
+  const tt = tasks.filter(t => (taskFilter === 'all' || (taskFilter === 'unfinished' ? t.status !== 'done' : t.status === taskFilter)) && taskText(t).includes(taskQuery.trim().toLowerCase())).sort((a, b) => (a.status === 'in_progress' ? -1 : 0) - (b.status === 'in_progress' ? -1 : 0));
   return '<p class="result-label">' + plural(tt.length, 'task') + '</p>' + (tt.length ? '<div class="table-list">' + join(tt.map(t => taskRow(t))) + '</div>' : empty('tasks', 'No matching tasks', 'Try a different status or search term.', button('Clear search and status', 'data-action="clear-task"')));
 }
 function tasksPage() {
-  return sectionHead('The next checks', 'Tasks', 'Simple calls, visits, and record checks still needed to learn whether a pathway works.', 'clipboard') +
+  const pills = [['all', 'All'], ['unfinished', 'Unfinished'], ['open', 'Open'], ['in_progress', 'In progress'], ['waiting', 'Waiting'], ['done', 'Done']];
+  return sectionHead('Open working record', 'Tasks', '', 'clipboard') +
     '<div class="data-tools">' + searchField('task-q', taskQuery, 'Search tasks') + '</div>' +
-    '<div id="task-results">' + taskResults() + '</div>' +
-    '<div class="simple-link-group">' +
-    inLink('pathways', 'Pathways <span>(' + pathways.length + ')</span> →', 'simple-link') +
-    inLink('evidence', 'Evidence <span>(' + records.size + ')</span> →', 'simple-link') +
-    '</div>';
+    '<div class="filter-pills" role="group" aria-label="Filter tasks by status">' + join(pills.map(([k, l]) => button(l, 'data-task-status="' + k + '" aria-pressed="' + (taskFilter === k) + '"', 'filter-pill' + (taskFilter === k ? ' active' : '')))) + '</div>' +
+    '<div id="task-results">' + taskResults() + '</div>';
 }
 function recordResults() {
   const rr = newest(db.records.filter(r => (evidenceFilter === 'All' || recordType(r) === evidenceFilter) && recordText(r).includes(evidenceQuery.trim().toLowerCase())));
   return '<p class="result-label">' + plural(rr.length, 'record') + '</p>' + (rr.length ? '<div class="table-list">' + join(rr.map(r => recordRow(r))) + '</div>' : empty('files', 'No matching evidence', 'Try a different record type, agency, or keyword.', button('Clear search and type', 'data-action="clear-record"')));
 }
 function evidencePage() {
-  return sectionHead('How we know', 'Evidence', 'Public records, external reporting, field observations, Crossover articles, proposals, and tasks.', 'files') +
+  return sectionHead('Open working record', 'Evidence', '', 'files') +
     '<div class="data-tools">' + searchField('record-q', evidenceQuery, 'Search by title, agency, or record ID') + selectBox('record-filter', 'Filter records by type', [['All', 'All types'], ['Public record', 'Public records'], ['External reporting', 'External reporting'], ['Field observation', 'Field observations'], ['Crossover article', 'Crossover articles'], ['Proposal', 'Proposals'], ['Task', 'Tasks']], evidenceFilter) + '</div>' +
     '<div id="record-results">' + recordResults() + '</div>';
 }
@@ -447,6 +446,7 @@ document.addEventListener('click', e => {
   }
   if (a === 'clear-filters') { clearFilters(); dirty = true; if (route.top?.kind === 'filters') popPanel(); else render(); return; }
   if (a === 'clear-task') { taskQuery = ''; taskFilter = 'all'; refresh(); return; }
+  if (el.dataset.taskStatus) { taskFilter = el.dataset.taskStatus; document.querySelectorAll('.filter-pill').forEach(b => { const on = b.dataset.taskStatus === taskFilter; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); }); $('#task-results').innerHTML = taskResults(); return; }
   if (a === 'clear-record') { evidenceQuery = ''; evidenceFilter = 'All'; refresh(); return; }
   if (a === 'source-refresh') { void refreshSource(); return; }
   if (el.matches('a[href="#main"]') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {

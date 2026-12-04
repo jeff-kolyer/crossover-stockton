@@ -2794,9 +2794,9 @@ dialog.search-panel {
 }
 
 .work-tab.selected {
-  background: var(--yellow-soft);
-  border-color: var(--yellow);
-  color: var(--ink);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
   font-weight: 600;
 }
 
@@ -2807,5 +2807,60 @@ dialog.search-panel {
 }
 
 .work-tab.selected span {
-  color: var(--yellow-ink);
+  color: rgba(255, 255, 255, .85);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.filter-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: .88rem;
+  cursor: pointer;
+}
+
+.filter-pill:hover {
+  background: var(--soft);
+  color: var(--ink);
+}
+
+.filter-pill.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  body:has(#panel) .site-header,
+  body:has(#panel) .site-footer {
+    display: none;
+  }
+
+  body:has(#panel) .main {
+    padding: 0;
+    max-width: 100%;
+  }
+
+  body:has(#panel) .detail-page {
+    border: 0;
+    border-radius: 0;
+    min-height: 100dvh;
+    box-shadow: none;
+  }
+
+  body:has(#panel) .dialog-bar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--surface);
+  }
 }

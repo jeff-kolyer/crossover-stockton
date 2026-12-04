@@ -12,9 +12,9 @@ test('workspace loads Pathways by default, displays all three counted tabs, and 
   await expect(page.locator('#work-tabs')).toContainText('7');
   await expect(page.locator('#work-tabs')).toContainText('58');
 
-  // Simplified pathway list renders all 3 pathways
-  await expect(page.locator('.simple-list .path-card')).toHaveCount(3);
-  await expect(page.locator('.simple-list .path-card').first()).toBeVisible();
+  // Pathways board renders all 3 pathway cards and the first is visible
+  await expect(page.locator('.path-card')).toHaveCount(3);
+  await expect(page.locator('.path-card').first()).toBeVisible();
 
   const width = testInfo.project.use.viewport!.width;
   const size = await page.evaluate(() => ({
