@@ -13,7 +13,7 @@ test('editorial pages, sources, and tracker routes remain usable', async ({ page
   await expect(page.locator('.identity svg')).toBeVisible();
 
   for (const [route, heading] of [
-    ['/crossover', 'The mind can change what we see.'],
+    ['/crossover', 'The Crossover'],
     ['/post-scarcity', 'Capacity gives us a choice.'],
     ['/stewardship', 'Care for the whole living system.'],
     ['/community-animal-park', 'The Community Animal Park'],
