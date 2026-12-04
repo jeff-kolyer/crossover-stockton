@@ -2,9 +2,9 @@ import { test, expect } from '@playwright/test';
 
 test('editorial pages, sources, and tracker routes remain usable', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Where should we spend our time?' }).first()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Wanting to help is simpler than knowing how.' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'The Ripon dilemma' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'From awareness to action.' })).toBeVisible();
   await expect(page.locator('main')).toContainText('30–40M');
   await expect(page.locator('main')).toContainText('5.8M');
   await expect(page.locator('iframe[title="CBS News Sacramento report on Ripon cat-feeding restrictions"]')).toHaveAttribute('src', /x7_BDjM662k/);
@@ -29,7 +29,8 @@ test('editorial pages, sources, and tracker routes remain usable', async ({ page
   await expect(page.locator('a[href="https://www.linkedin.com/in/jeff-kolyer"]')).toBeVisible();
   await expect(page.locator('.site-footer a[href="/about"]')).toBeVisible();
   await page.goto('/stewardship');
-  await expect(page.locator('iframe[title="Planetary stewardship in miniature"]')).toHaveAttribute('src', /K9VX_vF_rpU/);
+  await expect(page.locator('iframe[title="CBS News Sacramento report on Ripon cat-feeding restrictions"]')).toHaveAttribute('src', /x7_BDjM662k/);
+  await expect(page.locator('main')).toContainText('The Ripon dilemma');
 
   await page.goto('/workspace.html#pathways');
   await expect(page.locator('#page')).toContainText('Tracked pathways');

@@ -92,9 +92,9 @@ export function homePage() {
     <section class="section">
       <div class="wrap">
         <div class="time-return" style="margin-top:0;padding-top:0;border-top:0">
-          <p class="eyebrow">Returning to the central question</p>
-          <h3>Where should we spend our time?</h3>
-          <p>Not because recreation, beauty, or personal freedom lack value—they are part of life. But because post-scarcity gives us the chance to ask what actually needs doing in the world, starting right where we live.</p>
+          <p class="eyebrow">How can we help?</p>
+          <h3>From awareness to action.</h3>
+          <p>Crossover explores three connected ideas: recognizing our unconsciousness, understanding the possibilities of post-scarcity, and becoming conscious stewards of the living world. In Stockton, we are putting those ideas into practice.</p>
         </div>
 
         <div class="nav-cards">
