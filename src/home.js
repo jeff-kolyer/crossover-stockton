@@ -23,68 +23,89 @@ export function homePage() {
 
     <section class="section soft-band">
       <div class="wrap">
-        <div class="reading">
-          <p class="eyebrow">The scale of the problem</p>
-          <h2>One doorstep connects to millions of lives.</h2>
-          <p>Across the United States, millions of dogs and cats live in the gap between human goodwill and functioning care systems.</p>
+        <div class="two-col" style="align-items:center;gap:28px">
+          <div class="reading">
+            <p class="eyebrow">December 3, 2026 · Stewardship Spotlight</p>
+            <h2>An overlooked challenge of planetary stewardship.</h2>
+            <p>Millions of cats live among us without necessarily having someone responsible for their daily care.</p>
+            <p>What does it actually mean to be a community cat? And what responsibility does the community have for that animal?</p>
+          </div>
+          <figure style="margin:0">
+            <img src="/assets/community-cat.jpg" alt="An ear-tipped tabby community cat sitting outdoors" loading="lazy" style="display:block;width:100%;height:auto;border-radius:10px">
+          </figure>
         </div>
-        <div class="scale-grid">
+        <div class="scale-grid" style="margin-top:24px">
           <div class="scale-card">
             <strong>30–40M</strong>
-            <span>Estimated community cats living outdoors in the United States.</span>
+            <span>Estimated community cats living outdoors in the United States. (${source('https://humanepro.org/page/managing-community-cats', 'HumanePro')})</span>
           </div>
           <div class="scale-card">
-            <strong>5.8M</strong>
-            <span>Approximate U.S. dog and cat shelter and rescue admissions in 2025.</span>
+            <strong>27.7%</strong>
+            <span>Recorded cat outcomes classified as field returns or spay/neuter releases in Stockton Animal Services’ 2025 reports (1,073 of 3,880).</span>
           </div>
         </div>
-        <p class="sources">Sources: ${source('https://humanepro.org/page/managing-community-cats', 'HumanePro')} and ${source('https://www.shelteranimalscount.org/2025-report', 'Shelter Animals Count 2025 report')}.</p>
-        <p style="margin-top:16px"><a class="text-link" href="/explore/animal-care/">Explore current data from Stockton →</a></p>
+        <div class="reading" style="margin-top:20px">
+          <p>In nearby Ripon, new restrictions on feeding stray and feral cats bring these questions into everyday community life. How do we organize compassion rather than simply restrict it?</p>
+          <div class="actions">
+            <a class="btn primary" href="/community-cat">Read The Community Cat →</a>
+            <a class="btn" href="/ripon-dilemma">Read The Ripon Dilemma →</a>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap">
         <div class="reading">
-          <p class="eyebrow">Planetary stewardship in miniature</p>
-          <h2>The Ripon dilemma</h2>
-          <p>In nearby Ripon, California, the City Council voted in November 2026 to restrict feeding stray and feral cats on public property without written authorization.</p>
+          <p class="eyebrow">Research · Understanding the animal care gap</p>
+          <h2>Community cats. Stray dogs.</h2>
         </div>
-        <div class="video-layout">
-          <div>
-            <div class="video-frame">
-              <iframe src="https://www.youtube-nocookie.com/embed/x7_BDjM662k" title="CBS News Sacramento report on Ripon cat-feeding restrictions" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            </div>
-            <p class="caption">CBS News Sacramento report on the Ripon vote (Nov 2026). ${source('https://www.youtube.com/watch?v=x7_BDjM662k', 'Watch on YouTube')} · ${source('https://www.cityofripon.org/392/Meeting-Agendas-Minutes', 'City of Ripon meeting records')}.</p>
+        <div class="two-col" style="margin:18px 0;gap:16px">
+          <div class="info-card">
+            <h3>Community cats</h3>
+            <p>Recognized in Stockton’s municipal code as a distinct category of animal.</p>
           </div>
-          <div class="two-col" style="grid-template-columns:1fr;gap:16px">
-            <div class="info-card">
-              <h3>Why residents feed</h3>
-              <p>People see hungry animals in front of them and want to prevent suffering. Leaving an animal to starve feels wrong when food is right in the kitchen.</p>
-            </div>
-            <div class="info-card">
-              <h3>Why others worry</h3>
-              <p>Unplanned feeding can concentrate unsterilized cats, increase sanitation and neighborhood friction, spread disease, and put pressure on local wildlife.</p>
-            </div>
-            <div class="info-card">
-              <h3>What Crossover asks instead</h3>
-              <p>We don’t ask you to pick a side. We ask: <strong>what is actually happening, and what system would best care for the cats, the wildlife, and the community?</strong></p>
-              <p style="margin-top:12px"><a class="text-link" href="/ripon-dilemma">Read article: The Ripon Dilemma →</a></p>
-              <p style="margin-top:8px"><a class="text-link" href="/community-animal-park">Read the proposal: The Community Animal Park →</a></p>
-            </div>
+          <div class="info-card">
+            <h3>Stray dogs</h3>
+            <p>No equivalent designation as community dogs.</p>
+          </div>
+        </div>
+        <div class="reading">
+          <p>Dogs and cats enter our animal care system in nearly equal numbers—4,068 cat intakes and 4,042 dog intakes in Stockton Animal Services’ 2025 kennel reports. Yet we have developed very different approaches to their lives outside human households.</p>
+          <p>Why? What happens to these animals under each system? And what can we learn from the public records?</p>
+        </div>
+        <div class="info-card" style="margin-top:20px">
+          <p class="eyebrow">Public data · Stockton Animal Services</p>
+          <p style="font-size:1.75rem;font-weight:700;margin:4px 0 6px;letter-spacing:-.02em">7,183</p>
+          <p>Field-service case records (October 2025–September 2026) obtained through a Crossover public records request, alongside 2024–2025 shelter intake and outcome statistics.</p>
+          <div class="actions">
+            <a class="btn primary" href="/explore/animal-care/">Open the Animal Services Data Explorer</a>
           </div>
         </div>
       </div>
     </section>
 
     <section class="section soft-band">
-      <div class="wrap reading">
-        <p class="eyebrow">Local public records</p>
-        <h2>Understanding the animal care gap</h2>
-        <p>Before proposing solutions in Stockton, we need to see what is actually happening. Explore 2024–2025 Stockton Animal Services kennel intake and outcome figures alongside 7,183 redacted field-service call records (October 2025–September 2026) in our standalone data explorer.</p>
-        <div class="actions">
-          <a class="btn primary" href="/explore/animal-care/">Explore the data</a>
-          <a class="btn" href="/community-cat">Spotlight: The Community Cat →</a>
+      <div class="wrap">
+        <div class="reading">
+          <p class="eyebrow">Stewardship in practice</p>
+          <h2>From a burden to a purpose.</h2>
+          <p>We ordinarily regard stray animals as a problem that needs to be managed. But what if caring for these animals became something that enriched the lives of the people in a community?</p>
+          <p>Instead of asking how we can get these animals out of our way, we begin asking how we can organize our lives to include their care.</p>
+          <p>As with so many human problems, lasting improvement begins with consciousness. It means people recognizing their responsibility to sterilize, socialize, and properly care for their animals. It means becoming aware of the consequences of our own behavior rather than leaving those consequences for someone else to manage.</p>
+          <p>Technology can expand our capacity to care, but consciousness determines whether we use that capacity responsibly.</p>
+          <p>That is the crossover itself, expressed in something tangible: animals once regarded as a burden become an opportunity for meaningful human purpose.</p>
+        </div>
+        <div class="two-col" style="margin-top:24px;gap:24px;align-items:center">
+          <figure style="margin:0">
+            <img src="/assets/community-animal-park.jpg" alt="Architectural concept illustration of a Community Animal Park with timber pavilions, solar panels, wildflowers, dogs, and visitors" loading="lazy" style="display:block;width:100%;height:auto;border-radius:10px">
+          </figure>
+          <div class="info-card">
+            <p class="eyebrow">A Crossover proposal</p>
+            <h3>The Community Animal Park</h3>
+            <p>Exploring how an animal care system could organize human compassion around the actual needs of animals.</p>
+            <p style="margin-top:12px"><a class="text-link" href="/community-animal-park">Explore the proposal →</a></p>
+          </div>
         </div>
       </div>
     </section>

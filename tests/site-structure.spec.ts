@@ -3,11 +3,13 @@ import { test, expect } from '@playwright/test';
 test('editorial pages, sources, and tracker routes remain usable', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Wanting to help is simpler than knowing how.' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'The Ripon dilemma' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'An overlooked challenge of planetary stewardship.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Community cats. Stray dogs.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'From a burden to a purpose.' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'From awareness to action.' })).toBeVisible();
   await expect(page.locator('main')).toContainText('30–40M');
-  await expect(page.locator('main')).toContainText('5.8M');
-  await expect(page.locator('iframe[title="CBS News Sacramento report on Ripon cat-feeding restrictions"]')).toHaveAttribute('src', /x7_BDjM662k/);
+  await expect(page.locator('main')).toContainText('27.7%');
+  await expect(page.locator('main')).toContainText('7,183');
   await expect(page.locator('.identity')).toContainText('crossover');
   await expect(page.locator('.identity svg')).toBeVisible();
 
@@ -92,12 +94,12 @@ test('homepage links to Animal Services Explorer and CSV dataset is accessible',
   page.on('pageerror', err => errors.push(err.message));
 
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Understanding the animal care gap' })).toBeVisible();
-  const exploreLink = page.getByRole('link', { name: 'Explore the data' });
+  await expect(page.getByRole('heading', { name: 'Community cats. Stray dogs.' })).toBeVisible();
+  const exploreLink = page.getByRole('link', { name: 'Open the Animal Services Data Explorer' });
   await expect(exploreLink).toHaveAttribute('href', '/explore/animal-care/');
   await expect(exploreLink).not.toHaveAttribute('target', '_blank');
 
-  await page.getByRole('link', { name: /Spotlight: The Community Cat/i }).click();
+  await page.getByRole('link', { name: /Read The Community Cat/i }).click();
   await expect(page).toHaveURL(/\/community-cat$/);
   await expect(page.getByRole('heading', { name: 'The Community Cat' })).toBeVisible();
   await expect(page.locator('main')).toContainText('Section 6.04.020');
