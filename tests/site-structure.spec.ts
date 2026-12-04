@@ -5,7 +5,6 @@ test('editorial pages, sources, and tracker routes remain usable', async ({ page
   await expect(page.getByRole('heading', { name: 'Where should we spend our time?' }).first()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Wanting to help is simpler than knowing how.' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'The Ripon dilemma' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Three hopes as machines take on routine work' })).toBeVisible();
   await expect(page.locator('main')).toContainText('30–40M');
   await expect(page.locator('main')).toContainText('5.8M');
   await expect(page.locator('iframe[title="CBS News Sacramento report on Ripon cat-feeding restrictions"]')).toHaveAttribute('src', /x7_BDjM662k/);
@@ -113,6 +112,7 @@ test('homepage links to Animal Services Explorer and CSV dataset is accessible',
   await expect(page.locator('main')).toContainText('1,073 cats returned or released');
 
   await page.goto('/post-scarcity');
+  await expect(page.getByRole('heading', { name: 'Three hopes as machines take on routine work' })).toBeVisible();
   await expect(page.locator('main')).toContainText('Post-scarcity engineering in practice.');
   await expect(page.locator('main').getByRole('link', { name: 'The Ripon Dilemma' })).toHaveAttribute('href', '/ripon-dilemma');
   await expect(page.locator('main').getByRole('link', { name: 'The Community Animal Park' })).toHaveAttribute('href', '/community-animal-park');

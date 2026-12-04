@@ -5,10 +5,10 @@ export function homePage() {
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">From scarcity to stewardship</p>
-          <h1>Where should we spend our time?</h1>
-          <p class="lead">As AI and robotics take over more of the work required to keep society running, humanity faces a real question: if we don’t have to spend most of our lives just securing survival, what should we live for?</p>
-          <p>Crossover explores that shift—from an existence organized mainly around ourselves toward conscious stewardship of the living world. And it begins with something ordinary.</p>
+          <p class="eyebrow">The Animal Outside the Door</p>
+          <h1>Wanting to help is simpler than knowing how.</h1>
+          <p class="lead">Most of the time, we’re absorbed in our own lives—our responsibilities, security, possessions, relationships, and plans. An animal outside the door may barely register.</p>
+          <p>Crossover calls this <em>unconsciousness</em>: living largely through evolutionary conditioning, experiencing the world mainly in relation to ourselves. That isn’t a judgment about good or bad people. It’s a condition we can all recognize.</p>
           <div class="actions">
             <a class="btn primary" href="/work">See the work in Stockton</a>
             <a class="btn" href="/crossover">Read the philosophy</a>
@@ -22,24 +22,6 @@ export function homePage() {
     </section>
 
     <section class="section soft-band">
-      <div class="wrap reading">
-        <p class="eyebrow">The Animal Outside the Door</p>
-        <h2>Wanting to help is simpler than knowing how.</h2>
-        <p>Most of the time, we’re absorbed in our own lives—our responsibilities, security, possessions, relationships, and plans. An animal outside the door may barely register.</p>
-        <p>Crossover calls this <em>unconsciousness</em>: living largely through evolutionary conditioning, experiencing the world mainly in relation to ourselves. That isn’t a judgment about good or bad people. It’s a condition we can all recognize.</p>
-        <p>Then something shifts. You notice another living creature, recognize that its life matters on its own terms, and want to help. Immediately, real-world complexity opens up:</p>
-        <div class="question-box">
-          <p><strong>What actually happens next?</strong></p>
-          <ul class="question-list">
-            <li>Should you feed the animal, or does it belong to a neighbor?</li>
-            <li>Is it already receiving care? Will feeding attract more animals?</li>
-            <li>What about neighbors, reproduction, disease, and native wildlife?</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
       <div class="wrap">
         <div class="reading">
           <p class="eyebrow">The scale of the problem</p>
@@ -61,7 +43,7 @@ export function homePage() {
       </div>
     </section>
 
-    <section class="section soft-band">
+    <section class="section">
       <div class="wrap">
         <div class="reading">
           <p class="eyebrow">Planetary stewardship in miniature</p>
@@ -95,7 +77,7 @@ export function homePage() {
       </div>
     </section>
 
-    <section class="section">
+    <section class="section soft-band">
       <div class="wrap reading">
         <p class="eyebrow">Local public records</p>
         <h2>Understanding the animal care gap</h2>
@@ -107,32 +89,9 @@ export function homePage() {
       </div>
     </section>
 
-    <section class="section soft-band">
+    <section class="section">
       <div class="wrap">
-        <div class="reading">
-          <p class="eyebrow">The crossover, from me to us</p>
-          <h2>Three hopes as machines take on routine work</h2>
-          <p>Technology alone doesn’t decide what we live for. As AI and robotics replace more human labor, Crossover is built around three simple hopes:</p>
-        </div>
-        <div class="hopes-grid">
-          <div class="hope-card">
-            <span class="hope-num">1</span>
-            <p>More people will become conscious—less trapped in fear, status, and self-centered stories.</p>
-          </div>
-          <div class="hope-card">
-            <span class="hope-num">2</span>
-            <p>They will have more time to care about reality and the living world around them.</p>
-          </div>
-          <div class="hope-card">
-            <span class="hope-num">3</span>
-            <p>Technology will be able to help them actually deliver that care.</p>
-          </div>
-        </div>
-        <div class="reading">
-          <p>That is the crossover: from <em>me</em> to <em>us</em>. From happiness as disconnection from reality and suffering into private wealth, to happiness as connection to reality and stewardship.</p>
-        </div>
-
-        <div class="time-return">
+        <div class="time-return" style="margin-top:0;padding-top:0;border-top:0">
           <p class="eyebrow">Returning to the central question</p>
           <h3>Where should we spend our time?</h3>
           <p>Not because recreation, beauty, or personal freedom lack value—they are part of life. But because post-scarcity gives us the chance to ask what actually needs doing in the world, starting right where we live.</p>
