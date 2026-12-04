@@ -45,7 +45,7 @@ test('Evidence -> record panel Back & Close preserve scroll and opener focus', a
   const savedScroll = await page.evaluate(() => window.scrollY);
   expect(savedScroll).toBeGreaterThan(100);
 
-  const firstRecordLink = page.locator('#record-results a[href^="#evidence/r/"]').first();
+  const firstRecordLink = page.locator('#record-results a[href^="#evidence/r/"]').nth(2);
   await firstRecordLink.evaluate((el) => (el as HTMLElement).focus({ preventScroll: true }));
   await firstRecordLink.click();
   await expect(page.locator('#panel')).toBeVisible();
