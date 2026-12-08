@@ -1427,7 +1427,7 @@ p {
 
 .homehero {
   position: relative;
-  min-height: clamp(580px, 38vw, 740px);
+  min-height: clamp(535px, 35.5vw, 685px);
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -1562,7 +1562,7 @@ p {
   background: none;
   padding: 0;
   color: #5b6259;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1.55px;
 }
 

@@ -94,8 +94,6 @@ test('homepage links to Animal Services Explorer and CSV dataset is accessible',
   await expect(page.getByRole('heading', { name: 'Where ideas meet reality.' })).toBeVisible();
   const workLink = page.getByRole('link', { name: /Explore local work/i });
   await expect(workLink).toHaveAttribute('href', '/work');
-  const workspaceLink = page.getByRole('link', { name: /Open workspace/i });
-  await expect(workspaceLink).toHaveAttribute('href', '/workspace.html');
 
   await page.goto('/community-cat');
   await expect(page.getByRole('heading', { name: 'The Community Cat' })).toBeVisible();

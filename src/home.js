@@ -38,7 +38,7 @@ export function homePage() {
             <div class="eyebrow">03 · Purpose</div>
             <h2>Stewardship</h2>
             <p>Discovering meaning and fulfillment through caring for the world of which we are a part.</p>
-            <span class="pillar-link">Explore a different purpose →</span>
+            <span class="pillar-link">Find a different purpose →</span>
           </div>
         </a>
       </div>
@@ -51,7 +51,6 @@ export function homePage() {
           <p>Putting our purpose into practice. In Stockton, California, we investigate unmet needs and develop practical ways to address them.</p>
           <div class="actions">
             <a class="home-pill-primary" href="/work">Explore local work <span aria-hidden="true">↗</span></a>
-            <a class="pillar-link" href="/workspace.html">Open workspace <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
