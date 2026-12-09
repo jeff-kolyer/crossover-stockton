@@ -281,16 +281,16 @@ p {
 }
 
 .eyebrow {
-  display: inline-block;
-  font-size: .74rem;
-  font-weight: 700;
-  letter-spacing: .13em;
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 1.55px;
   text-transform: uppercase;
-  color: var(--yellow-ink);
-  background: var(--yellow-soft);
-  padding: 4px 10px;
-  border-radius: 4px;
-  margin-bottom: 16px
+  color: #5b6259;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  margin: 0 0 10px
 }
 
 .caption,
@@ -1189,19 +1189,21 @@ p {
 /* Shared reading layout for the four deeper pages. */
 .page-hero {
   padding: 48px 0 38px;
-  background: var(--surface)
+  background: var(--surface);
+  border-bottom: 1px solid var(--line)
 }
 
 .page-hero .eyebrow {
-  background: var(--yellow-soft);
-  padding: 4px 10px;
-  color: var(--yellow-ink)
+  background: none;
+  padding: 0;
+  color: #5b6259
 }
 
 .page-hero h1 {
-  font-size: clamp(2rem, 3.4vw, 2.85rem);
-  line-height: 1.14;
-  letter-spacing: -.025em;
+  font-size: clamp(2.15rem, 3.8vw, 3.35rem);
+  font-weight: 550;
+  line-height: 1.08;
+  letter-spacing: -.045em;
   max-width: 24ch;
   margin-bottom: 16px
 }
@@ -1821,5 +1823,119 @@ p {
   .local-copy .actions {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+.subhero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.subhero-eyebrow .eyebrow {
+  margin: 0;
+}
+
+.subhero-icon {
+  display: inline-flex;
+  width: 28px;
+  height: 28px;
+  color: #464e43;
+}
+
+.subhero-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-image--center {
+  background-position: center center;
+}
+
+.split-feature {
+  display: grid;
+  grid-template-columns: 44% 56%;
+  gap: 46px;
+  align-items: center;
+  padding: 48px 0;
+}
+
+.split-feature img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+
+.split-copy h2 {
+  font-size: clamp(28px, 2.8vw, 38px);
+  font-weight: 600;
+  letter-spacing: -.03em;
+  line-height: 1.15;
+  margin: 0 0 14px;
+}
+
+.split-copy p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #3c4039;
+  margin: 0 0 12px;
+}
+
+.split-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.callout-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 26px 32px;
+  background: #f5eee5;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+.callout-strip-copy {
+  border-left: 3px solid var(--accent);
+  padding-left: 20px;
+}
+
+.callout-strip-copy strong {
+  display: block;
+  font-size: clamp(19px, 1.9vw, 24px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.3;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.callout-strip-copy p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.callout-strip .home-pill-primary {
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .split-feature {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 32px 0;
+  }
+
+  .callout-strip {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+    gap: 18px;
   }
 }

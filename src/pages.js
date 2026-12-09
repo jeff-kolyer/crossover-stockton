@@ -11,17 +11,46 @@ const section = (className, title, body) => `<section class="section editorial-s
 const onward = (href, label) => `<p class="onward"><a href="${href}">${label} <span aria-hidden="true">→</span></a></p>`;
 
 function crossover() {
-  return intro('The Awareness of unconsciousness', 'The Crossover', 'Crossover is the transition from unconsciously accepting human systems of meaning to recognizing them for what they are: constructs. It begins with seeing our own disconnection from reality.') +
-    `<section class="section editorial-section"><div class="wrap"><div class="video-frame" style="max-width:720px"><iframe src="https://www.youtube-nocookie.com/embed/lY5B7nDihW8" title="Introducing the crossover in everyday terms" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="caption" style="margin-top:12px">This video introduces the crossover in everyday terms. ${external('https://www.youtube.com/watch?v=lY5B7nDihW8', 'Watch on YouTube')} if the embedded player is unavailable.</p></div></section>` +
-    section('soft-band', 'A mind built for survival.', '<p>We share an evolutionary inheritance with other animals. A frightened dog runs from the very person trying to help it because past harm and conditioning trained it to expect danger. Through rescue and care, it relearns connection and enters a different state.</p>' +
-      '<div class="two-col" style="margin:22px 0;gap:16px">' +
-      '<figure style="margin:0"><img src="/assets/dog-before-rescue.jpg" alt="Watercolor illustration of a frightened dog crouching against a wall as a person reaches out a hand" loading="lazy" style="display:block;width:100%;height:auto;border-radius:10px"><figcaption class="caption" style="margin-top:8px">Before rescue · retreating from perceived danger</figcaption></figure>' +
-      '<figure style="margin:0"><img src="/assets/dog-after-rescue.jpg" alt="Watercolor illustration of a rescued dog resting peacefully on a caregiver’s lap with a gentle hand on its head" loading="lazy" style="display:block;width:100%;height:auto;border-radius:10px"><figcaption class="caption" style="margin-top:8px">After rescue · discovering trust and connection</figcaption></figure>' +
-      '</div>' +
-      '<p>Consciousness is not spiritual superiority or special knowledge. <strong>It is the realization that we are the dog:</strong> our behavior is shaped by evolution, and we experience the world through that conditioning. Even our attempts to do good can produce harm we cannot foresee. Our intentions do not transcend our nature.</p><p>What we see as “normal” is legacy—the result of what came before. The crossover begins when we become aware of our inherent disconnection from reality, instead of remaining unconscious of it.</p>') +
-    section('', 'Our collective unconsciousness.', '<p>We inherit countries, wealth, status, and identities, and mistake these constructs for reality. Human beings who are fundamentally alike point nuclear weapons at one another because they identify with different countries. We celebrate trillion-dollar corporations while millions of stray and lost animals struggle to survive.</p><p>The authority of leaders mostly depends on telling people that their country is good, their values are right, and the problem lies elsewhere. Repentance points in the opposite direction: it asks us to see our own unconsciousness rather than celebrate our perceived goodness. Rather than guiding us out of our constructs, leadership usually sustains them.</p><blockquote class="question-box" style="margin:20px 0"><p>“What unites us is that we are all wrong. The crossover starts when we notice that together.”</p></blockquote>') +
-    section('soft-band', 'Pointers to reality.', '<p>Crossover draws on two guiding works: the Gospels and Eckhart Tolle’s <em>A New Earth</em>. These are not ideologies to be defended, but words pointing to reality—meant to be experienced, not merely believed.</p><p>In Crossover’s reading, full connection with reality is the measure, disconnection is what we need to recognize, and repentance means turning toward what is actually here rather than defending our own perceived goodness.</p>') +
-    section('', 'Living the crossover.', `<p>Awareness, rather than a belief in our own goodness, becomes the basis for how we live. When we begin to see through inherited constructs, the practical questions return: where do we spend our time, and what do we care for?</p><p class="source-note">${external(`${repo}/blob/main/PHILOSOPHY.md`, 'Read the full philosophy')}</p>${onward('/post-scarcity', 'What greater capacity could make possible')}`);
+  return `
+    <section class="homehero">
+      <div aria-label="Watercolor illustration of a frightened dog crouching against a wall as a person reaches out a hand" class="hero-image hero-image--center" role="img" style="background-image:url('/assets/dog-before-rescue.jpg')"></div>
+      <div class="herocopy">
+        <div class="subhero-eyebrow">
+          <span class="subhero-icon" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 48 48"><path d="M3 24Q24 0 45 24Q24 48 3 24Z"></path><circle cx="24" cy="24" r="7"></circle></svg></span>
+          <span class="eyebrow">01 · Realization</span>
+        </div>
+        <h1>A mind built <br>for survival.</h1>
+        <p class="lead">A frightened stray dog retreats from the very person trying to save it. Its mind tells it to fear what could provide care and safety.</p>
+      </div>
+    </section>
+  ` +
+    section('', 'We are the dog.',
+      '<p>We recognize the dog’s disconnection from reality. But can we recognize our own?</p>' +
+      '<p>We share the same evolutionary inheritance. Yet we build our identities, our enemies, and our entire civilization around the survival impulses of an animal mind.</p>' +
+      '<p>The crossover is the realization that we are running on a biological program. It is the shift from unconsciously believing our thoughts to connecting directly with reality.</p>') +
+    section('soft-band', 'Transformation.',
+      '<p>When the dog is rescued and forms a connection, it enters a different state of being. Connection reveals that its mind was wrong.</p>' +
+      '<figure class="doc-photo" style="margin:26px 0"><img src="/assets/dog-after-rescue.jpg" alt="Watercolor illustration of a rescued dog resting peacefully on a caregiver’s lap with a gentle hand on its head" loading="lazy" style="border-radius:12px"></figure>' +
+      '<p>Humans carry that same survival program, layered with years of unsuffered pain. Eckhart Tolle calls this the pain-body. We see it erupt in our daily conflicts, our reactive anger, and our deepest resentments.</p>' +
+      '<p>Much of what we pursue in life serves to distract us from what we feel. In escaping our own suffering, we create suffering for others.</p>' +
+      '<p>For us, connection involves confronting the very pain we have organized our lives around escaping. As our need to escape reality diminishes, we discover an entirely different experience of being alive.</p>') +
+    section('', 'From religion to reality.',
+      '<p>The Gospels and Eckhart Tolle’s <em>A New Earth</em> point toward the same transformation. We have made one into religion and classified the other as New Age spirituality. Yet both point to something we can discover in reality itself.</p>' +
+      '<p>Tolle describes our unconsciousness. The Gospels point to sin and repentance: recognizing our disconnection and confronting our wrongdoing.</p>' +
+      '<p>In our understanding, Jesus is reality, not religion. Divinity is perfect connection to reality.</p>' +
+      '<p>The parable of the sower describes our creaturely condition: distracted by our minds, our desires, and the cares of the world. Fruit grows through connection itself.</p>' +
+      '<p>The egoic mind turns reality into concepts. We can talk about love without loving, and believe in Jesus without connecting to the reality he embodies.</p>' +
+      '<p>The guiding works are words pointing to reality. Their purpose is realization, not belief.</p>') +
+    section('soft-band', 'Love your enemies.',
+      '<p>When we see the truth of ourselves, we can see the truth of our enemies.</p>' +
+      '<p>We recognize in them the same creature, the same unconsciousness, and the same possibility of transformation. We don’t judge them. We see them.</p>' +
+      '<p>In the parable of the Prodigal Son, the older brother sees the wrongdoing. The father celebrates the return. Salvation is the return to reality, made possible by confronting and suffering what we have sought to escape.</p>' +
+      '<p>When our lost dog finds its way home, we do not resent it for having been lost. We rejoice that it has returned.</p>') +
+    section('', 'The fruit.',
+      '<p>Caring for the least among us is the natural expression of connection to reality.</p>' +
+      '<p>As our need to escape existence diminishes, we discover fulfillment in participating in it and caring for it.</p>' +
+      '<p>From surviving existence to embracing its care.</p>' +
+      '<div class="actions" style="margin-top:26px"><a class="home-pill-primary" href="/post-scarcity">Continue to Post-scarcity <span aria-hidden="true">→</span></a></div>');
 }
 
 function postScarcity() {
