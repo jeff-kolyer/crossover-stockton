@@ -13,7 +13,7 @@ test('editorial pages, sources, and tracker routes remain usable', async ({ page
   for (const [route, heading] of [
     ['/crossover', 'A mind built for survival.'],
     ['/post-scarcity', 'The possibility of abundance.'],
-    ['/stewardship', 'Care for the whole living system.'],
+    ['/stewardship', 'The care of existence itself.'],
     ['/community-animal-park', 'The Community Animal Park'],
     ['/community-cat', 'The Community Cat'],
     ['/ripon-dilemma', 'The Ripon Dilemma'],
@@ -28,8 +28,8 @@ test('editorial pages, sources, and tracker routes remain usable', async ({ page
   await expect(page.locator('a[href="https://www.linkedin.com/in/jeff-kolyer"]')).toBeVisible();
   await expect(page.locator('.site-footer a[href="/about"]')).toBeVisible();
   await page.goto('/stewardship');
-  await expect(page.locator('iframe[title="CBS News Sacramento report on Ripon cat-feeding restrictions"]')).toHaveAttribute('src', /x7_BDjM662k/);
-  await expect(page.locator('main')).toContainText('The Ripon dilemma');
+  await expect(page.getByRole('heading', { name: 'Three possibilities.' })).toBeVisible();
+  await expect(page.locator('main')).toContainText('Stewardship in practice.');
 
   await page.goto('/workspace.html#pathways');
   await expect(page.locator('#page')).toContainText('Tracked pathways');

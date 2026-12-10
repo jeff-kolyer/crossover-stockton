@@ -8,7 +8,8 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&a
 const external = (url, label) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 const intro = (label, title, lead) => `<section class="page-hero"><div class="wrap reading"><p class="eyebrow">${label}</p><h1>${title}</h1><p class="lead">${lead}</p></div></section>`;
 const section = (className, title, body) => `<section class="section editorial-section ${className}"><div class="wrap reading"><h2>${title}</h2>${body}</div></section>`;
-const onward = (href, label) => `<p class="onward"><a href="${href}">${label} <span aria-hidden="true">→</span></a></p>`;
+const arrowRight = '<svg class="ico-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+const onward = (href, label) => `<p class="onward"><a href="${href}">${label} ${arrowRight}</a></p>`;
 
 function crossover() {
   return `
@@ -50,7 +51,7 @@ function crossover() {
       '<p>Caring for the least among us is the natural expression of connection to reality.</p>' +
       '<p>As our need to escape existence diminishes, we discover fulfillment in participating in it and caring for it.</p>' +
       '<p>From surviving existence to embracing its care.</p>' +
-      '<div class="actions" style="margin-top:26px"><a class="home-pill-primary" href="/post-scarcity">Continue to Post-scarcity <span aria-hidden="true">→</span></a></div>');
+      '<div class="actions" style="margin-top:26px"><a class="home-pill-primary" href="/post-scarcity">Continue to Post-scarcity ' + arrowRight + '</a></div>');
 }
 
 function postScarcity() {
@@ -80,16 +81,135 @@ function postScarcity() {
     section('', 'Liberation',
       '<p>Post-scarcity does not mean unlimited resources. It represents the possibility of meeting our needs without spending much of our lives struggling to secure them. Achieving widespread abundance would also depend on how these technologies are deployed and their benefits distributed.</p>' +
       '<p><strong>Technology can free us from much of the labor of survival. Consciousness transforms what we do with that freedom.</strong></p>' +
-      '<div class="actions" style="margin-top:26px"><a class="home-pill-primary" href="/stewardship">Explore stewardship <span aria-hidden="true">→</span></a></div>');
+      '<div class="actions" style="margin-top:26px"><a class="home-pill-primary" href="/stewardship">Explore stewardship ' + arrowRight + '</a></div>');
 }
 
 function stewardship() {
-  return intro('Stewardship', 'Care for the whole living system.', 'Helping one animal can affect others. Stewardship means following those effects and changing course when the evidence calls for it.') +
-    `<section class="section editorial-section"><div class="wrap reading"><p class="eyebrow">From scarcity to stewardship</p><h2>Where should we spend our time?</h2><p>As AI and robotics take over more of the work required to keep society running, humanity faces a real question: if we don’t have to spend most of our lives just securing survival, what should we live for?</p><p>Crossover explores that shift—from an existence organized mainly around ourselves toward conscious stewardship of the living world. And it begins with something ordinary.</p><p>Something shifts. You notice another living creature, recognize that its life matters on its own terms, and want to help. Immediately, real-world complexity opens up:</p><div class="question-box"><p><strong>What actually happens next?</strong></p><ul class="question-list"><li>Should you feed the animal, or does it belong to a neighbor?</li><li>Is it already receiving care? Will feeding attract more animals?</li><li>What about neighbors, reproduction, disease, and native wildlife?</li></ul></div></div></section>` +
-    section('soft-band', 'The cat and the rabbit.', '<p>Food can relieve a cat’s hunger. It can also change where cats gather and how they interact with neighbors and wildlife. A feeding restriction may change people’s behavior without providing care for the cats.</p><p>We need to learn what happens in each place before calling either action a solution.</p><p class="onward"><a href="/community-animal-park">Read the proposal: The Community Animal Park →</a></p>') +
-    `<section class="section editorial-section"><div class="wrap"><div class="reading"><p class="eyebrow">Planetary stewardship in miniature</p><h2>The Ripon dilemma</h2><p>In nearby Ripon, California, the City Council voted in November 2026 to restrict feeding stray and feral cats on public property without written authorization.</p></div><div class="video-layout"><div><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/x7_BDjM662k" title="CBS News Sacramento report on Ripon cat-feeding restrictions" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="caption">CBS News Sacramento report on the Ripon vote (Nov 2026). ${external('https://www.youtube.com/watch?v=x7_BDjM662k', 'Watch on YouTube')} · ${external('https://www.cityofripon.org/392/Meeting-Agendas-Minutes', 'City of Ripon meeting records')}.</p></div><div class="two-col" style="grid-template-columns:1fr;gap:16px"><div class="info-card"><h3>Why residents feed</h3><p>People see hungry animals in front of them and want to prevent suffering. Leaving an animal to starve feels wrong when food is right in the kitchen.</p></div><div class="info-card"><h3>Why others worry</h3><p>Unplanned feeding can concentrate unsterilized cats, increase sanitation and neighborhood friction, spread disease, and put pressure on local wildlife.</p></div><div class="info-card"><h3>What Crossover asks instead</h3><p>We don’t ask you to pick a side. We ask: <strong>what is actually happening, and what system would best care for the cats, the wildlife, and the community?</strong></p><p style="margin-top:12px"><a class="text-link" href="/ripon-dilemma">Read article: The Ripon Dilemma →</a></p><p style="margin-top:8px"><a class="text-link" href="/community-animal-park">Read the proposal: The Community Animal Park →</a></p></div></div></div></div></section>` +
-    `<section class="section editorial-section soft-band"><div class="wrap"><figure class="doc-photo"><img src="/assets/stockton.webp" alt="Aerial view of Stockton neighborhoods, trees, and waterways" width="1200" height="630" loading="lazy"><figcaption class="caption">Stockton, California. The image shows shared ground, not a documented animal-care result.</figcaption></figure><div class="reading"><h2>Keep the whole picture in view.</h2><p><strong>The challenge of stewardship</strong> is understanding the needs of the entire living environment, not just the animal or situation immediately in front of us.</p><p>Animal welfare, public health, neighbors, habitat, and biodiversity can pull in different directions. We can observe outcomes, test approaches, and revise them. We also have to be honest about the values involved.</p></div></div></section>` +
-    section('', 'Begin where we can check the results.', `<p>The same discipline applies to larger systems—water, soil, climate, and the life that depends on them. In Stockton we can start with specific animals and the actual routes available to care for them.</p>${onward('/work', 'See the Stockton work')}`);
+  return `
+    <section class="homehero homehero--spaced">
+      <div aria-label="Watercolor painting of a parent and young child planting a native sapling together beside a meadow stream" class="hero-image hero-image--center" role="img" style="background-image:url('/assets/stewardship-hero.jpg')"></div>
+      <div class="herocopy">
+        <div class="subhero-eyebrow">
+          <span class="subhero-icon" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 48 48"><path d="M7 42Q9 22 36 9M14 34Q2 9 42 4Q42 37 14 34Z"></path></svg></span>
+          <span class="eyebrow">03 · Purpose</span>
+        </div>
+        <h1>The care of <br>existence itself.</h1>
+        <p class="lead">Technology can free us from much of the labor of survival. Consciousness transforms what we do with that freedom.</p>
+      </div>
+    </section>
+
+    <section class="section editorial-section">
+      <div class="wrap asym-grid">
+        <h2>A different purpose.</h2>
+        <div class="asym-body">
+          <p>As our need to escape existence diminishes, what brings us fulfillment changes. We begin to notice the living world around us and respond to its needs.</p>
+          <p>We do not care for a hungry animal to become a good person. We care for it because its hunger has become real to us.</p>
+          <p>Stewardship is the natural expression of connection to reality.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section editorial-section soft-band">
+      <div class="wrap">
+        <div class="reading">
+          <h2>Three possibilities.</h2>
+          <p>Crossover explores the convergence of three possibilities:</p>
+        </div>
+        <div class="pillars pillars--open">
+          <div class="pillar">
+            <span class="pillar-icon" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 48 48"><path d="M3 24Q24 0 45 24Q24 48 3 24Z"></path><circle cx="24" cy="24" r="7"></circle></svg></span>
+            <div>
+              <div class="eyebrow">01 · Consciousness</div>
+              <h3>The rise of awareness</h3>
+              <p>More people become aware of their evolutionary programming and the ways they escape reality.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <span class="pillar-icon" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 48 48"><path d="M4 15L24 4L44 15L24 26Z M4 24L24 35L44 24 M4 33L24 44L44 33"></path></svg></span>
+            <div>
+              <div class="eyebrow">02 · Liberation</div>
+              <h3>More time to care</h3>
+              <p>Technology frees more of our time and energy from the struggle to secure our own existence.</p>
+            </div>
+          </div>
+          <div class="pillar">
+            <span class="pillar-icon" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 48 48"><path d="M7 42Q9 22 36 9M14 34Q2 9 42 4Q42 37 14 34Z"></path></svg></span>
+            <div>
+              <div class="eyebrow">03 · Capacity to care</div>
+              <h3>Greater capacity to care</h3>
+              <p>Intelligent technologies expand our ability to understand, coordinate and deliver care throughout the living world.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section editorial-section">
+      <div class="wrap split-feature" style="padding:0">
+        <img src="/assets/stewardship-budget.jpg" alt="Watercolor illustration of a recovering dog resting peacefully on a warm blanket in a sunlit care room" width="960" height="600" loading="lazy">
+        <div class="split-copy">
+          <h2>A need does not arrive with a budget.</h2>
+          <p>An injured dog may need transport, surgery, recovery and a stable home. It cannot pay for any of them.</p>
+          <p>Imagine organizing our technological capacity around actual needs rather than purchasing power.</p>
+          <p>Artificial intelligence could help us understand complex living systems. Robotics could assist with animal care, habitat restoration and environmental maintenance. Technology becomes an instrument of stewardship.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section editorial-section soft-band">
+      <div class="wrap interlude">
+        <h2>The world is our yard.</h2>
+        <p>We naturally care for what we are connected to. The crossover extends that connection beyond ourselves, our homes and our immediate surroundings.</p>
+        <p>A community cat needs food, water and shelter. Providing these seems simple, until we consider reproduction, disease, wildlife and the surrounding community.</p>
+        <p>Stewardship involves understanding the needs of the whole living system and developing our capacity to care for it.</p>
+      </div>
+    </section>
+
+    <section class="section editorial-section">
+      <div class="wrap">
+        <div class="reading">
+          <p class="eyebrow">The Stockton chapter</p>
+          <h2>Stewardship in practice.</h2>
+          <p>In Stockton, California, we are beginning to explore what this means in practice.</p>
+        </div>
+        <div class="practice-grid">
+          <a class="practice-card" href="/community-cat">
+            <img src="/assets/community-cat.jpg" alt="Community cat outdoors" width="320" height="224" loading="lazy">
+            <div>
+              <h3>The Community Cat <span class="practice-arrow" aria-hidden="true">${arrowRight}</span></h3>
+              <p>Understanding the animals living alongside us and the possibilities for their care.</p>
+            </div>
+          </a>
+          <a class="practice-card" href="/ripon-dilemma">
+            <img src="/assets/food.webp" alt="Community cat feeding and neighborhood stewardship" width="320" height="224" loading="lazy">
+            <div>
+              <h3>The Ripon Dilemma <span class="practice-arrow" aria-hidden="true">${arrowRight}</span></h3>
+              <p>Exploring the complexities of community cat stewardship.</p>
+            </div>
+          </a>
+          <a class="practice-card" href="/community-animal-park">
+            <img src="/assets/community-animal-park.jpg" alt="Architectural concept for the Community Animal Park" width="320" height="224" loading="lazy">
+            <div>
+              <h3>The Community Animal Park <span class="practice-arrow" aria-hidden="true">${arrowRight}</span></h3>
+              <p>Reimagining animal care as a shared community purpose.</p>
+            </div>
+          </a>
+          <a class="practice-card" href="/work">
+            <img src="/assets/dog-after-rescue.jpg" alt="Rescued dog resting peacefully with a caregiver" width="320" height="224" loading="lazy">
+            <div>
+              <h3>Caring for street dogs <span class="practice-arrow" aria-hidden="true">${arrowRight}</span></h3>
+              <p>Using public records, direct observation and technology to develop practical pathways to care.</p>
+            </div>
+          </a>
+        </div>
+        <div class="reading">
+          <p>We begin where we are, with what is real. Through the work, we discover what further work is needed.</p>
+          <p><strong>From surviving existence to embracing its care.</strong></p>
+          <div class="actions" style="margin-top:24px"><a class="home-pill-primary" href="/work">Explore our work in Stockton ${arrowRight}</a></div>
+        </div>
+      </div>
+    </section>
+  `;
 }
 
 function work() {
@@ -129,7 +249,7 @@ export const pages = {
   },
   '/stewardship': {
     title: 'Stewardship',
-    description: 'Helping one animal can affect others. Stewardship means following those effects and changing course when the evidence calls for it.',
+    description: 'Technology can free us from much of the labor of survival. Consciousness transforms what we do with that freedom.',
     render: stewardship
   },
   '/community-animal-park': {

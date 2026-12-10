@@ -1,3 +1,6 @@
+const arrowRight = '<svg class="ico-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+const arrowUpRight = '<svg class="ico-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>';
+
 export function homePage() {
   return `
     <section class="homehero">
@@ -6,8 +9,8 @@ export function homePage() {
         <h1>From survival<br>to stewardship.</h1>
         <p class="lead">Crossover explores how changes in consciousness and technology could enable us to move beyond the struggle for survival and make the care of existence itself our primary purpose.</p>
         <div class="actions">
-          <a class="home-pill-primary" href="/crossover">Explore the idea <span aria-hidden="true">→</span></a>
-          <a class="home-pill-secondary" href="/work">Our work in Stockton <span aria-hidden="true">↗</span></a>
+          <a class="home-pill-primary" href="/crossover">Explore the idea ${arrowRight}</a>
+          <a class="home-pill-secondary" href="/work">Our work in Stockton ${arrowUpRight}</a>
         </div>
       </div>
     </section>
@@ -20,7 +23,7 @@ export function homePage() {
             <div class="eyebrow">01 · Realization</div>
             <h2>The Crossover</h2>
             <p>The shift from unconscious identification with thought to direct connection with reality.</p>
-            <span class="pillar-link">Understand the shift →</span>
+            <span class="pillar-link">Understand the shift ${arrowRight}</span>
           </div>
         </a>
         <a class="pillar" href="/post-scarcity">
@@ -29,7 +32,7 @@ export function homePage() {
             <div class="eyebrow">02 · Liberation</div>
             <h2>Post-scarcity</h2>
             <p>Exploring how we might meet our needs without spending our lives struggling to secure them.</p>
-            <span class="pillar-link">Explore the transition →</span>
+            <span class="pillar-link">Explore the transition ${arrowRight}</span>
           </div>
         </a>
         <a class="pillar" href="/stewardship">
@@ -38,7 +41,7 @@ export function homePage() {
             <div class="eyebrow">03 · Purpose</div>
             <h2>Stewardship</h2>
             <p>Discovering meaning and fulfillment through caring for the world of which we are a part.</p>
-            <span class="pillar-link">Find a different purpose →</span>
+            <span class="pillar-link">Find a different purpose ${arrowRight}</span>
           </div>
         </a>
       </div>
@@ -50,7 +53,7 @@ export function homePage() {
           <h2>Where ideas meet reality.</h2>
           <p>Putting our purpose into practice. In Stockton, California, we investigate unmet needs and develop practical ways to address them.</p>
           <div class="actions">
-            <a class="home-pill-primary" href="/work">Explore local work <span aria-hidden="true">↗</span></a>
+            <a class="home-pill-primary" href="/work">Explore local work ${arrowUpRight}</a>
           </div>
         </div>
       </section>

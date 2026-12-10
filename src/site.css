@@ -1988,3 +1988,160 @@ p {
     gap: 18px;
   }
 }
+
+.asym-grid {
+  display: grid;
+  grid-template-columns: 38% 62%;
+  gap: 48px;
+  align-items: start;
+}
+
+.asym-grid h2 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.14;
+}
+
+.asym-body p:last-child {
+  margin-bottom: 0;
+}
+
+.pillars--open {
+  padding: 28px 0 0;
+}
+
+.pillars--open .pillar {
+  cursor: default;
+}
+
+.pillars--open .pillar:hover h3 {
+  text-decoration: none;
+}
+
+.pillars--open h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.interlude {
+  text-align: center;
+  max-width: 74ch;
+  margin: 0 auto;
+}
+
+.interlude h2 {
+  margin-left: auto;
+  margin-right: auto;
+  font-size: clamp(30px, 3.3vw, 40px);
+  line-height: 1.12;
+}
+
+.interlude p {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 68ch;
+}
+
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 28px 0 32px;
+}
+
+.practice-card {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform .18s, border-color .18s;
+}
+
+.practice-card:hover {
+  transform: translateY(-2px);
+  border-color: #a0aa99;
+}
+
+.practice-card img {
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+
+.practice-card h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 5px;
+  color: var(--ink);
+}
+
+.practice-arrow {
+  color: var(--green);
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ico-arrow {
+  display: inline-block;
+  vertical-align: -0.18em;
+  flex-shrink: 0;
+  transition: transform .15s ease;
+}
+
+a:hover .ico-arrow {
+  transform: translateX(2px);
+}
+
+.nav-work {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.practice-card:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.practice-card p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #3c4039;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .asym-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .practice-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .practice-card {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .practice-card img {
+    height: 160px;
+  }
+}
