@@ -1871,6 +1871,16 @@ p {
   padding: 48px 0;
 }
 
+.split-feature--text-left {
+  grid-template-columns: 56% 44%;
+}
+
+@media (max-width: 900px) {
+  .split-feature--text-left:not(.split-feature--mobile-text-first) img {
+    order: -1;
+  }
+}
+
 .split-feature img {
   width: 100%;
   height: auto;
@@ -1963,10 +1973,20 @@ p {
 }
 
 .tech-item h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
   font-size: 18px;
   font-weight: 600;
   margin: 0 0 8px;
   color: var(--ink);
+}
+
+.tech-icon {
+  display: inline-flex;
+  align-items: center;
+  color: #464e43;
+  flex-shrink: 0;
 }
 
 .tech-item p {
@@ -2026,7 +2046,8 @@ p {
 
 .interlude {
   text-align: center;
-  max-width: 74ch;
+  width: min(1160px, calc(100% - 48px));
+  max-width: 1160px;
   margin: 0 auto;
 }
 
@@ -2040,7 +2061,7 @@ p {
 .interlude p {
   margin-left: auto;
   margin-right: auto;
-  max-width: 68ch;
+  max-width: 96ch;
 }
 
 .practice-grid {
