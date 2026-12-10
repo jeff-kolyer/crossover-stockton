@@ -41,7 +41,7 @@ const records = ledger.map(({ sourceId, displayId }) => {
   }
   return record;
 });
-if (records.length !== 56 || curated.size !== 10 || presentation.size !== 46 || uiPresentation.size !== 56) {
+if (records.length !== 58 || curated.size !== 10 || presentation.size !== 48 || uiPresentation.size !== 58) {
   throw new Error('StreetWatch catalog membership changed; review the record ledger and presentation files.');
 }
 const md = await loadMarkdownArticles();

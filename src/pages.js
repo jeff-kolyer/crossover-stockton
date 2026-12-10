@@ -159,7 +159,8 @@ function stewardship() {
     <section class="section editorial-section soft-band">
       <div class="wrap interlude">
         <h2>The world is our yard.</h2>
-        <p>We naturally care for what we are connected to. The crossover extends that connection beyond ourselves, our homes and our immediate surroundings.</p>
+        <p>We naturally care for what we are connected to. The crossover reveals connections beyond ourselves, our homes and our immediate surroundings.</p>
+        <p>When we become aware of a community cat, we do not become part of its community. We become aware of a community we were always part of. Consciousness is not an achievement or a way to become a good person. As our need to escape reality diminishes, we become aware of the world in which we already live.</p>
         <p>A community cat needs food, water and shelter. Providing these seems simple, until we consider reproduction, disease, wildlife and the surrounding community.</p>
         <p>Stewardship involves understanding the needs of the whole living system and developing our capacity to care for it.</p>
       </div>

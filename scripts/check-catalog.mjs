@@ -10,7 +10,7 @@ const ui = await read('ui-presentation');
 const articles = await read('articles');
 const siteContent = await read('site-content');
 const errors = [];
-const groups = [['evidence', 32, 'evidence'], ['activities', 5, 'activity'], ['tasks', 9, 'task']];
+const groups = [['evidence', 32, 'evidence'], ['activities', 5, 'activity'], ['tasks', 11, 'task']];
 const source = new Map();
 for (const [name, expected, schema] of groups) {
   const items = catalog[name];
@@ -22,7 +22,7 @@ for (const [name, expected, schema] of groups) {
     if (source.has(item.id)) errors.push(`duplicate source ID: ${item.id}`);
     source.set(item.id, item);
     errors.push(...validateRecord(item, schema, `${name}:${item.id}`));
-    if (!item.gap_ids?.includes('dogs-safe-placement')) errors.push(`${item.id}: missing current gap`);
+    if (name !== 'tasks' && !item.gap_ids?.includes('dogs-safe-placement')) errors.push(`${item.id}: missing current gap`);
     if (item.source?.url && !/^https?:\/\//.test(item.source.url)) errors.push(`${item.id}: invalid source URL`);
   }
 }
@@ -32,7 +32,7 @@ for (const task of catalog.tasks ?? []) {
   for (const id of task.activity_record_ids ?? []) if (!activityIds.has(id)) errors.push(`${task.id}: missing activity ${id}`);
 }
 const ids = (items) => new Set(items.map((item) => item.originalId));
-if (curated.length !== 10 || presentation.length !== 46 || ui.length !== 56 || ledger.length !== 56) errors.push('catalog collection size mismatch');
+if (curated.length !== 10 || presentation.length !== 48 || ui.length !== 58 || ledger.length !== 58) errors.push('catalog collection size mismatch');
 const curatedIds = ids(curated);
 const presentationIds = ids(presentation);
 const uiIds = ids(ui);

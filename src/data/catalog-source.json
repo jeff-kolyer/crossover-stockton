@@ -1240,6 +1240,34 @@
       "gap_ids": [
         "dogs-safe-placement"
       ]
+    },
+    {
+      "id": "task-update-community-cat-spotlight",
+      "order_by_id": 11,
+      "gap_ids": [],
+      "title": "Update The Community Cat spotlight",
+      "status": "open",
+      "type": "source_review",
+      "list_context": "Explain consciousness as awareness of a community we were always part of, rather than an achievement or an attempt to become a good person.",
+      "instructions": "Revise The Community Cat spotlight (/community-cat). Explain that living alongside a community cat makes us part of its community whether we recognize that relationship or not. In the Crossover framing, as the need to escape reality diminishes, awareness of this existing relationship becomes possible. Distinguish awareness from moral identity or spiritual achievement. Ground the explanation in the actual community cat and avoid unsupported claims about the proportion of neighbors who are aware. Review and publish the updated article.",
+      "location_ids": [],
+      "organization_ids": [],
+      "basis_record_ids": [],
+      "activity_record_ids": []
+    },
+    {
+      "id": "task-research-community-cat-protocol",
+      "order_by_id": 12,
+      "gap_ids": [],
+      "title": "Research community cat protocols",
+      "status": "open",
+      "type": "source_review",
+      "list_context": "Research how to participate responsibly in the care of community cats in Stockton, with the goal of publishing a Community Cat Explorer.",
+      "instructions": "Research current Stockton and San Joaquin County community cat guidance, relevant laws and local programs, using authoritative sources and direct confirmation where necessary. Explore identification of owned, stray and community cats; feeding, water, shelter, sanitation and neighbor coordination; trap-neuter-return, veterinary care, kittens, illness and emergencies; wildlife and other community impacts. Identify actual practical steps, contacts, eligibility, costs and constraints. Distinguish legal requirements from recommendations and unresolved questions. Organize sourced findings into a proposed public Community Cat Explorer, verify the information, protect sensitive colony locations, and publish when ready.",
+      "location_ids": [],
+      "organization_ids": [],
+      "basis_record_ids": [],
+      "activity_record_ids": []
     }
   ]
 }

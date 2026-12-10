@@ -3144,5 +3144,101 @@
     "agencyResponses": [],
     "summary": "A post-scarcity engineering proposal for turning stray-animal response into coordinated, transparent community stewardship.",
     "sourceSummary": "A post-scarcity engineering proposal for turning stray-animal response into coordinated, transparent community stewardship."
+  },
+  {
+    "originalId": "task-update-community-cat-spotlight",
+    "category": "WORK_ITEM",
+    "categoryLabel": "Investigation work item",
+    "status": "OPEN",
+    "statusLabel": "Open",
+    "tier": "WORK ITEM // OPEN",
+    "dateAcquired": "Not dated",
+    "sourceAgency": "Crossover Stockton",
+    "spatialPrecision": "NO_PUBLIC_ARTIFACT",
+    "limitations": "Open editorial work; no revision or publication has been verified.",
+    "severityBasis": {
+      "level": "OPEN",
+      "formula": "Open editorial work; no revision or publication has been verified.",
+      "corroboration": ""
+    },
+    "artifactType": "FIELD_CHECKLIST",
+    "checklistItems": [
+      {
+        "time": "Work plan",
+        "item": "Progress",
+        "status": "OPEN",
+        "note": "open — Explain consciousness as awareness of a community we were always part of, rather than an achievement or an attempt to become a good person."
+      }
+    ],
+    "extractedClaims": [],
+    "custodyChain": [
+      {
+        "date": "Catalog",
+        "actor": "Crossover source",
+        "action": "Original record ID: task-update-community-cat-spotlight"
+      },
+      {
+        "date": "Not dated",
+        "actor": "Crossover Stockton",
+        "action": "Current status: open."
+      }
+    ],
+    "agencyResponses": [
+      {
+        "date": "Not dated",
+        "agency": "Crossover Stockton",
+        "statement": "No response is recorded for this unfinished task."
+      }
+    ],
+    "summary": "Explain consciousness as awareness of a community we were always part of, rather than an achievement or an attempt to become a good person.",
+    "sourceSummary": "Explain consciousness as awareness of a community we were always part of, rather than an achievement or an attempt to become a good person."
+  },
+  {
+    "originalId": "task-research-community-cat-protocol",
+    "category": "WORK_ITEM",
+    "categoryLabel": "Investigation work item",
+    "status": "OPEN",
+    "statusLabel": "Open",
+    "tier": "WORK ITEM // OPEN",
+    "dateAcquired": "Not dated",
+    "sourceAgency": "Crossover Stockton",
+    "spatialPrecision": "NO_PUBLIC_ARTIFACT",
+    "limitations": "Open research work. Protocols, local requirements and explorer publication remain unverified.",
+    "severityBasis": {
+      "level": "OPEN",
+      "formula": "Open research work. Protocols, local requirements and explorer publication remain unverified.",
+      "corroboration": ""
+    },
+    "artifactType": "FIELD_CHECKLIST",
+    "checklistItems": [
+      {
+        "time": "Work plan",
+        "item": "Progress",
+        "status": "OPEN",
+        "note": "open — Research how to participate responsibly in the care of community cats in Stockton, with the goal of publishing a Community Cat Explorer."
+      }
+    ],
+    "extractedClaims": [],
+    "custodyChain": [
+      {
+        "date": "Catalog",
+        "actor": "Crossover source",
+        "action": "Original record ID: task-research-community-cat-protocol"
+      },
+      {
+        "date": "Not dated",
+        "actor": "Crossover Stockton",
+        "action": "Current status: open."
+      }
+    ],
+    "agencyResponses": [
+      {
+        "date": "Not dated",
+        "agency": "Crossover Stockton",
+        "statement": "No response is recorded for this unfinished task."
+      }
+    ],
+    "summary": "Research how to participate responsibly in the care of community cats in Stockton, with the goal of publishing a Community Cat Explorer.",
+    "sourceSummary": "Research how to participate responsibly in the care of community cats in Stockton, with the goal of publishing a Community Cat Explorer."
   }
 ]

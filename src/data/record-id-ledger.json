@@ -224,6 +224,14 @@
     {
       "sourceId": "CROSSOVER-COMMUNITY-ANIMAL-PARK",
       "displayId": "PUB-2026-002"
+    },
+    {
+      "sourceId": "task-update-community-cat-spotlight",
+      "displayId": "WORK-2026-013"
+    },
+    {
+      "sourceId": "task-research-community-cat-protocol",
+      "displayId": "WORK-2026-014"
     }
   ]
 }

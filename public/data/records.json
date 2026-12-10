@@ -2277,6 +2277,76 @@
     "originalId": "CROSSOVER-COMMUNITY-ANIMAL-PARK"
   },
   {
+    "id": "WORK-2026-013",
+    "title": "Update The Community Cat spotlight",
+    "kind": "Crossover work item",
+    "status": "Open",
+    "publisher": "Crossover Stockton",
+    "date": "Not dated",
+    "checked": "Not dated",
+    "sourceUrl": null,
+    "sourceLabel": "Update The Community Cat spotlight",
+    "summary": "Explain consciousness as awareness of a community we were always part of, rather than an achievement or an attempt to become a good person.",
+    "artifact": "source review",
+    "limits": "Open editorial work; no revision or publication has been verified.",
+    "rows": [
+      {
+        "id": "progress",
+        "label": "Progress",
+        "value": "open",
+        "unit": "",
+        "page": "Work plan",
+        "note": "Explain consciousness as awareness of a community we were always part of, rather than an achievement or an attempt to become a good person."
+      }
+    ],
+    "claims": [],
+    "custody": [
+      "Crossover task task-update-community-cat-spotlight.",
+      "Current status: open.",
+      "No completion record is attached."
+    ],
+    "response": "No response is recorded for this unfinished task.",
+    "tags": [
+      "source_review"
+    ],
+    "originalId": "task-update-community-cat-spotlight"
+  },
+  {
+    "id": "WORK-2026-014",
+    "title": "Research community cat protocols",
+    "kind": "Crossover work item",
+    "status": "Open",
+    "publisher": "Crossover Stockton",
+    "date": "Not dated",
+    "checked": "Not dated",
+    "sourceUrl": null,
+    "sourceLabel": "Research community cat protocols",
+    "summary": "Research how to participate responsibly in the care of community cats in Stockton, with the goal of publishing a Community Cat Explorer.",
+    "artifact": "source review",
+    "limits": "Open research work. Protocols, local requirements and explorer publication remain unverified.",
+    "rows": [
+      {
+        "id": "progress",
+        "label": "Progress",
+        "value": "open",
+        "unit": "",
+        "page": "Work plan",
+        "note": "Research how to participate responsibly in the care of community cats in Stockton, with the goal of publishing a Community Cat Explorer."
+      }
+    ],
+    "claims": [],
+    "custody": [
+      "Crossover task task-research-community-cat-protocol.",
+      "Current status: open.",
+      "No completion record is attached."
+    ],
+    "response": "No response is recorded for this unfinished task.",
+    "tags": [
+      "source_review"
+    ],
+    "originalId": "task-research-community-cat-protocol"
+  },
+  {
     "id": "PUB-2026-001",
     "title": "The Community Cat",
     "kind": "Crossover article",
