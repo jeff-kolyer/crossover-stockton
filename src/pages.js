@@ -25,10 +25,11 @@ function crossover() {
       </div>
     </section>
   ` +
-    section('', 'We are the dog.',
+    `<section class="section editorial-section"><div class="wrap asym-grid"><h2>We are the dog.</h2><div class="asym-body">` +
       '<p>We recognize the dog’s disconnection from reality. But can we recognize our own?</p>' +
       '<p>We share the same evolutionary inheritance. Yet we build our identities, our enemies, and our entire civilization around the survival impulses of an animal mind.</p>' +
-      '<p>The crossover is the realization that we are running on a biological program. It is the shift from unconsciously believing our thoughts to connecting directly with reality.</p>') +
+      '<p>The crossover is the realization that we are running on a biological program. It is the shift from unconsciously believing our thoughts to connecting directly with reality.</p>' +
+    `</div></div></section>` +
     section('soft-band', 'Transformation.',
       '<p>When the dog is rescued and forms a connection, it enters a different state of being. Connection reveals that its mind was wrong.</p>' +
       '<figure class="doc-photo" style="margin:26px 0"><img src="/assets/dog-after-rescue.jpg" alt="Watercolor illustration of a rescued dog resting peacefully on a caregiver’s lap with a gentle hand on its head" loading="lazy" style="border-radius:12px"></figure>' +
@@ -42,16 +43,19 @@ function crossover() {
       '<p>The parable of the sower describes our creaturely condition: distracted by our minds, our desires, and the cares of the world. Fruit grows through connection itself.</p>' +
       '<p>The egoic mind turns reality into concepts. We can talk about love without loving, and believe in Jesus without connecting to the reality he embodies.</p>' +
       '<p>The guiding works are words pointing to reality. Their purpose is realization, not belief.</p>') +
-    section('soft-band', 'Love your enemies.',
+    `<section class="section editorial-section soft-band"><div class="wrap asym-grid"><h2>Love your enemies.</h2><div class="asym-body">` +
       '<p>When we see the truth of ourselves, we can see the truth of our enemies.</p>' +
       '<p>We recognize in them the same creature, the same unconsciousness, and the same possibility of transformation. We don’t judge them. We see them.</p>' +
       '<p>In the parable of the Prodigal Son, the older brother sees the wrongdoing. The father celebrates the return. Salvation is the return to reality, made possible by confronting and suffering what we have sought to escape.</p>' +
-      '<p>When our lost dog finds its way home, we do not resent it for having been lost. We rejoice that it has returned.</p>') +
-    section('', 'The fruit.',
+      '<p>When our lost dog finds its way home, we do not resent it for having been lost. We rejoice that it has returned.</p>' +
+    `</div></div></section>` +
+    `<section class="section editorial-section"><div class="wrap"><div class="fruit-closing">` +
+      '<h2>The fruit.</h2>' +
       '<p>Caring for the least among us is the natural expression of connection to reality.</p>' +
       '<p>As our need to escape existence diminishes, we discover fulfillment in participating in it and caring for it.</p>' +
-      '<p>From surviving existence to embracing its care.</p>' +
-      '<div class="actions" style="margin-top:26px"><a class="home-pill-primary" href="/post-scarcity">Continue to Post-scarcity ' + arrowRight + '</a></div>');
+      '<p class="fruit-statement">From surviving existence to embracing its care.</p>' +
+      '<div class="actions" style="margin-top:24px"><a class="home-pill-primary" href="/post-scarcity">Continue to Post-scarcity ' + arrowRight + '</a></div>' +
+    `</div></div></section>`;
 }
 
 function postScarcity() {

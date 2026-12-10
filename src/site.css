@@ -1215,7 +1215,7 @@ p {
 }
 
 .editorial-section {
-  padding: 54px 0
+  padding: 44px 0
 }
 
 .editorial-section .reading {
@@ -1233,7 +1233,7 @@ p {
 .editorial-section p {
   font-size: 1rem;
   line-height: 1.68;
-  max-width: 64ch
+  max-width: 72ch
 }
 
 .editorial-section p:last-child {
@@ -2143,5 +2143,35 @@ a:hover .ico-arrow {
 
   .practice-card img {
     height: 160px;
+  }
+}
+
+.fruit-closing {
+  background: #f5eee5;
+  border-radius: 14px;
+  padding: 34px 38px;
+  border-left: 3px solid var(--accent);
+}
+
+.fruit-closing h2 {
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.14;
+  margin: 0 0 14px;
+}
+
+.fruit-closing p {
+  max-width: 72ch;
+}
+
+.fruit-closing .fruit-statement {
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 16px;
+}
+
+@media (max-width: 700px) {
+  .fruit-closing {
+    padding: 24px 20px;
   }
 }
