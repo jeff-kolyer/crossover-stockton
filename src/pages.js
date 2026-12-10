@@ -54,17 +54,33 @@ function crossover() {
 }
 
 function postScarcity() {
-  return intro('Post-Scarcity', 'Capacity gives us a choice.', 'AI, robotics, and automation may let people produce more with less compulsory labor. What we do with that capacity remains a human decision.') +
-    section('', 'A need does not arrive with a budget.', '<p>An injured dog may need transport, surgery, recovery, and a stable home. It cannot pay for any of them. More productive capacity could make care less dependent on a person or animal’s purchasing power.</p><p>That future is not here just because a technology exists. The services have to be available, coordinated, and reliable.</p>') +
-    section('soft-band', 'Post-scarcity engineering in practice.', '<p>Records can be easier to search. Volunteers can coordinate. Clinics can spend less time on administration. These are nearer uses for AI and practical software, provided people remain responsible for decisions and outcomes. Robotics may later help with physical work and ecological restoration, and each claim has to be tested where it is used.</p>' +
-      '<p>In Stockton and nearby communities, Crossover is exploring how organized care works in practice—distinguishing ongoing investigation and design proposals from demonstrated outcomes:</p>' +
-      '<ul class="question-list">' +
-      '<li><strong><a href="/ripon-dilemma">The Ripon Dilemma</a>:</strong> Observing how Ripon’s authorized community-cat care is organized, and exploring how better coordination tools might extend caregiver capacity without replacing human responsibility.</li>' +
-      '<li><strong>Caring for street dogs (<a href="/work">The Work</a> · <a href="/explore/animal-care/#investigations">Data Explorer</a>):</strong> Coordinating people, resources, public records, and technology around real needs documented in Stockton’s shelter and field-service records.</li>' +
-      '<li><strong><a href="/community-animal-park">The Community Animal Park</a>:</strong> A design proposal exploring organized animal care and shared community stewardship enabled by growing capacity.</li>' +
-      '</ul>') +
-    section('', 'Power needs direction.', '<p>The same tools can widen surveillance, inequality, and conflict. More capability does not choose its own purpose.</p><p>Crossover’s question is where growing capacity should go first—and how we will know whether it reached the living need.</p>') +
-    `<section class="section editorial-section soft-band"><div class="wrap"><div class="reading"><h2>Three hopes as machines take on routine work</h2><p>Technology alone doesn’t decide what we live for. As AI and robotics replace more human labor, Crossover is built around three simple hopes:</p></div><div class="hopes-grid"><div class="hope-card"><span class="hope-num">1</span><p>More people will become conscious—less trapped in fear, status, and self-centered stories.</p></div><div class="hope-card"><span class="hope-num">2</span><p>They will have more time to care about reality and the living world around them.</p></div><div class="hope-card"><span class="hope-num">3</span><p>Technology will be able to help them actually deliver that care.</p></div></div><div class="reading" style="margin-top:24px">${onward('/stewardship', 'What stewardship asks of us')}</div></div></section>`;
+  return `
+    <section class="homehero homehero--spaced">
+      <div aria-label="Watercolor illustration of a tracked robotic arm harvesting tomatoes in front of a greenhouse and solar-roofed cottage" class="hero-image hero-image--center" role="img" style="background-image:url('/assets/post-scarcity-hero.jpg')"></div>
+      <div class="herocopy">
+        <div class="subhero-eyebrow">
+          <span class="subhero-icon" aria-hidden="true"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 48 48"><path d="M4 15L24 4L44 15L24 26Z M4 24L24 35L44 24 M4 33L24 44L44 33"></path></svg></span>
+          <span class="eyebrow">02 · Liberation</span>
+        </div>
+        <h1>The possibility <br>of abundance.</h1>
+        <p class="lead">Intelligent machines could increasingly construct homes, cultivate crops, manufacture goods, transport materials and maintain infrastructure with minimal human intervention.</p>
+      </div>
+    </section>
+  ` +
+    section('', 'Post-scarcity',
+      '<p>Post-scarcity describes a theoretical economic state in which goods and services can be produced in great abundance with very little human labor, making them inexpensive or potentially free.</p>') +
+    `<section class="section editorial-section soft-band"><div class="wrap"><div class="reading"><h2>The enabling technologies</h2></div><div class="tech-grid">` +
+      `<div class="tech-item"><h3>Artificial intelligence</h3><p>AI extends automation into cognitive work. Intelligent systems could increasingly conduct research, develop medicines, design machines and solve complex engineering problems.</p></div>` +
+      `<div class="tech-item"><h3>Robotics</h3><p>Autonomous machines could perform much of the physical labor required to sustain civilization, from constructing buildings to maintaining infrastructure.</p></div>` +
+      `<div class="tech-item"><h3>Energy</h3><p>Solar power, advanced nuclear technologies, energy storage and potentially nuclear fusion could provide abundant, inexpensive energy to power these systems.</p></div>` +
+      `<div class="tech-item"><h3>Manufacturing</h3><p>Automated factories, 3D printing and advanced recycling could make material goods less expensive to produce while reducing waste and resource consumption.</p></div>` +
+      `<div class="tech-item"><h3>Food and water</h3><p>Robotic farming, precision agriculture, vertical farming and emerging food production technologies could increase food availability. Desalination and water recycling could expand access to clean water.</p></div>` +
+      `<div class="tech-item"><h3>Healthcare</h3><p>AI-assisted diagnostics, biotechnology and automated medical systems could make treatment more accessible, personalized and effective.</p></div>` +
+    `</div></div></section>` +
+    section('', 'Liberation',
+      '<p>Post-scarcity does not mean unlimited resources. It represents the possibility of meeting our needs without spending much of our lives struggling to secure them. Achieving widespread abundance would also depend on how these technologies are deployed and their benefits distributed.</p>' +
+      '<p><strong>Technology can free us from much of the labor of survival. Consciousness transforms what we do with that freedom.</strong></p>' +
+      '<div class="actions" style="margin-top:26px"><a class="home-pill-primary" href="/stewardship">Explore stewardship <span aria-hidden="true">→</span></a></div>');
 }
 
 function stewardship() {
@@ -108,7 +124,7 @@ export const pages = {
   },
   '/post-scarcity': {
     title: 'Post-Scarcity',
-    description: 'AI, robotics, and automation may let people produce more with less compulsory labor. What we do with that capacity remains a human decision.',
+    description: 'Intelligent machines could increasingly construct homes, cultivate crops, manufacture goods, transport materials and maintain infrastructure with minimal human intervention.',
     render: postScarcity
   },
   '/stewardship': {

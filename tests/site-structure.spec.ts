@@ -12,7 +12,7 @@ test('editorial pages, sources, and tracker routes remain usable', async ({ page
 
   for (const [route, heading] of [
     ['/crossover', 'A mind built for survival.'],
-    ['/post-scarcity', 'Capacity gives us a choice.'],
+    ['/post-scarcity', 'The possibility of abundance.'],
     ['/stewardship', 'Care for the whole living system.'],
     ['/community-animal-park', 'The Community Animal Park'],
     ['/community-cat', 'The Community Cat'],
@@ -110,10 +110,13 @@ test('homepage links to Animal Services Explorer and CSV dataset is accessible',
   await expect(page.locator('main')).toContainText('1,073 cats returned or released');
 
   await page.goto('/post-scarcity');
-  await expect(page.getByRole('heading', { name: 'Three hopes as machines take on routine work' })).toBeVisible();
-  await expect(page.locator('main')).toContainText('Post-scarcity engineering in practice.');
-  await expect(page.locator('main').getByRole('link', { name: 'The Ripon Dilemma' })).toHaveAttribute('href', '/ripon-dilemma');
-  await expect(page.locator('main').getByRole('link', { name: 'The Community Animal Park' })).toHaveAttribute('href', '/community-animal-park');
+  await expect(page.getByRole('heading', { name: 'The enabling technologies' })).toBeVisible();
+  await expect(page.locator('main')).toContainText('Artificial intelligence');
+  await expect(page.locator('main').getByRole('link', { name: /Explore stewardship/i })).toHaveAttribute('href', '/stewardship');
+
+  await page.goto('/stewardship');
+  await expect(page.locator('main').getByRole('link', { name: /The Ripon Dilemma/i })).toHaveAttribute('href', '/ripon-dilemma');
+  await expect(page.locator('main').getByRole('link', { name: /The Community Animal Park/i }).first()).toHaveAttribute('href', '/community-animal-park');
 
   await page.goto('/explore/animal-care/');
   await page.locator('#nav').getByRole('link', { name: 'Field records' }).click();
