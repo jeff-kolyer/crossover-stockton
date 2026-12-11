@@ -155,7 +155,7 @@ export function buildActivityFeed(records, tasks) {
       items.push({
         id: `task-${t.id}-${h.date}-${h.status}`,
         date: h.date.slice(0, 10),
-        title: h.status === 'done' ? `${t.title} — completed` : t.title,
+        title: h.status === 'done' ? `${t.title} · completed` : t.title,
         kind: h.status === 'done' ? 'Completed work' : 'Task update',
         focus_ids: t.focus_ids || [],
         href: `#tasks/${encodeURIComponent(t.id)}`,

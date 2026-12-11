@@ -209,7 +209,7 @@ function renderOverview() {
 
     <section class="ws-section" aria-labelledby="ov-focus-heading">
       <div class="ws-section-head">
-        <h2 id="ov-focus-heading">Focus Areas <span class="ws-head-sub">— Latest Work</span></h2>
+        <h2 id="ov-focus-heading">Focus Areas</h2>
       </div>
       <div class="ws-focus-cards">
         ${focusAreas.map(fa => {
@@ -230,7 +230,7 @@ function renderOverview() {
                       <span class="ws-latest-date">${item.date ? esc(prettyDate(item.date, true)) : '—'}</span>
                       <span class="ws-latest-copy">
                         <span class="ws-latest-title">${esc(item.title)}</span>
-                        <span class="ws-latest-type"> — ${esc(item.typeLabel)}</span>
+                        <span class="ws-latest-type"> · ${esc(item.typeLabel)}</span>
                       </span>
                     </a>
                   `).join('')}
@@ -249,7 +249,7 @@ function renderOverview() {
     <div class="ws-overview-grid">
       <section class="ws-card" aria-labelledby="ov-tasks-heading">
         <div class="ws-card-head">
-          <h2 id="ov-tasks-heading"><a href="#tasks">Open Tasks <span class="ws-head-sub">— Newest First</span></a></h2>
+          <h2 id="ov-tasks-heading"><a href="#tasks">Open Tasks</a></h2>
           <span class="ws-count ws-count--warm">${openTasks.length} open</span>
         </div>
         <div class="ws-card-body">
@@ -510,7 +510,7 @@ function renderTasksView(taskId) {
         <div class="ws-detail-block">
           <h3>History</h3>
           <ul class="ws-history">
-            ${(t.history || []).map(h => `<li><strong>${esc(prettyDate(h.date))}</strong> — ${esc(h.note)}</li>`).join('')}
+            ${(t.history || []).map(h => `<li><strong>${esc(prettyDate(h.date))}</strong> · ${esc(h.note)}</li>`).join('')}
           </ul>
         </div>
         ${relatedRecordsHtml(t.related_record_ids)}
@@ -800,7 +800,7 @@ function renderRecordsView(recordId) {
           <div class="ws-detail-block">
             <h3>Recorded figures</h3>
             <dl class="ws-kv">
-              ${r.rows.map(row => `<dt>${esc(row.label)}</dt><dd>${esc(row.value)} ${esc(row.unit || '')}${row.note ? ' — ' + esc(row.note) : ''}</dd>`).join('')}
+              ${r.rows.map(row => `<dt>${esc(row.label)}</dt><dd>${esc(row.value)} ${esc(row.unit || '')}${row.note ? ' · ' + esc(row.note) : ''}</dd>`).join('')}
             </dl>
           </div>
         ` : ''}
