@@ -1984,6 +1984,24 @@
   color: #162b1c;
 }
 
+.ws-video-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1f221d;
+  margin: 16px 0;
+}
+
+.ws-video-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
 .ws-task-box {
   display: flex;
   flex-direction: column;

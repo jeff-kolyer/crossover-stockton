@@ -103,4 +103,8 @@ test('Record Explorer filter and search work cleanly', async ({ page }) => {
   await page.locator('[data-record-type]').selectOption('all');
   await page.locator('[data-record-search]').fill('Community Cat');
   await expect(page.locator('#page')).toContainText('PUB-2026-001');
+  await page.locator('[data-record-search]').fill('planetary');
+  await expect(page.locator('#page')).toContainText('Planetary Stewardship');
+  await page.locator('#page a[href="#records/VID-2026-001"]').click();
+  await expect(page.locator('#page iframe[src*="K9VX_vF_rpU"]')).toBeVisible();
 });

@@ -3961,5 +3961,43 @@
       "explorer",
       "animal-services"
     ]
+  },
+  {
+    "id": "VID-2026-001",
+    "originalId": "video-planetary-stewardship",
+    "title": "Planetary Stewardship",
+    "type": "Video",
+    "focus_ids": [
+      "community-cats",
+      "stray-dogs",
+      "pet-friendly-housing"
+    ],
+    "date": "2026-12-10",
+    "dateDisplay": "December 10, 2026",
+    "checked": "2026-12-10",
+    "publisher": "Crossover Stockton",
+    "status": "published",
+    "summary": "Video exploring planetary stewardship and how conscious awareness and practical care connect global responsibility with local action.",
+    "content": null,
+    "link": "https://www.youtube.com/watch?v=K9VX_vF_rpU",
+    "videoId": "K9VX_vF_rpU",
+    "sources": [
+      {
+        "label": "Watch on YouTube",
+        "url": "https://www.youtube.com/watch?v=K9VX_vF_rpU"
+      }
+    ],
+    "limitations": "",
+    "attachments": [],
+    "related_record_ids": [],
+    "rows": [],
+    "custody": [],
+    "claims": [],
+    "response": "",
+    "tags": [
+      "video",
+      "planetary-stewardship",
+      "stewardship"
+    ]
   }
 ]

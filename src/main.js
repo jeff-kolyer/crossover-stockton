@@ -786,6 +786,11 @@ function renderRecordsView(recordId) {
         ${focusPills(r.focus_ids)}
         <p class="ws-meta" style="margin-bottom:14px">${esc(r.publisher || 'Crossover Stockton')}${r.dateDisplay ? ' · ' + esc(r.dateDisplay) : ''}${r.checked ? ' · Checked ' + esc(prettyDate(r.checked)) : ''}</p>
         ${r.summary ? `<p class="ws-lead">${esc(r.summary)}</p>` : ''}
+        ${r.videoId && /^[A-Za-z0-9_-]{6,20}$/.test(r.videoId) ? `
+          <div class="ws-video-wrap">
+            <iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(r.videoId)}" title="${esc(r.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+        ` : ''}
         ${r.content ? `<div class="ws-detail-block"><h3>Notes</h3><p>${esc(r.content)}</p></div>` : ''}
         ${(r.attachments || []).length || r.link ? `
           <div class="ws-detail-block">
