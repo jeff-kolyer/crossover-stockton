@@ -69,6 +69,14 @@ test('Focus area pages, Tasks, Calendar, and legacy redirects work cleanly', asy
   await expect(page.locator('#page .ws-article-body')).toContainText('Section 6.04.020');
   await expect(page.locator('#page')).toContainText('Related tasks');
 
+  // The Ripon Dilemma renders centered article layout, CBS Sacramento video embed, and all sources
+  await page.goto('/workspace.html#records/PUB-2026-003');
+  await expect(page.locator('#page .ws-article-shell')).toBeVisible();
+  await expect(page.locator('#page .ws-article-body iframe[src*="x7_BDjM662k"]')).toBeVisible();
+  await expect(page.locator('#page .ws-video-fallback a')).toHaveAttribute('href', 'https://www.youtube.com/watch?v=x7_BDjM662k');
+  await expect(page.locator('#page')).toContainText('Stocktonia (Nov. 19, 2026)');
+  await expect(page.locator('#page')).toContainText('City of Ripon');
+
   // Tasks view & search
   await page.goto('/workspace.html#tasks');
   await expect(page).toHaveTitle('Tasks · Reality Workspace');

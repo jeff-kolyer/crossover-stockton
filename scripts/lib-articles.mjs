@@ -32,11 +32,24 @@ function parseFrontmatter(raw) {
   return { meta, body: m[2].trim() };
 }
 
+function renderVideoEmbed(label, url) {
+  const m = String(url || '').match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,20})/);
+  if (!m) return `<p><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a></p>`;
+  const vid = m[1];
+  return `<div class="ws-video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}" title="${esc(label)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p class="ws-video-fallback"><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a></p>`;
+}
+
 function renderBlocks(lines) {
   const out = [];
   let i = 0;
   while (i < lines.length) {
     if (!lines[i].trim()) { i++; continue; }
+    const videoMatch = lines[i].trim().match(/^::video\[([^\]]+)\]\(([^)]+)\)$/);
+    if (videoMatch) {
+      out.push(renderVideoEmbed(videoMatch[1].trim(), videoMatch[2].trim()));
+      i++;
+      continue;
+    }
     if (lines[i].startsWith('- ')) {
       const items = [];
       while (i < lines.length && lines[i].startsWith('- ')) {
@@ -53,7 +66,7 @@ function renderBlocks(lines) {
       out.push(`<blockquote class="question-box">${quote.join('')}</blockquote>`);
     } else {
       const para = [];
-      while (i < lines.length && lines[i].trim() && !lines[i].startsWith('- ') && !lines[i].startsWith('> ')) {
+      while (i < lines.length && lines[i].trim() && !lines[i].startsWith('- ') && !lines[i].startsWith('> ') && !lines[i].trim().startsWith('::video[')) {
         para.push(lines[i].trim());
         i++;
       }
@@ -129,6 +142,14 @@ export async function loadMarkdownArticles(dir = 'src/content/articles') {
     const html = renderArticleHtml(meta, body);
     const bodyHtml = renderWorkspaceBodyHtml(body);
     pages[meta.slug] = { title: meta.title, description: meta.lead, html };
+    const parsedSources = (meta.sources || []).map(s => {
+      const [label, url] = s.split('|').map(x => x.trim());
+      return { label, url };
+    }).filter(s => s.label && s.url);
+    const parsedUpdates = (meta.updates || []).map(u => {
+      const [date, ...rest] = u.split('|').map(x => x.trim());
+      return { date, note: rest.join(' | ') };
+    }).filter(u => u.date && u.note);
     workspaceArticles[meta.id] = {
       id: meta.id,
       slug: meta.slug,
@@ -136,7 +157,11 @@ export async function loadMarkdownArticles(dir = 'src/content/articles') {
       lead: meta.lead,
       date: meta.date,
       dateDisplay: meta.dateDisplay,
+      updated: meta.updated || null,
       location: meta.location,
+      limits: meta.limits || '',
+      sources: parsedSources,
+      updates: parsedUpdates,
       bodyHtml
     };
     records.push({

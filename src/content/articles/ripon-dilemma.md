@@ -31,6 +31,8 @@ In Ripon, California, a reported partnership between city government and an auth
 
 ## What is publicly reported
 
+::video[CBS News Sacramento — Report on Ripon cat-feeding restrictions (Nov. 2026)](https://www.youtube.com/watch?v=x7_BDjM662k)
+
 According to [Stocktonia’s November 19, 2026 reporting](https://stocktonia.org/news/local-government/2026/11/19/ripon-approves-restrictions-on-feeding-stray-cats-as-city-works-to-manage-growing-population/) and a November 10 city staff report:
 
 - **Ordinance 941:** Approved unanimously by the Ripon City Council on November 10, 2026, and scheduled to take effect December 10, 2026.

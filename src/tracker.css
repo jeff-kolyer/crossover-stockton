@@ -1483,6 +1483,38 @@
   flex-shrink: 0;
 }
 
+.ws-article-shell {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.ws-article-card {
+  padding: 32px 40px;
+}
+
+@media (max-width: 700px) {
+  .ws-article-card {
+    padding: 20px 18px;
+  }
+}
+
+.ws-updates-box {
+  margin: 16px 0 4px;
+  padding: 12px 16px;
+  border-radius: 9px;
+  background: #fbf6e9;
+  border: 1px solid #ebd9a8;
+}
+
+.ws-video-fallback {
+  margin: -6px 0 18px;
+  font-size: 13px;
+}
+
+.ws-video-fallback a {
+  color: #5c6359;
+}
+
 .ws-article-actions {
   display: inline-flex;
   align-items: center;

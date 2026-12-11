@@ -728,51 +728,63 @@ function renderRecordsView(recordId) {
     if (!r) return renderRecordsView(null);
     const art = workspaceArticles[r.id];
     if (art) {
+      const sources = (art.sources && art.sources.length) ? art.sources : (r.sources || []);
+      const limits = art.limits || r.limitations || '';
       const relatedTasks = sortTasksByDueDate(
         tasks.filter(t => (t.related_record_ids || []).includes(r.id) || (t.status !== 'done' && t.focus_ids.some(f => r.focus_ids.includes(f))))
       ).slice(0, 4);
       return `
-        ${backBar('#records')}
-        <article class="ws-card ws-detail-card ws-article-card">
-          <div class="ws-detail-head">
-            <span class="ws-badge">${esc(r.type)}</span>
-            <div class="ws-article-actions">
-              <span class="ws-meta">${esc(r.id)}</span>
-              ${r.link ? `<a class="ws-public-link" href="${esc(cleanURL(r.link))}" target="_blank" rel="noopener noreferrer">View on public site ↗</a>` : ''}
-            </div>
-          </div>
-          <h1>${esc(art.title)}</h1>
-          <p class="ws-lead">${esc(art.lead)}</p>
-          <p class="ws-meta" style="margin-bottom:12px">Published ${esc(art.dateDisplay || r.dateDisplay || '')}${r.checked ? ' · Last updated ' + esc(prettyDate(r.checked)) : ''}${art.location ? ' · ' + esc(art.location) : ''}</p>
-          ${focusPills(r.focus_ids)}
-          <div class="ws-article-body">${art.bodyHtml}</div>
-          ${relatedTasks.length ? `
-            <div class="ws-detail-block">
-              <h3>Related tasks</h3>
-              <div class="ws-list">
-                ${relatedTasks.map(t => `
-                  <a class="ws-row" href="#tasks/${encodeURIComponent(t.id)}">
-                    <div>
-                      <strong>${esc(t.title)}</strong>
-                      <span class="ws-meta">${esc(statuses[t.status] || t.status)} · ${esc(t.id)}</span>
-                    </div>
-                    <span class="ws-row-arrow">${icons.chevron}</span>
-                  </a>
-                `).join('')}
+        <div class="ws-article-shell">
+          ${backBar('#records')}
+          <article class="ws-card ws-detail-card ws-article-card">
+            <div class="ws-detail-head">
+              <span class="ws-badge">${esc(r.type)}</span>
+              <div class="ws-article-actions">
+                <span class="ws-meta">${esc(r.id)}</span>
+                ${r.link ? `<a class="ws-public-link" href="${esc(cleanURL(r.link))}" target="_blank" rel="noopener noreferrer">View on public site ↗</a>` : ''}
               </div>
             </div>
-          ` : ''}
-          ${relatedRecordsHtml(r.related_record_ids)}
-          ${(r.sources || []).length ? `
-            <div class="ws-detail-block">
-              <h3>Sources</h3>
-              <ul class="ws-history">
-                ${r.sources.map(s => `<li><a class="text-link" href="${esc(cleanURL(s.url))}"${s.url.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(s.label)}</a></li>`).join('')}
-              </ul>
-            </div>
-          ` : ''}
-          ${r.limitations ? `<div class="ws-detail-block"><h3>Limitations</h3><p>${esc(r.limitations)}</p></div>` : ''}
-        </article>
+            <h1>${esc(art.title)}</h1>
+            <p class="ws-lead">${esc(art.lead)}</p>
+            <p class="ws-meta" style="margin-bottom:12px">Published ${esc(art.dateDisplay || r.dateDisplay || '')}${art.updated || r.checked ? ' · Last updated ' + esc(prettyDate(art.updated || r.checked)) : ''}${art.location ? ' · ' + esc(art.location) : ''}</p>
+            ${focusPills(r.focus_ids)}
+            ${(art.updates || []).length ? `
+              <div class="ws-updates-box">
+                <span class="ws-sublabel">Latest updates</span>
+                <ul class="ws-history">
+                  ${art.updates.map(u => `<li><strong>${esc(prettyDate(u.date))}</strong> · ${esc(u.note)}</li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+            <div class="ws-article-body">${art.bodyHtml}</div>
+            ${sources.length ? `
+              <div class="ws-detail-block">
+                <h3>Sources</h3>
+                <ul class="ws-history">
+                  ${sources.map(s => `<li><a class="text-link" href="${esc(cleanURL(s.url))}"${s.url.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(s.label)}</a></li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+            ${limits ? `<div class="ws-detail-block"><h3>Limitations</h3><p>${esc(limits)}</p></div>` : ''}
+            ${relatedTasks.length ? `
+              <div class="ws-detail-block">
+                <h3>Related tasks</h3>
+                <div class="ws-list">
+                  ${relatedTasks.map(t => `
+                    <a class="ws-row" href="#tasks/${encodeURIComponent(t.id)}">
+                      <div>
+                        <strong>${esc(t.title)}</strong>
+                        <span class="ws-meta">${esc(statuses[t.status] || t.status)} · ${esc(t.id)}</span>
+                      </div>
+                      <span class="ws-row-arrow">${icons.chevron}</span>
+                    </a>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+            ${relatedRecordsHtml(r.related_record_ids)}
+          </article>
+        </div>
       `;
     }
     return `
