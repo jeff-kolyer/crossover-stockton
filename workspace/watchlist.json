@@ -1,0 +1,79 @@
+[
+  {
+    "id": "WATCH-001",
+    "title": "The Ripon Dilemma",
+    "description": "Municipal restrictions on feeding stray and feral cats in neighboring Ripon and how local residents respond.",
+    "focus_ids": [
+      "community-cats"
+    ],
+    "latest_development": "Published initial analysis of Ripon feeding restrictions and community cat stewardship questions.",
+    "last_checked": "2026-12-02",
+    "open_questions": [
+      "How is the ordinance enforced in practice for caregivers trapping or feeding cats?",
+      "Are TNR exceptions or registered caregiver pathways available?"
+    ],
+    "related_record_ids": [
+      "PUB-2026-003",
+      "PUB-2026-001"
+    ]
+  },
+  {
+    "id": "WATCH-002",
+    "title": "Stockton shelter expansion",
+    "description": "City of Stockton Animal Shelter renovation and expansion construction timeline and kennel capacity.",
+    "focus_ids": [
+      "community-cats",
+      "stray-dogs"
+    ],
+    "latest_development": "KCRA reported on November 10, 2026 that Animal Services expects the expanded shelter to open in spring 2027.",
+    "last_checked": "2026-11-10",
+    "open_questions": [
+      "How many additional dog kennels and cat housing units will the expansion add?",
+      "What is the confirmed spring 2027 opening date and staffing plan?"
+    ],
+    "related_record_ids": [
+      "NEWS-2026-011",
+      "SHEL-2024-002",
+      "SHEL-2024-003"
+    ]
+  },
+  {
+    "id": "WATCH-003",
+    "title": "Canine Campus",
+    "description": "Stockton Street Dogs proposed Canine Campus overflow and recovery facility.",
+    "focus_ids": [
+      "stray-dogs"
+    ],
+    "latest_development": "Stockton Street Dogs described planned overflow and recovery capacity and opened a construction fundraiser.",
+    "last_checked": "2026-10-07",
+    "open_questions": [
+      "What site, zoning, and permitting milestones remain before construction?",
+      "How will intake coordination with Stockton Animal Services work?"
+    ],
+    "related_record_ids": [
+      "RESC-2026-009",
+      "RESC-2026-008",
+      "RESC-2026-006"
+    ]
+  },
+  {
+    "id": "WATCH-004",
+    "title": "Pet-friendly housing & St. Mary's Pathways",
+    "description": "Emergency, transitional, and permanent housing options in Stockton that accommodate companion animals.",
+    "focus_ids": [
+      "pet-friendly-housing",
+      "stray-dogs"
+    ],
+    "latest_development": "Pathways listing notes pet-accommodating units; 2024 San Joaquin County PIT survey documents pet ownership among unhoused respondents.",
+    "last_checked": "2026-11-16",
+    "open_questions": [
+      "How many pet-inclusive beds or units are currently available and occupied at St. Mary's Pathways?",
+      "What size, breed, or vaccination requirements apply at intake?"
+    ],
+    "related_record_ids": [
+      "CARE-2026-002",
+      "DATA-2026-001",
+      "EDT-2026-001"
+    ]
+  }
+]

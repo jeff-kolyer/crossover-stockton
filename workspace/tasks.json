@@ -1,0 +1,289 @@
+[
+  {
+    "id": "WORK-2026-001",
+    "originalId": "task-review-sas-field-call-records",
+    "title": "Review Animal Services field-call records",
+    "type": "source_review",
+    "summary": "Completed initial review and analysis of the 7,183 field-call case records received from Stockton Animal Services on November 2, 2026 (covering October 1, 2025–September 30, 2026), which led to the creation of the Animal Services Explorer. Existing history and evidence references are preserved; final data validation and publication are tracked separately.",
+    "instructions": "Review the records received in response to the October 20 Stockton Animal Services field-call request. Preserve the original files and receipt details, document the date range, fields, definitions, coverage, missing or redacted information, and limitations. Analyze patterns relevant to where dogs need help and what happens after reports; distinguish administrative records from firsthand observations and do not treat calls as unique dogs or verified street population. Record findings and next actions only after reviewing the evidence.",
+    "focus_ids": [
+      "community-cats",
+      "stray-dogs"
+    ],
+    "status": "done",
+    "created_at": "2026-11-04",
+    "due_at": null,
+    "completed_at": "2026-11-30",
+    "related_record_ids": [
+      "CPRA-2026-001-REQUEST",
+      "CPRA-2026-001-RECEIPT"
+    ],
+    "history": [
+      {
+        "date": "2026-11-04",
+        "status": "open",
+        "note": "Task started"
+      },
+      {
+        "date": "2026-11-30",
+        "status": "done",
+        "note": "Completed initial review and analysis of the 7,183 field-call case records received from Stockton Animal Services on November 2, 2026 (covering October 1, 2025–September 30, 2026), which led to the creation of the Animal Services Explorer. Existing history and evidence references are preserved; final data validation and publication are tracked separately."
+      }
+    ]
+  },
+  {
+    "id": "WORK-2026-002",
+    "originalId": "task-verify-st-marys-church-street-dog-scale",
+    "title": "Visit St. Mary's to understand pet access and street needs",
+    "type": "field_observation",
+    "summary": "We plan to observe a manageable portion of the St. Mary's–Church Street corridor from public areas to estimate how many people with dogs are staying outside near the shelter. Because pet restrictions are only a possible reason, we also need to confirm the pet policy for the specific shelter program without entering to interview staff.",
+    "instructions": "Purpose of the St. Mary's visit: estimate how many people with pets are staying outside near the shelter because pet restrictions may keep them from entering. Observe a manageable portion of the St. Mary's–Church Street corridor from public areas. Record the actual visit date, the general area examined, approximate counts of people with dogs and dogs visible (including zero), basic observed circumstances, and limits of the observation. Confirm the current pet policy for the specific shelter program before stating that it does not allow pets; St. Mary's programs may have different rules. Observation alone cannot establish why someone is outside, and this is not a complete census. Do not enter St. Mary's Community Services to interview staff. Do not assume dogs living with people are abandoned or publish identifying details about residents or sensitive animal locations.",
+    "focus_ids": [
+      "pet-friendly-housing",
+      "stray-dogs"
+    ],
+    "status": "open",
+    "created_at": "2026-12-03",
+    "due_at": null,
+    "completed_at": null,
+    "related_record_ids": [
+      "RESC-2026-002"
+    ],
+    "history": [
+      {
+        "date": "2026-12-03",
+        "status": "open",
+        "note": "Tracked in workspace"
+      }
+    ]
+  },
+  {
+    "id": "WORK-2026-003",
+    "originalId": "task-verify-south-stockton-district-5-reports",
+    "title": "Verify reported conditions in South Stockton / District 5",
+    "type": "field_observation",
+    "summary": "Identify a supported public location first",
+    "instructions": "Use the generalized Carrie Street levee area in Weston Ranch as a specific historical lead: Stocktonia reported an April 23, 2026 roaming-dog attack near the 800 block, while KCRA's separate September account described increased stray- and dumped-dog encounters across District 5 without naming a site. Choose a safe public observation route near the reported Carrie Street area, confirm access and current conditions before visiting, and document what is actually present, including zero dogs if none are seen. Do not treat the April incident as evidence of current danger or assume the September encounters occurred there. Distinguish both published reports from firsthand findings and record follow-up questions.",
+    "focus_ids": [
+      "community-cats"
+    ],
+    "status": "open",
+    "created_at": "2026-12-03",
+    "due_at": null,
+    "completed_at": null,
+    "related_record_ids": [
+      "NEWS-2026-004",
+      "NEWS-2026-006"
+    ],
+    "history": [
+      {
+        "date": "2026-12-03",
+        "status": "open",
+        "note": "Tracked in workspace"
+      }
+    ]
+  },
+  {
+    "id": "WORK-2026-004",
+    "originalId": "task-ssd-ask-contact-questions",
+    "title": "Follow up with Stockton Street Dogs",
+    "type": "organization_contact",
+    "summary": "Clarify field access and current care needs",
+    "instructions": "Check whether the October 7 volunteer application received a response. Ask for the current status and evidence of progress on Canine Campus, and identify practical approved volunteer or care opportunities, requirements, schedules, and contacts. Record any reply only when received.",
+    "focus_ids": [
+      "stray-dogs"
+    ],
+    "status": "open",
+    "created_at": "2026-12-03",
+    "due_at": null,
+    "completed_at": null,
+    "related_record_ids": [
+      "FLD-2026-003",
+      "RESC-2026-009"
+    ],
+    "history": [
+      {
+        "date": "2026-12-03",
+        "status": "open",
+        "note": "Tracked in workspace"
+      }
+    ]
+  },
+  {
+    "id": "WORK-2026-005",
+    "originalId": "task-sas-volunteer-onboarding-follow-up",
+    "title": "Follow up with Stockton Animal Services on volunteering",
+    "type": "follow_up",
+    "summary": "Check onboarding and orientation",
+    "instructions": "Check the status of the October 14 volunteer application and the October 12 Doggie Day Out inquiry. Confirm onboarding, orientation, eligibility, scheduling, and practical transport requirements; document a response only if received.",
+    "focus_ids": [
+      "stray-dogs"
+    ],
+    "status": "open",
+    "created_at": "2026-12-03",
+    "due_at": null,
+    "completed_at": null,
+    "related_record_ids": [
+      "FLD-2026-002",
+      "FLD-2026-004",
+      "GOV-2026-007"
+    ],
+    "history": [
+      {
+        "date": "2026-12-03",
+        "status": "open",
+        "note": "Tracked in workspace"
+      }
+    ]
+  },
+  {
+    "id": "WORK-2026-007",
+    "originalId": "task-contact-cbs-charlie-lapastora",
+    "title": "Contact CBS reporter Charlie Lapastora",
+    "type": "organization_contact",
+    "summary": "Clarify reported locations and seek firsthand leads",
+    "instructions": "Follow up on the April 6 and June 8 CBS Sacramento reports about abandoned dogs in Stockton. Ask what evidence was gathered, what has happened since, and whether the reporter can connect Crossover with firsthand observers with their permission. Record contact or answers only if they actually occur.",
+    "focus_ids": [
+      "community-cats"
+    ],
+    "status": "open",
+    "created_at": "2026-12-03",
+    "due_at": null,
+    "completed_at": null,
+    "related_record_ids": [
+      "NEWS-2026-001",
+      "RESC-2026-002"
+    ],
+    "history": [
+      {
+        "date": "2026-12-03",
+        "status": "open",
+        "note": "Tracked in workspace"
+      }
+    ]
+  },
+  {
+    "id": "WORK-2026-010",
+    "originalId": "task-reconcile-sas-public-data-baseline",
+    "title": "Reconcile newly updated Stockton Animal Services public data with our 2024 baseline",
+    "type": "source_review",
+    "summary": "Stockton Animal Services updated its public reporting tables. We are auditing the updated figures side-by-side against our 2024 baseline (3,106 stray intakes) and 7,183 CPRA dispatch records so every number on Crossover remains accurate.",
+    "instructions": "Publish updated intake comparison table in Info Explorer and append addendum to ART-01.",
+    "focus_ids": [
+      "community-cats",
+      "stray-dogs"
+    ],
+    "status": "open",
+    "created_at": "2026-12-03",
+    "due_at": null,
+    "completed_at": null,
+    "related_record_ids": [
+      "CPRA-2026-001-RECEIPT"
+    ],
+    "history": [
+      {
+        "date": "2026-12-03",
+        "status": "open",
+        "note": "Tracked in workspace"
+      }
+    ]
+  },
+  {
+    "id": "WORK-2026-011",
+    "originalId": "task-create-animal-services-explorer",
+    "title": "Create Animal Services Explorer",
+    "type": "source_review",
+    "summary": "Created an interactive, standalone webpage enabling exploration of Animal Services field-call records and 2024–2025 shelter statistics (artifact: public/explore/animal-care/index.html).",
+    "instructions": "Created an interactive, standalone webpage enabling exploration of Animal Services field-call records and 2024–2025 shelter statistics. Artifact located at public/explore/animal-care/index.html.",
+    "focus_ids": [
+      "community-cats",
+      "stray-dogs"
+    ],
+    "status": "done",
+    "created_at": "2026-12-03",
+    "due_at": null,
+    "completed_at": "2026-11-30",
+    "related_record_ids": [
+      "CPRA-2026-001-RECEIPT"
+    ],
+    "history": [
+      {
+        "date": "2026-11-30",
+        "status": "done",
+        "note": "Created an interactive, standalone webpage enabling exploration of Animal Services field-call records and 2024–2025 shelter statistics (artifact: public/explore/animal-care/index.html)."
+      }
+    ]
+  },
+  {
+    "id": "WORK-2026-012",
+    "originalId": "task-validate-publish-animal-services-explorer",
+    "title": "Validate and publish Animal Services Explorer",
+    "type": "source_review",
+    "summary": "Verify the Explorer against source records, complete the privacy review, provide a downloadable redacted dataset, and publish the Explorer with a prominent link from the Crossover homepage. Mark complete only after successful deployment and verification.",
+    "instructions": "Verify the Explorer against source records, complete the privacy review, provide a downloadable redacted dataset, and publish the Explorer with a prominent link from the Crossover homepage. Mark complete only after successful deployment and verification.",
+    "focus_ids": [
+      "community-cats",
+      "stray-dogs"
+    ],
+    "status": "open",
+    "created_at": "2026-12-03",
+    "due_at": null,
+    "completed_at": null,
+    "related_record_ids": [
+      "CPRA-2026-001-RECEIPT"
+    ],
+    "history": [
+      {
+        "date": "2026-12-03",
+        "status": "open",
+        "note": "Tracked in workspace"
+      }
+    ]
+  },
+  {
+    "id": "WORK-2026-013",
+    "originalId": "task-update-community-cat-spotlight",
+    "title": "Update The Community Cat spotlight",
+    "type": "source_review",
+    "summary": "Explain consciousness as awareness of a community we were always part of, rather than an achievement or an attempt to become a good person.",
+    "instructions": "Revise The Community Cat spotlight (/community-cat). Explain that living alongside a community cat makes us part of its community whether we recognize that relationship or not. In the Crossover framing, as the need to escape reality diminishes, awareness of this existing relationship becomes possible. Distinguish awareness from moral identity or spiritual achievement. Ground the explanation in the actual community cat and avoid unsupported claims about the proportion of neighbors who are aware. Review and publish the updated article.",
+    "focus_ids": [
+      "community-cats"
+    ],
+    "status": "open",
+    "created_at": "2026-12-03",
+    "due_at": null,
+    "completed_at": null,
+    "related_record_ids": [],
+    "history": [
+      {
+        "date": "2026-12-03",
+        "status": "open",
+        "note": "Tracked in workspace"
+      }
+    ]
+  },
+  {
+    "id": "WORK-2026-014",
+    "originalId": "task-research-community-cat-protocol",
+    "title": "Research community cat protocols",
+    "type": "source_review",
+    "summary": "Research how to participate responsibly in the care of community cats in Stockton, with the goal of publishing a Community Cat Explorer.",
+    "instructions": "Research current Stockton and San Joaquin County community cat guidance, relevant laws and local programs, using authoritative sources and direct confirmation where necessary. Explore identification of owned, stray and community cats; feeding, water, shelter, sanitation and neighbor coordination; trap-neuter-return, veterinary care, kittens, illness and emergencies; wildlife and other community impacts. Identify actual practical steps, contacts, eligibility, costs and constraints. Distinguish legal requirements from recommendations and unresolved questions. Organize sourced findings into a proposed public Community Cat Explorer, verify the information, protect sensitive colony locations, and publish when ready.",
+    "focus_ids": [
+      "community-cats"
+    ],
+    "status": "open",
+    "created_at": "2026-12-03",
+    "due_at": null,
+    "completed_at": null,
+    "related_record_ids": [],
+    "history": [
+      {
+        "date": "2026-12-03",
+        "status": "open",
+        "note": "Tracked in workspace"
+      }
+    ]
+  }
+]

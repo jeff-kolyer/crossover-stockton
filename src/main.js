@@ -1,557 +1,1059 @@
 import './tracker.css';
-import { icon } from './icons.js';
-import { repo, stageNames, stages, statuses, taskIcons, typeNames, sections, recordType, typeIcon, presentation, ready, checkedTime, freshWindow, score, prettyDate, newest, normalizeTasks, validSnapshot, checkRepository } from './model.js';
-import initialPathways from './data/pathways.json';
-import trackerConfig from './data/tracker-config.json';
-import catalogSource from './data/catalog-source.json';
-import ledgerData from './data/record-id-ledger.json';
-import { STREETWATCH_RECORDS } from './generated/records.js';
+import {
+  statuses,
+  confirmationLabels,
+  prettyDate,
+  monthLabel,
+  sortTasksByDueDate,
+  buildCalendarMonth,
+  buildActivityFeed,
+  globalSearchWorkspace
+} from './model.js';
+import focusAreas from '../workspace/focus-areas.json';
+import tasks from '../workspace/tasks.json';
+import events from '../workspace/events.json';
+import watchlist from '../workspace/watchlist.json';
+import records from '../workspace/records.json';
+import { workspaceArticles } from './generated/articles.js';
 
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const segment = value => encodeURIComponent(value);
-const cleanURL = url => { try { const u = new URL(url); return ['https:', 'http:'].includes(u.protocol) ? u.href : ''; } catch { return ''; } };
-const join = items => items.join('');
-const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
-const displayKind = kind => String(kind || 'Record').replaceAll('_', ' ').replace(/^./, s => s.toUpperCase());
-const external = (url, label, cls = 'text-link') => cleanURL(url) ? '<a class="' + cls + '" href="' + esc(cleanURL(url)) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + '</a>' : '';
-const inLink = (path, html, cls = '', attrs = '') => '<a class="' + cls + '" href="#' + esc(path) + '" ' + attrs + '>' + html + '</a>';
-const button = (html, attr, cls = 'btn') => '<button type="button" class="' + cls + '" ' + attr + '>' + html + '</button>';
-const badge = stage => '<span class="stage-badge ' + (stageNames.includes(stage) ? stage.toLowerCase() : 'exploring') + '"><i></i>' + esc(stage) + '</span>';
-const statusBadge = status => '<span class="task-status ' + esc(status) + '">' + icon(taskIcons[status] || 'circle', 15) + esc(statuses[status] || 'Open') + '</span>';
-const safeGet = key => { try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; } };
-function save(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } }
-const editKey = 'crossover-field-work-1', cachedKey = 'crossover-field-source-1', prefKey = 'crossover-field-prefs-1';
-function readEdits() { const x = safeGet(editKey) || {}; return { candidates: Array.isArray(x.candidates) ? x.candidates : [], status: x.status || {}, notes: x.notes || {}, pathEdits: x.pathEdits || {}, newTasks: Array.isArray(x.newTasks) ? x.newTasks : [] }; }
-let edits = readEdits(), prefs = safeGet(prefKey) || {}, seed, db, records, pathways, tasks;
-let route, renderedSection = '', dirty = true, lastRoute = '', opener, sectionScroll = 0, noticeTimer, freshnessTimer, syncState = '', sourceBusy = false;
-const sectionHistory = [];
-let suppressSectionPush = false;
-const filter = { stage: 'All', contrib: 'All', text: '' };
-let taskFilter = 'all', taskQuery = '', evidenceFilter = 'All', evidenceQuery = '', searchQuery = '', boardStage = 'Exploring';
-const panelScroll = new Map();
-let showingDetail = false, openerHref = '';
-const views = { cards: 'Cards', list: 'List', board: 'Board' };
-const viewIcons = { cards: 'grid', list: 'list', board: 'board' };
-const getView = () => Object.hasOwn(views, prefs.view) ? prefs.view : 'list';
-document.documentElement.dataset.theme = 'light';
-function message(s) { const n = $('#notice'); n.textContent = s; n.classList.add('on'); clearTimeout(noticeTimer); noticeTimer = setTimeout(() => n.classList.remove('on'), 3200); }
-function reindex() {
-  const original = new Set(db.pathways.map(p => p.id));
-  const combined = [...db.pathways, ...edits.candidates.filter(p => p?.id && p.title && !original.has(p.id))];
-  pathways = combined.map(p => {
-    const patch = edits.pathEdits[p.id] || {}, added = edits.newTasks.filter(t => t.pathway === p.id);
-    return {
-      ...p, ...patch, criteriaMet: { ...p.criteriaMet, ...patch.criteriaMet }, actionDetails: { ...p.actionDetails, ...patch.actionDetails },
-      linkedEvidence: [...new Set([...(p.linkedEvidence || []), ...(patch.evidenceIds || [])])],
-      checklist: [...(p.checklist || []), ...added.map(t => ({ taskId: t.id, text: t.title }))]
-    };
-  });
-  clearTimeout(freshnessTimer);
-  let nextExpiry = Infinity;
-  for (const p of pathways) {
-    const checked = checkedTime(p, db.asOf);
-    if (!Number.isFinite(checked)) continue;
-    const expiry = checked + freshWindow;
-    p.criteriaMet.recent = Date.now() >= checked && Date.now() < expiry;
-    if (p.criteriaMet.recent) nextExpiry = Math.min(nextExpiry, expiry);
-  }
-  if (Number.isFinite(nextExpiry)) freshnessTimer = setTimeout(() => { reindex(); refresh(); }, Math.max(1, nextExpiry - Date.now() + 10));
-  records = new Map(db.records.map(r => [r.id, r]));
-  tasks = [...db.tasks, ...edits.newTasks.filter(t => t?.id && t.title && pBy(t.pathway))].map(t => ({ ...t, status: Object.hasOwn(statuses, edits.status[t.id]) ? edits.status[t.id] : Object.hasOwn(statuses, t.status) ? t.status : t.status === 'completed' ? 'done' : 'open' }));
-}
-const pBy = id => pathways.find(p => p.id === id);
-const tBy = id => tasks.find(t => t.id === id);
-const pathTasks = p => (p.checklist || []).map(c => tBy(c.taskId)).filter(Boolean);
-const pathRecords = p => (p.linkedEvidence || []).map(id => records.get(id)).filter(r => r && recordType(r) !== 'Task');
-const related = (id) => pathways.filter(p => (p.linkedEvidence || []).includes(id) || (p.checklist || []).some(t => t.taskId === id));
-const pathText = p => [p.id, p.title, p.org, p.condition, p.stage, presentation(p, seed).title, ...(p.contributions || [])].join(' ').toLowerCase();
-const recordText = r => [r.id, r.originalId, r.title, r.publisher, r.summary, r.kind, r.status, ...(r.tags || [])].join(' ').toLowerCase();
-const taskText = t => [t.id, t.title, t.type, t.summary, t.instructions, ...related(t.id).map(p => p.title)].join(' ').toLowerCase();
-const openTasks = () => tasks.filter(t => t.status !== 'done');
-const readyPaths = () => pathways.filter(p => ready(p, db.asOf));
-function counts() { return { help: readyPaths().length, pathways: pathways.length, tasks: openTasks().length, evidence: records.size }; }
-function parseRoute() {
-  const rawHash = location.hash && location.hash !== '#main' ? location.hash.slice(1) : '';
-  const sourcePath = rawHash || location.pathname;
-  const tokens = sourcePath.split('/').filter(Boolean).map(s => { try { return decodeURIComponent(s); } catch { return ''; } });
-  const head = tokens[0] === 'evidence-room' ? 'evidence' : tokens[0];
-  const section = ['pathways', 'tasks', 'evidence'].includes(head) ? head : 'pathways';
-  const stack = [];
-  for (let i = 1; i < tokens.length; i++) {
-    const kind = tokens[i];
-    if (['p', 't', 'r'].includes(kind)) { if (!tokens[i + 1]) break; stack.push({ kind, id: tokens[++i] }); }
-    else if (['about', 'menu', 'chapter', 'search', 'filters', 'views', 'new', 'update', 'addtask'].includes(kind)) { stack.push({ kind }); }
-    else break;
-  }
-  const toPath = s => section + s.map(x => '/' + x.kind + (x.id ? '/' + segment(x.id) : '')).join('');
-  return { section, stack, top: stack.at(-1), hash: toPath(stack), parent: toPath(stack.slice(0, -1)) };
-}
-function child(kind, id) { return route.hash + '/' + kind + (id ? '/' + segment(id) : ''); }
-function go(path, { replace = false } = {}) {
-  const nextPath = path.replace(/^\/+/, '');
-  if (nextPath === route?.hash && !location.hash) return;
-  const current = route?.hash || 'pathways';
-  const parentDistance = route?.top ? history.state?.closeDistance : 0;
-  const enteringPanel = nextPath.startsWith(route.section + '/');
-  const closeDistance = enteringPanel && Number.isInteger(parentDistance) ? parentDistance + (replace ? 0 : 1) : null;
-  history[replace ? 'replaceState' : 'pushState']({ crossPrev: replace ? history.state?.crossPrev : current, closeDistance }, '', '/workspace.html#' + nextPath);
-  render();
-}
-function popPanel() {
-  if (!route.top) return;
-  if (history.state?.crossPrev === route.parent) history.back();
-  else go(route.parent, { replace: true });
-}
-function refresh() { dirty = true; render(); }
-function navHTML() {
-  const countsMap = counts();
-  const labels = { pathways: 'Pathways', tasks: 'Tasks', evidence: 'Evidence' };
-  return join(['pathways', 'tasks', 'evidence'].map(key => inLink(key, esc(labels[key]) + ' <span>' + esc(countsMap[key]) + '</span>', 'work-tab ' + (route.section === key ? 'selected' : ''), (route.section === key ? 'aria-current="page"' : ''))));
-}
-function hero() {
-  return '<section class="hero" aria-labelledby="workspace-title"><div class="hero-image"></div><div class="hero-grid" aria-hidden="true"></div><div class="hero-inner"><span class="focus-line">SEE CLEARLY. ACT LOCALLY.</span><h1 id="workspace-title" tabindex="-1">Pathway tracker</h1><p>How Crossover develops pathways to meet needs in Stockton.</p></div><div class="city-caption">' + icon('focus', 14) + 'Stockton skyline</div></section>';
-}
-function groupTitle(text, actions = '') { return '<div class="group-title"><h2>' + esc(text) + '</h2>' + actions + '</div>'; }
-function layoutTools() {
-  const v = getView();
-  const n = Number(filter.stage !== 'All') + Number(filter.contrib !== 'All') + Number(!!filter.text);
-  const options = join(Object.entries(views).map(([id, name]) => button(icon(viewIcons[id], 17) + '<span>' + name + '</span>', 'data-view="' + id + '" aria-label="' + name + ' view" title="' + name + ' view" aria-pressed="' + (v === id) + '"', 'layout-choice ' + (v === id ? 'chosen' : ''))));
-  return '<details class="advanced-tools"><summary>Filters and layout' + (n ? ' (' + n + ')' : '') + '</summary><div class="layout-tools">' + button(icon('filter', 17) + '<span>Filter investigations</span>', 'data-overlay="filters" aria-label="Filter investigations"', 'btn filter-btn ' + (n ? 'applied' : '')) + '<div class="view-switch" role="group" aria-label="Investigation layout">' + options + '</div>' + button(icon(viewIcons[v], 19) + '<span>Change layout</span>', 'data-overlay="views" aria-label="Change layout"', 'btn mobile-view') + button(icon('plus', 18) + '<span>New investigation</span>', 'data-overlay="new" aria-label="New investigation"', 'btn add-btn') + '</div></details>';
-}
-function nextCheckHTML(p) {
-  const steps = p.actionDetails?.howToHelp?.trim();
-  if (p.stage === 'Established' && steps) return '<p class="pc-next"><span class="pc-next-label">Recorded steps</span>' + esc(steps) + '</p>';
-  if (steps) return '<p class="pc-next"><span class="pc-next-label">Next check</span>' + esc(steps) + '</p>';
-  return '<p class="pc-next"><span class="pc-next-label">Current condition</span>' + esc(p.condition || 'No field check recorded yet.') + '</p>';
-}
-function pathCard(p, variant = 'card') {
-  const c = presentation(p, seed), tasksCount = pathTasks(p).length, evidenceCount = pathRecords(p).length;
-  const pic = c.image ? '<img src="/assets/' + c.image + '.webp" alt="" loading="lazy" class="img-' + c.image + '">' : '<div class="unknown-photo">' + icon('route', 38) + '</div>';
-  const meta = '<span>' + icon('clipboard', 15) + plural(tasksCount, 'task') + '</span><span>' + icon('files', 15) + plural(evidenceCount, 'record') + '</span>';
-  const url = child('p', p.id);
-  const nextLine = (variant === 'list-card' || variant === 'mini') ? nextCheckHTML(p) : '';
-  return inLink(url, '<div class="pc-photo">' + pic + '</div><div class="pc-content"><div class="pc-kicker">' + badge(p.stage) + '<span class="id">' + esc(p.id) + '</span></div><h3>' + esc(c.title) + '</h3><div class="pc-org">' + esc(p.org) + '</div><p class="pc-summary">' + esc(c.summary) + '</p>' + nextLine + '</div><div class="pc-foot"><div class="pc-meta">' + meta + '</div><span class="chevron">' + icon('right', 17) + '</span></div>', 'path-card ' + variant, 'aria-label="' + esc(c.title + ', ' + p.stage + ', ' + plural(tasksCount, 'task') + ', ' + plural(evidenceCount, 'record')) + '"');
-}
-function empty(iconName, title, copy, action = '') {
-  return '<div class="empty"><span class="empty-symbol">' + icon(iconName, 25) + '</span><h3>' + esc(title) + '</h3><p>' + esc(copy) + '</p>' + action + '</div>';
-}
-function boardHTML(filtered) {
-  const tabs = '<div class="board-stage-picker"><label for="board-stage">Board stage</label><div class="select-wrap"><select id="board-stage">' + join(stageNames.map(s => '<option ' + (s === boardStage ? 'selected' : '') + ' value="' + s + '">' + s + ' · ' + filtered.filter(p => p.stage === s).length + '</option>')) + '</select>' + icon('down', 16) + '</div></div>';
-  const cols = stageNames.map(s => {
-    const matches = filtered.filter(p => p.stage === s);
-    return '<section class="board-col ' + (s === boardStage ? 'mobile-on' : '') + '"><div class="col-head">' + badge(s) + '<span>' + matches.length + '</span></div>' + (matches.length ? join(matches.map(p => pathCard(p, 'mini'))) : '<div class="col-empty">No ' + s.toLowerCase() + ' pathways</div>') + '</section>';
-  });
-  return '<div class="board-area">' + tabs + '<div class="kanban">' + join(cols) + '</div></div>';
-}
-function filterTags() {
-  const active = [filter.stage !== 'All' ? filter.stage : '', filter.contrib !== 'All' ? filter.contrib : '', filter.text ? '“' + filter.text + '”' : ''].filter(Boolean);
-  return active.length ? '<div class="active-filters"><span>Filtered by</span>' + join(active.map(x => '<b>' + esc(x) + '</b>')) + button('Clear', 'data-action="clear-filters"', 'link-button') + '</div>' : '';
-}
-function taskRow(t, compact = false) {
-  const p = related(t.id)[0];
-  return inLink(child('t', t.id), '<span class="row-icon task-icon ' + esc(t.status) + '">' + icon(taskIcons[t.status], 20) + '</span><span class="row-body"><strong>' + esc(t.title) + '</strong><small>' + esc(compact ? (typeNames[t.type] || displayKind(t.type)) : (p?.org || 'Crossover Stockton')) + '</small></span>' + (compact ? '' : '<span class="row-extra">' + statusBadge(t.status) + '</span>') + icon('right', 16), 'data-row');
-}
-function recordRow(r, compact = false) {
-  const category = recordType(r), date = prettyDate(r.date, compact);
-  return inLink(child('r', r.id), '<span class="row-icon record-icon">' + icon(typeIcon(category), 19) + '</span><span class="row-body"><strong>' + esc(r.title) + '</strong><small>' + esc(compact ? r.publisher : r.id + ' · ' + category + ' · ' + r.publisher) + '</small></span><span class="row-date">' + esc(date) + '</span>' + icon('right', 16), 'data-row');
-}
-function secondaryPanels() {
-  const tt = openTasks().sort((a, b) => (a.status === 'in_progress' ? -1 : 0) - (b.status === 'in_progress' ? -1 : 0)).slice(0, 3);
-  const rr = newest(db.records.filter(r => recordType(r) !== 'Task')).slice(0, 3);
-  return '<div class="secondary-grid"><section class="work-panel">' + groupTitle('Open tasks', inLink('tasks', 'View tasks', 'panel-link')) + (tt.length ? join(tt.map(t => taskRow(t, true))) : '<p class="panel-empty">All tasks are complete.</p>') + '</section><section class="work-panel">' + groupTitle('Latest evidence', inLink('evidence', 'View evidence', 'panel-link')) + (rr.length ? join(rr.map(r => recordRow(r, true))) : '<p class="panel-empty">No records yet.</p>') + '</section></div>';
-}
-function renderPathways() {
-  const cols = stageNames.map(stage => {
-    const items = pathways.filter(p => p.stage === stage);
-    const cards = items.map(p => {
-      const c = presentation(p, seed), tasksCount = pathTasks(p).length, evidenceCount = pathRecords(p).length;
-      return inLink(child('p', p.id),
-        '<div class="pc-content"><div class="pc-kicker"><span class="id">' + esc(p.id) + '</span></div><h3>' + esc(c.title) + '</h3><div class="pc-org">' + esc(p.org) + '</div><p class="pc-summary">' + esc(c.summary) + '</p></div><div class="pc-foot"><div class="pc-meta"><span>' + icon('clipboard', 15) + plural(tasksCount, 'task') + '</span><span>' + icon('files', 15) + plural(evidenceCount, 'record') + '</span></div><span class="chevron">' + icon('right', 17) + '</span></div>',
-        'path-card mini');
-    });
-    return '<div class="board-col' + (stage === boardStage ? ' mobile-on' : '') + '"><div class="col-head">' + badge(stage) + '<span>' + items.length + '</span></div>' + (cards.length ? join(cards) : '<div class="col-empty">No pathways</div>') + '</div>';
-  });
-  return sectionHead('Open working record', 'Pathways', '', 'route') +
-    '<div class="board-stage-picker"><label for="board-stage">Stage</label>' + selectBox('board-stage', 'Stage', stageNames.map(s => [s, s + ' (' + pathways.filter(p => p.stage === s).length + ')']), boardStage) + '</div>' +
-    '<section class="path-section" aria-labelledby="track-title"><h2 id="track-title" class="sr">Tracked pathways</h2><div class="kanban">' + join(cols) + '</div></section>';
-}
-function sectionHead(over, title, desc, iconName) {
-  return '<div class="section-head"><div class="section-symbol">' + icon(iconName, 24) + '</div><div><p class="section-over">' + esc(over) + '</p><h1 tabindex="-1">' + esc(title) + '</h1>' + (desc ? '<p class="lead">' + esc(desc) + '</p>' : '') + '</div></div>';
-}
-function searchField(id, value, label) {
-  return '<label class="search-field">' + icon('search', 18) + '<input id="' + id + '" type="search" value="' + esc(value) + '" placeholder="' + esc(label) + '" aria-label="' + esc(label) + '"></label>';
-}
-function selectBox(id, label, entries, value) {
-  return '<label class="select-wrap"><span class="sr">' + esc(label) + '</span><select id="' + id + '" aria-label="' + esc(label) + '">' + join(entries.map(([k, l]) => '<option value="' + esc(k) + '" ' + (k === value ? 'selected' : '') + '>' + esc(l) + '</option>')) + '</select>' + icon('down', 16) + '</label>';
-}
-function taskResults() {
-  const tt = tasks.filter(t => (taskFilter === 'all' || (taskFilter === 'unfinished' ? t.status !== 'done' : t.status === taskFilter)) && taskText(t).includes(taskQuery.trim().toLowerCase())).sort((a, b) => (a.status === 'in_progress' ? -1 : 0) - (b.status === 'in_progress' ? -1 : 0));
-  return '<p class="result-label">' + plural(tt.length, 'task') + '</p>' + (tt.length ? '<div class="table-list">' + join(tt.map(t => taskRow(t))) + '</div>' : empty('tasks', 'No matching tasks', 'Try a different status or search term.', button('Clear search and status', 'data-action="clear-task"')));
-}
-function tasksPage() {
-  const pills = [['all', 'All'], ['unfinished', 'Unfinished'], ['open', 'Open'], ['in_progress', 'In progress'], ['waiting', 'Waiting'], ['done', 'Done']];
-  return sectionHead('Open working record', 'Tasks', '', 'clipboard') +
-    '<div class="data-tools">' + searchField('task-q', taskQuery, 'Search tasks') + '</div>' +
-    '<div class="filter-pills" role="group" aria-label="Filter tasks by status">' + join(pills.map(([k, l]) => button(l, 'data-task-status="' + k + '" aria-pressed="' + (taskFilter === k) + '"', 'filter-pill' + (taskFilter === k ? ' active' : '')))) + '</div>' +
-    '<div id="task-results">' + taskResults() + '</div>';
-}
-function recordResults() {
-  const rr = newest(db.records.filter(r => (evidenceFilter === 'All' || recordType(r) === evidenceFilter) && recordText(r).includes(evidenceQuery.trim().toLowerCase())));
-  return '<p class="result-label">' + plural(rr.length, 'record') + '</p>' + (rr.length ? '<div class="table-list">' + join(rr.map(r => recordRow(r))) + '</div>' : empty('files', 'No matching evidence', 'Try a different record type, agency, or keyword.', button('Clear search and type', 'data-action="clear-record"')));
-}
-function evidencePage() {
-  return sectionHead('Open working record', 'Evidence', '', 'files') +
-    '<div class="data-tools">' + searchField('record-q', evidenceQuery, 'Search by title, agency, or record ID') + selectBox('record-filter', 'Filter records by type', [['All', 'All types'], ['Public record', 'Public records'], ['External reporting', 'External reporting'], ['Field observation', 'Field observations'], ['Crossover article', 'Crossover articles'], ['Proposal', 'Proposals'], ['Task', 'Tasks']], evidenceFilter) + '</div>' +
-    '<div id="record-results">' + recordResults() + '</div>';
-}
-function panelTop(eyebrow, title, subtitle = '') {
-  return '<div class="panel-top"><span class="overline">' + esc(eyebrow) + '</span><h2 id="panel-title" tabindex="-1">' + esc(title) + '</h2>' + (subtitle ? '<p>' + esc(subtitle) + '</p>' : '') + '</div>';
-}
-const block = (title, inside) => '<section class="detail-block"><h3>' + esc(title) + '</h3>' + inside + '</section>';
-const para = s => '<p>' + esc(s) + '</p>';
-function facts(pairs) {
-  const rows = pairs.filter(([, v]) => v && v !== 'To be confirmed' && v !== 'Not yet confirmed');
-  return rows.length ? '<dl class="facts">' + join(rows.map(([k, v]) => '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>')) + '</dl>' : '';
-}
-function detailPath(p) {
-  const c = presentation(p, seed), rr = pathRecords(p), tt = pathTasks(p), a = p.actionDetails || {};
-  const official = records.get(c.official)?.sourceUrl;
-  const notes = edits.notes[p.id] || [];
-  const logs = (p.logs || []).map(l => '<div class="field-note"><small>' + esc([l.timestamp, l.author].filter(Boolean).join(' · ')) + '</small>' + para(l.note) + '</div>');
-  const criteria = db.config.confidenceCriteria;
-  const sc = score(p, db.config);
-  return panelTop('Pathway · ' + p.id, p.title, p.org) +
-    '<div class="detail-tags">' + badge(p.stage) + join((p.contributions || []).map(x => '<span class="plain-tag">' + esc(x) + '</span>')) + '</div>' +
-    '<div class="path-actions">' + inLink(child('update'), 'Update pathway', 'btn') + inLink(child('addtask'), icon('plus', 15) + 'Add task', 'btn') + '</div>' +
-    block('Current condition', para(p.condition || 'No field check recorded yet.')) +
-    (a.howToHelp ? block(p.stage === 'Established' ? 'How to help' : 'Next step', para(a.howToHelp)) : '') +
-    facts([['Location', a.where], ['When', a.when], ['Bring', a.bring], ['Contact', a.phone], ['Availability checked', p.availabilityCheckedAt ? prettyDate(p.availabilityCheckedAt) : '']]) +
-    (official ? external(official, 'Official organization page') : '') +
-    block('Tasks · ' + tt.length, tt.length ? '<div class="inset-list">' + join(tt.map(t => taskRow(t))) + '</div>' : para('No tasks are linked to this pathway.')) +
-    block('Evidence · ' + rr.length, rr.length ? '<div class="inset-list">' + join(rr.map(r => recordRow(r, true))) + '</div>' : para('No evidence is linked yet.')) +
-    '<details class="detail-fold"><summary>Evidence confidence <b>' + sc + '/100</b></summary><div class="fold-content"><p>The score reflects the checks recorded for this pathway.</p>' + join(criteria.map(x => '<div class="criterion">' + icon(p.criteriaMet?.[x.key] ? 'checkcircle' : 'circle', 18) + '<span>' + esc(x.label) + '</span><b>' + (p.criteriaMet?.[x.key] ? x.points : 0) + '/' + x.points + '</b></div>')) + '</div></details>' +
-    block('Field notes', join(logs) + '<p class="subtle">Your notes are saved in this browser.</p>' + join(notes.map(n => '<div class="field-note"><small>' + esc(prettyDate(n.date)) + '</small>' + para(n.text) + '</div>')) + '<form id="note-form"><label class="sr" for="field-note">Field note</label><textarea id="field-note" name="note" required maxlength="2000" rows="2" placeholder="Record an observation or follow-up…"></textarea><button class="btn" type="submit">Save note</button></form>');
-}
-function detailTask(t) {
-  const pp = related(t.id), rr = t.basis.map(id => records.get(id)).filter(Boolean);
-  const href = t.url && /^\/(?!\/)/.test(t.url) ? t.url : cleanURL(t.url);
-  return panelTop('Task · ' + t.id, t.title, typeNames[t.type] || displayKind(t.type)) +
-    '<div class="task-editor"><div><label for="task-state">Task status</label><small>Changes are saved in this browser.</small></div>' + selectBox('task-state', 'Task status', Object.entries(statuses), t.status) + '</div>' +
-    (t.summary ? block('Context', para(t.summary)) : '') + (t.instructions ? block('What to do', para(t.instructions)) : '') +
-    (href ? '<p><a class="btn source-btn" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(t.urlLabel || 'Open resource') + '</a></p>' : '') +
-    (t.started || t.completed ? facts([['Started', t.started ? prettyDate(t.started) : ''], ['Completed', t.completed ? prettyDate(t.completed) : '']]) : '') +
-    (pp.length ? block('Linked pathways', '<div class="inset-list">' + join(pp.map(p => miniPath(p))) + '</div>') : '') +
-    (rr.length ? block('Supporting evidence', '<div class="inset-list">' + join(rr.map(r => recordRow(r, true))) + '</div>') : '') +
-    (records.has(t.id) ? inLink(child('r', t.id), 'Open task record', 'text-link') : '');
-}
-function miniPath(p) {
-  return inLink(child('p', p.id), '<span class="row-icon">' + icon('route', 19) + '</span><span class="row-body"><strong>' + esc(presentation(p, seed).title) + '</strong><small>' + esc(p.org) + '</small></span>' + badge(p.stage) + icon('right', 15), 'data-row');
-}
-function detailRecord(r) {
-  const pp = related(r.id), t = tBy(r.id);
-  const rows = (r.rows || []).filter(x => x.value !== r.summary);
-  const srcHref = r.sourceUrl && /^\/(?!\/)/.test(r.sourceUrl) ? r.sourceUrl : cleanURL(r.sourceUrl);
-  return panelTop(recordType(r) + ' · ' + r.id, r.title, r.publisher) +
-    '<div class="detail-tags"><span class="plain-tag">' + esc(displayKind(r.kind)) + '</span><span class="plain-tag">' + esc(displayKind(r.status)) + '</span></div>' +
-    facts([['Record date', prettyDate(r.date)], ['Last checked', prettyDate(r.checked)], ['Artifact', r.artifact]]) +
-    block('What the record says', para(r.summary)) +
-    (r.limits ? block('Limits of this evidence', para(r.limits)) : '') +
-    (srcHref ? '<a class="btn source-btn" href="' + esc(srcHref) + '"' + (/^\/(?!\/)/.test(srcHref) ? '' : ' target="_blank" rel="noopener noreferrer"') + '>' + esc(r.sourceLabel || 'Open original source') + '</a>' : '') +
-    (rows.length ? '<details class="detail-fold"><summary>Record details <b>' + rows.length + '</b></summary><div class="fold-content">' + join(rows.map(x => '<div class="record-field"><h4>' + esc(x.label) + '</h4>' + para(String(x.value ?? '') + (x.unit ? ' ' + x.unit : '')) + (x.note ? '<small>' + esc(x.note) + '</small>' : '') + '</div>')) + '</div></details>' : '') +
-    (r.custody?.length ? '<details class="detail-fold"><summary>Source history</summary><ul>' + join(r.custody.map(s => '<li>' + esc(typeof s === 'string' ? s : s.action || '') + '</li>')) + '</ul></details>' : '') +
-    (pp.length ? block('Linked pathways', '<div class="inset-list">' + join(pp.map(p => miniPath(p))) + '</div>') : '') +
-    (t ? block('Related task', taskRow(t)) : '');
-}
-function choices(name, legend, values, selected) {
-  return '<fieldset class="radio-set"><legend>' + esc(legend) + '</legend>' + join(values.map(v => '<label><input type="radio" name="' + name + '" value="' + esc(v) + '" ' + (selected === v ? 'checked' : '') + '><span>' + esc(v) + '</span></label>')) + '</fieldset>';
-}
-function filterPanel() {
-  const contrib = [...new Set([...(db.config.contributions || []), ...pathways.flatMap(p => p.contributions || [])])].filter(v => v !== 'All');
-  return panelTop('Pathways', 'Filter pathways') + '<form id="filters-form">' + searchField('path-filter-q', filter.text, 'Search pathways') + choices('stage', 'Pathway stage', ['All', ...stageNames], filter.stage) + choices('contrib', 'Contribution', ['All', ...contrib], filter.contrib) + '<div class="form-actions"><button type="button" class="btn" data-action="clear-filters">Clear filters</button><button type="submit" class="btn primary">Apply filters</button></div></form>';
-}
-function parentPath() {
-  const x = route.stack.slice(0, -1).reverse().find(x => x.kind === 'p'); return x ? pBy(x.id) : null;
-}
-function updatePanel() {
-  const p = parentPath();
-  if (!p) return panelTop('Pathways', 'Pathway unavailable');
-  const checked = (p.linkedEvidence || []).filter(id => records.has(id) && recordType(records.get(id)) !== 'Task');
-  const checks = join(db.config.confidenceCriteria.filter(c => c.key !== 'recent').map(c => '<label><input type="checkbox" name="criterion" value="' + esc(c.key) + '" ' + (p.criteriaMet?.[c.key] ? 'checked' : '') + '><span>' + esc(c.label) + '</span></label>'));
-  return panelTop(p.id, 'Update pathway', 'Record what you have learned. Changes are saved in this browser.') + '<form id="update-form" class="stack-form">' +
-    '<label for="edit-stage">Pathway stage</label>' + selectBox('edit-stage', 'Pathway stage', stageNames.map(s => [s, s]), p.stage) +
-    '<label>Current condition<textarea required name="condition" rows="3" maxlength="2500">' + esc(p.condition) + '</textarea></label>' +
-    '<label>Participation steps or next check<textarea name="steps" rows="3" maxlength="2500">' + esc(p.actionDetails?.howToHelp) + '</textarea></label>' +
-    '<fieldset class="check-set"><legend>Evidence checks</legend>' + checks +
-    '<label><input type="checkbox" name="checkedNow"><span>I checked availability now</span></label></fieldset>' +
-    (p.availabilityCheckedAt ? '<p class="subtle">Last availability check · ' + esc(prettyDate(p.availabilityCheckedAt)) + '</p>' : '') +
-    '<label for="edit-evidence">Link an evidence record</label>' + selectBox('edit-evidence', 'Link an evidence record', [['', 'Choose a record (optional)'], ...newest(db.records.filter(r => recordType(r) !== 'Tasks' && !checked.includes(r.id))).map(r => [r.id, r.title])], '') +
-    '<p class="form-hint">Help today requires a recent availability check, clear steps, and firsthand completion or organization confirmation.</p>' +
-    '<p id="update-error" class="form-error" role="alert" tabindex="-1"></p><div class="form-actions"><button type="button" class="btn" data-action="back">Cancel</button><button class="btn primary" type="submit">Save update</button></div></form>';
-}
-function addTaskPanel() {
-  const p = parentPath();
-  return panelTop('Fieldwork', 'New task', 'Give the next check a pathway to report back to. It will be saved in this browser.') +
-    '<form id="new-task-form" class="stack-form"><label>Task title<input name="title" maxlength="160" required placeholder="What needs to be checked?"></label><label for="task-path">Pathway</label>' + selectBox('task-path', 'Pathway', pathways.map(x => [x.id, presentation(x, seed).title]), p?.id || pathways[0]?.id) +
-    '<label for="task-type">Type</label>' + selectBox('task-type', 'Task type', Object.entries(typeNames), 'follow_up') +
-    '<label>Notes or instructions<textarea name="details" rows="3" maxlength="2000"></textarea></label><div class="form-actions"><button type="button" class="btn" data-action="back">Cancel</button><button class="btn primary" type="submit">Create task</button></div></form>';
-}
-function viewPanel() {
-  return panelTop('Pathways', 'Choose a layout') + '<div class="inset-list">' + join(Object.entries(views).map(([id, name]) => button('<span class="row-icon">' + icon(viewIcons[id], 20) + '</span><span class="row-body"><strong>' + name + '</strong><small>' + ({ cards: 'Photographs and pathway summaries', list: 'A compact row for each pathway', board: 'Pathways grouped by stage' }[id]) + '</small></span>' + (getView() === id ? icon('check', 19) : ''), 'data-view="' + id + '" aria-pressed="' + (getView() === id) + '"', 'data-row'))) + '</div>';
-}
-function newPanel() {
-  return panelTop('Pathways', 'New pathway', 'Add a candidate to explore. It will be saved in this browser.') + '<form id="candidate-form" class="stack-form"><label>Pathway title<input name="title" required maxlength="120" placeholder="What could someone do?"></label><label>Organization or area<input name="org" required maxlength="90" placeholder="Who or where?"></label><label for="new-contrib">Contribution</label>' + selectBox('new-contrib', 'Contribution', (db.config.contributions || []).filter(c => c !== 'All').map(c => [c, c]), (db.config.contributions || [])[1]) + '<label>What needs checking?<textarea name="condition" required rows="3" maxlength="1500" placeholder="Describe the lead and the next check."></textarea></label><div class="new-stage"><span>Initial stage</span>' + badge('Exploring') + '</div><div class="form-actions"><button type="button" class="btn" data-action="back">Cancel</button><button type="submit" class="btn primary">Create pathway</button></div></form>';
-}
-function searchHits() {
-  const q = searchQuery.trim().toLowerCase();
-  if (!q) return '<h3 class="search-group-title">Tracked pathways</h3>' + join(pathways.slice(0, 6).map(miniPath));
-  const pp = pathways.filter(p => pathText(p).includes(q));
-  const tt = tasks.filter(t => taskText(t).includes(q));
-  const rr = newest(db.records.filter(r => recordText(r).includes(q)));
-  if (!pp.length && !tt.length && !rr.length) return empty('search', 'No results', 'Try a pathway, organization, task, or record ID.');
-  return join([['Pathways', pp, miniPath], ['Tasks', tt, t => taskRow(t, true)], ['Evidence', rr, r => recordRow(r, true)]].filter(([, arr]) => arr.length).map(([label, arr, fn]) => '<h3 class="search-group-title">' + label + ' <span>' + arr.length + '</span></h3>' + join(arr.map(fn))));
-}
-function searchPanel() { return panelTop('Workspace', 'Search Crossover') + searchField('global-q', searchQuery, 'Pathway, task, agency, or record ID') + '<div id="search-hits" aria-live="polite">' + searchHits() + '</div>'; }
-function menuPanel() {
-  return panelTop('Crossover Stockton', 'Menu', 'Navigation & links') +
-    block('More', '<div class="inset-list">' +
-      inLink(child('about'), '<span class="row-icon">' + icon('book', 18) + '</span><span class="row-body"><strong>About &amp; methodology</strong><small>How Crossover verifies pathways</small></span>' + icon('right', 16), 'data-row') +
-      '<a class="data-row" href="https://www.linkedin.com/in/jeff-kolyer" target="_blank" rel="noopener noreferrer"><span class="row-icon">' + icon('link', 18) + '</span><span class="row-body"><strong>Connect on LinkedIn</strong><small>linkedin.com/in/jeff-kolyer</small></span>' + icon('right', 16) + '</a>' +
-      '</div>');
-}
-function chapterPanel() {
-  return panelTop('Location', 'Stockton, California', 'Active Crossover chapter') + '<div class="chapter-active"><span class="row-icon">' + icon('pin', 21) + '</span><div><strong>Stockton, CA</strong><small>Investigating unmet needs &amp; ways to help</small></div>' + icon('checkcircle', 19) + '</div>';
-}
-function aboutPanel() {
-  return panelTop('Crossover Stockton', 'About & methodology') +
-    para('This is Crossover’s working board for Stockton. Each pathway is a practical way to meet a need. We record what we’ve tried, what the evidence supports, and what to check next.') +
-    block('Pathway stages', '<div class="stage-guide">' + join(stageNames.map(s => '<div>' + badge(s) + para(stages[s]) + '</div>')) + '</div>') +
-    block('Help Today', para('A route appears in Help Today when it is established, has clear instructions, and has been confirmed by the organization or completed firsthand. Availability must have been checked within the last 48 hours.')) +
-    block('Evidence confidence', '<div class="criteria-list">' + join(db.config.confidenceCriteria.map(c => '<div><span>' + esc(c.label) + '</span><b>' + c.points + ' points</b></div>')) + '</div>') +
-    block('Tracker source', para('Pathways, tasks, and evidence come from the Crossover Stockton repository. Pathway updates, tasks, and field notes you add are kept in this browser.') + '<div class="source-line">' + external(repo, 'Source repository') + external(repo + '/tree/' + db.sha, 'Source revision ' + db.sha.slice(0, 7)) + '<span>' + esc(prettyDate(db.asOf)) + '</span></div>' + button(sourceBusy ? 'Checking…' : 'Refresh from GitHub', 'data-action="source-refresh" ' + (sourceBusy ? 'disabled' : ''), 'btn') + '<p id="source-status" role="status" class="subtle">' + esc(syncState) + '</p>') +
-    block('LinkedIn', para('Follow field updates and get in touch on LinkedIn.') + external('https://www.linkedin.com/in/jeff-kolyer', 'Connect on LinkedIn')) +
-    block('Images', para('The banner uses a cropped, color-treated Stockton skyline photograph by Quintin Soloviev. Pathway photographs are illustrations from the Crossover repository.') + '<div class="credit-links">' + external('https://commons.wikimedia.org/wiki/File:Stockton,_CA.jpg', 'Stockton, CA.jpg') + external('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0') + '</div>');
-}
-function panelBody() {
-  const { kind, id } = route.top;
-  if (kind === 'p' && pBy(id)) return detailPath(pBy(id));
-  if (kind === 't' && tBy(id)) return detailTask(tBy(id));
-  if (kind === 'r' && records.has(id)) return detailRecord(records.get(id));
-  const fn = { about: aboutPanel, menu: menuPanel, chapter: chapterPanel, search: searchPanel, filters: filterPanel, views: viewPanel, new: newPanel, update: updatePanel, addtask: addTaskPanel }[kind];
-  return fn ? fn() : panelTop('Workspace', 'Item unavailable', 'This item does not appear in the current source records.') + button('Return to workspace', 'data-action="close"');
-}
-function showPanel() {
-  showingDetail = true;
-  const kind = route.top.kind;
-  const back = button(icon('back', 16) + '<span>Back</span>', 'data-action="back"', 'panel-back');
-  const close = button(icon('close', 20), 'data-action="close" aria-label="Close" title="Close"', 'icon-button');
-  $('#page').innerHTML = '<article id="panel" class="detail-page"><div class="dialog-bar">' + back + close + '</div><div class="dialog-body">' + panelBody() + '</div></article>';
-  const target = kind === 'search' ? $('#global-q') : $('#panel-title');
-  target?.focus({ preventScroll: true });
-  const nextY = panelScroll.get(route.hash) || 0;
-  window.scrollTo({ top: nextY, behavior: 'instant' });
-}
-function render() {
-  if (!db) return;
-  const next = parseRoute();
-  if (!showingDetail && next.top) {
-    openerHref = document.activeElement?.getAttribute?.('href') || '';
-    sectionScroll = window.scrollY;
-  }
-  if (showingDetail && lastRoute !== next.hash) panelScroll.set(lastRoute, window.scrollY);
-  const change = next.section !== renderedSection;
-  route = next;
-  const workTabs = $('#work-tabs');
-  workTabs.hidden = Boolean(route.top);
-  if (change || dirty || showingDetail !== Boolean(route.top)) {
-    workTabs.innerHTML = navHTML();
-  }
-  if (route.top) {
-    showPanel();
-    renderedSection = route.section; dirty = false;
-  } else {
-    const returning = showingDetail;
-    if (change || dirty || returning) {
-      $('#page').innerHTML = ({ pathways: renderPathways, tasks: tasksPage, evidence: evidencePage }[route.section])();
-      renderedSection = route.section; dirty = false;
-    }
-    if (returning) {
-      showingDetail = false;
-      window.scrollTo({ top: sectionScroll, behavior: 'instant' });
-      requestAnimationFrame(() => window.scrollTo({ top: sectionScroll, behavior: 'instant' }));
-      setTimeout(() => window.scrollTo({ top: sectionScroll, behavior: 'instant' }), 0);
-      const openerEl = openerHref ? $('#page a[href="' + CSS.escape(openerHref) + '"]') : null;
-      if (openerEl) openerEl.focus({ preventScroll: true });
-      else ($('#page h1, #page h2') || $('#main')).focus({ preventScroll: true });
-      panelScroll.clear();
-    } else if (change) {
-      window.scrollTo(0, 0);
-    }
-  }
-  document.title = (route.top && $('#panel-title') ? $('#panel-title').textContent : sections[route.section]) + ' · Crossover Stockton';
-  lastRoute = route.hash;
-}
-function storeWork(update) {
-  const current = safeGet(editKey) ? readEdits() : edits;
-  update(current);
-  edits = current;
-  const saved = save(editKey, edits);
-  reindex(); dirty = true;
-  return saved;
-}
-function clearFilters() { filter.stage = 'All'; filter.contrib = 'All'; filter.text = ''; }
-function selectView(v) {
-  if (!Object.hasOwn(views, v)) return;
-  prefs.view = v; save(prefKey, prefs);
-  if (v === 'board' && filter.stage !== 'All') boardStage = filter.stage;
-  dirty = true;
-  if (route.top?.kind === 'views') popPanel(); else render();
-}
-async function refreshSource() {
-  if (sourceBusy) return;
-  sourceBusy = true; syncState = 'Checking the source repository…';
-  render();
-  const controller = new AbortController(), timeout = setTimeout(() => controller.abort(), 12000);
+const cleanURL = url => {
+  if (!url) return '';
+  if (url.startsWith('/')) return url;
   try {
-    const next = await checkRepository(db, controller.signal);
-    if (next.sha === db.sha) syncState = 'The tracker matches the latest repository revision.';
-    else {
-      db = next; const cached = save(cachedKey, db); reindex(); dirty = true;
-      syncState = cached ? 'Loaded the latest revision and saved a copy in this browser.' : 'Loaded the latest revision for this session.';
-    }
-  } catch { syncState = 'The repository could not be reached. The loaded records are available.'; }
-  finally { clearTimeout(timeout); sourceBusy = false; render(); }
+    const u = new URL(url);
+    return ['https:', 'http:'].includes(u.protocol) ? u.href : '';
+  } catch {
+    return '';
+  }
+};
+
+const focusMap = new Map(focusAreas.map(f => [f.id, f]));
+const recordMap = new Map(records.map(r => [r.id, r]));
+const taskMap = new Map(tasks.map(t => [t.id, t]));
+const eventMap = new Map(events.map(e => [e.id, e]));
+const watchMap = new Map(watchlist.map(w => [w.id, w]));
+const activityFeed = buildActivityFeed(records, tasks);
+
+const TODAY_ISO = '2026-12-10';
+let calYear = 2026;
+let calMonth = 11;
+let taskFilter = 'open';
+let taskFocus = 'all';
+let taskQuery = '';
+let recordTypeFilter = 'all';
+let recordFocus = 'all';
+let recordQuery = '';
+let activityFocus = 'all';
+let globalQuery = '';
+
+const icons = {
+  cat: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/></svg>',
+  dog: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.172C10 3.782 8.423 2.679 6.5 3c-2.823.47-4.113 6.006-4 7 .08.703 1.725 1.722 3.656 1 1.261-.472 1.96-1.45 2.344-2.5"/><path d="M14.267 5.172c0-1.39 1.577-2.493 3.5-2.172 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/><path d="M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444c0-1.061-.162-2.2-.493-3.309"/></svg>',
+  home: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+  chart: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>',
+  file: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>',
+  chevron: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
+  arrowLeft: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
+  arrowRight: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
+};
+
+const focusIcons = {
+  'community-cats': icons.cat,
+  'stray-dogs': icons.dog,
+  'pet-friendly-housing': icons.home
+};
+
+function closeDrawer() {
+  const sb = $('#ws-sidebar');
+  const bd = $('#ws-backdrop');
+  const btn = $('#ws-menu-btn');
+  if (sb) sb.classList.remove('is-open');
+  if (bd) bd.hidden = true;
+  if (btn) btn.setAttribute('aria-expanded', 'false');
 }
-document.addEventListener('click', e => {
-  const menuBtn = e.target instanceof Element ? e.target.closest('.menu-button') : null;
-  if (menuBtn) {
-    const nav = $('.public-nav');
-    const open = nav.classList.toggle('open');
-    menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+
+function openDrawer() {
+  const sb = $('#ws-sidebar');
+  const bd = $('#ws-backdrop');
+  const btn = $('#ws-menu-btn');
+  if (sb) sb.classList.add('is-open');
+  if (bd) bd.hidden = false;
+  if (btn) btn.setAttribute('aria-expanded', 'true');
+}
+
+function focusPills(ids = []) {
+  if (!ids.length) return '';
+  return `<div class="ws-pills">${ids.map(id => {
+    const fa = focusMap.get(id);
+    if (!fa) return '';
+    return `<a class="ws-pill" href="#focus/${encodeURIComponent(id)}">${esc(fa.title)}</a>`;
+  }).join('')}</div>`;
+}
+
+function relatedRecordsHtml(ids = []) {
+  const list = ids.map(id => recordMap.get(id)).filter(Boolean);
+  if (!list.length) return '';
+  return `
+    <div class="ws-detail-block">
+      <h3>Related records</h3>
+      <div class="ws-list">
+        ${list.map(r => `
+          <a class="ws-row" href="#records/${encodeURIComponent(r.id)}">
+            <div>
+              <strong>${esc(r.title)}</strong>
+              <span class="ws-meta">${esc(r.id)} · ${esc(r.type)}${r.date ? ' · ' + esc(prettyDate(r.date, true)) : ''}</span>
+            </div>
+            <span class="ws-row-arrow">${icons.chevron}</span>
+          </a>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderCalendarWidget(compact = true, filterFocusId = null) {
+  const scopedEvents = filterFocusId ? events.filter(e => e.focus_ids.includes(filterFocusId)) : events;
+  const cells = buildCalendarMonth(calYear, calMonth, scopedEvents);
+  const confirmedInMonth = scopedEvents.filter(e => {
+    if (e.confirmation_status === 'unscheduled' || !e.start_at) return false;
+    const prefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+    return e.start_at.startsWith(prefix) || (e.end_at && e.end_at.startsWith(prefix));
+  });
+  const unscheduled = scopedEvents.filter(e => e.confirmation_status === 'unscheduled');
+
+  return `
+    <div class="ws-cal">
+      <div class="ws-cal-head">
+        <strong>${esc(monthLabel(calYear, calMonth))}</strong>
+        <div class="ws-cal-nav">
+          <button type="button" class="ws-cal-btn" data-cal="prev" aria-label="Previous month">${icons.arrowLeft}</button>
+          <button type="button" class="ws-cal-btn" data-cal="next" aria-label="Next month">${icons.chevron}</button>
+        </div>
+      </div>
+      <div class="ws-cal-grid" role="grid" aria-label="${esc(monthLabel(calYear, calMonth))}">
+        ${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => `<span class="ws-cal-dow">${d}</span>`).join('')}
+        ${cells.map(c => {
+          const isToday = c.iso === TODAY_ISO;
+          const hasEvent = c.events.length > 0;
+          const cls = ['ws-cal-day', c.outside ? 'is-outside' : '', isToday ? 'is-today' : '', hasEvent ? 'has-event' : ''].filter(Boolean).join(' ');
+          if (hasEvent) {
+            const first = c.events[0];
+            return `<a class="${cls}" href="#calendar/${encodeURIComponent(first.id)}" title="${esc(first.title)}">${c.day}</a>`;
+          }
+          return `<span class="${cls}">${c.day}</span>`;
+        }).join('')}
+      </div>
+      ${confirmedInMonth.length ? `
+        <div class="ws-cal-sub">
+          <span class="ws-sublabel">Confirmed</span>
+          ${confirmedInMonth.map(e => `
+            <a class="ws-cal-item" href="#calendar/${encodeURIComponent(e.id)}">
+              <strong>${esc(e.title)}</strong>
+              <span>${esc(prettyDate(e.start_at, true))}${e.end_at && e.end_at !== e.start_at ? '–' + esc(prettyDate(e.end_at, true)) : ''}</span>
+            </a>
+          `).join('')}
+        </div>
+      ` : ''}
+      ${unscheduled.length ? `
+        <div class="ws-cal-sub">
+          <span class="ws-sublabel">To be scheduled</span>
+          ${(compact ? unscheduled.slice(0, 2) : unscheduled).map(e => `
+            <a class="ws-cal-item" href="#calendar/${encodeURIComponent(e.id)}">${esc(e.title)}</a>
+          `).join('')}
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function renderOverview() {
+  const openTasks = sortTasksByDueDate(tasks.filter(t => t.status !== 'done'));
+  const recent = activityFeed.slice(0, 5);
+  const confirmedUpcoming = events.filter(e => e.confirmation_status !== 'unscheduled');
+  const unscheduled = events.filter(e => e.confirmation_status === 'unscheduled');
+
+  const tools = [
+    { href: '/explore/animal-care/', title: 'Animal Services Explorer', meta: 'Intake, outcome, and shelter capacity data', featured: true },
+    { href: '#records/SHEL-2024-001', title: '2024 animal intake and outcome report', meta: 'SHEL-2024-001 · Municipal report' },
+    { href: '#records/PUB-2026-001', title: 'The Community Cat', meta: 'Crossover article · Municipal code' }
+  ];
+
+  return `
+    <div class="ws-page-head ws-page-head--split">
+      <div>
+        <h1>Reality Workspace</h1>
+        <p class="ws-subtitle">Operational workspace for Crossover in Stockton, California.</p>
+      </div>
+      <div class="ws-quick-links" aria-label="Workspace quick links">
+        <a class="ws-quick-pill" href="#tasks">${openTasks.length} Open Tasks</a>
+        <a class="ws-quick-pill" href="#calendar">${events.length} Calendar Items</a>
+        <a class="ws-quick-pill" href="#records">${records.length} Records</a>
+        <a class="ws-quick-pill ws-quick-pill--warm" href="/explore/animal-care/">Data Explorer ↗</a>
+      </div>
+    </div>
+
+    <section class="ws-section" aria-labelledby="ov-focus-heading">
+      <div class="ws-focus-cards">
+        ${focusAreas.map(fa => {
+          const featured = (fa.featured_record_ids || []).slice(0, 3).map(id => recordMap.get(id)).filter(Boolean);
+          return `
+            <article class="ws-focus-card">
+              <a class="ws-focus-img-link" href="#focus/${encodeURIComponent(fa.id)}">
+                <img src="${esc(fa.image)}" alt="${esc(fa.image_alt || fa.title)}" width="640" height="360" loading="lazy">
+              </a>
+              <div class="ws-focus-card-body">
+                <h3><a href="#focus/${encodeURIComponent(fa.id)}"><span class="ws-focus-badge">${focusIcons[fa.id] || ''}</span><span>${esc(fa.title)}</span></a></h3>
+                <p>${esc(fa.description)}</p>
+                <div class="ws-focus-links">
+                  ${featured.map(r => `
+                    <a class="ws-mini-link" href="${!workspaceArticles[r.id] && r.link && r.link.startsWith('/') ? esc(r.link) : '#records/' + encodeURIComponent(r.id)}">
+                      <span>${esc(r.title)}</span>
+                      ${icons.chevron}
+                    </a>
+                  `).join('')}
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    </section>
+
+    <div class="ws-overview-grid">
+      <section class="ws-card" aria-labelledby="ov-tasks-heading">
+        <div class="ws-card-head">
+          <h2 id="ov-tasks-heading"><a href="#tasks">Open Tasks</a></h2>
+          <span class="ws-count ws-count--warm">${openTasks.length} open</span>
+        </div>
+        <div class="ws-card-body">
+          <div class="ws-list">
+            ${openTasks.slice(0, 5).map(t => `
+              <a class="ws-row" href="#tasks/${encodeURIComponent(t.id)}">
+                <div>
+                  <strong>${esc(t.title)}</strong>
+                  <span class="ws-meta">${t.due_at ? 'Due ' + esc(prettyDate(t.due_at, true)) : 'Undated'} · ${t.focus_ids.map(id => esc(focusMap.get(id)?.title || id)).join(', ')}</span>
+                </div>
+                <span class="ws-row-arrow">${icons.chevron}</span>
+              </a>
+            `).join('')}
+          </div>
+          <div class="ws-card-foot"><a href="#tasks">View all tasks ${icons.arrowRight}</a></div>
+        </div>
+      </section>
+
+      <section class="ws-card" aria-labelledby="ov-cal-heading">
+        <div class="ws-card-head">
+          <h2 id="ov-cal-heading"><a href="#calendar">Calendar &amp; Upcoming</a></h2>
+        </div>
+        <div class="ws-card-body">
+          <div class="ws-cal-split">
+            ${renderCalendarWidget(true)}
+            <div class="ws-cal-upcoming">
+              <span class="ws-sublabel">Upcoming</span>
+              ${confirmedUpcoming.map(e => `
+                <a class="ws-upcoming-row" href="#calendar/${encodeURIComponent(e.id)}">
+                  <span class="ws-date-box">${esc(prettyDate(e.start_at, true))}</span>
+                  <div>
+                    <strong>${esc(e.title)}</strong>
+                    <span class="ws-meta">${esc(prettyDate(e.start_at))}${e.end_at && e.end_at !== e.start_at ? ' – ' + esc(prettyDate(e.end_at)) : ''}</span>
+                  </div>
+                </a>
+              `).join('')}
+              ${unscheduled.map(e => `
+                <a class="ws-upcoming-row" href="#calendar/${encodeURIComponent(e.id)}">
+                  <span class="ws-date-box ws-date-box--muted">TBD</span>
+                  <div>
+                    <strong>${esc(e.title)}</strong>
+                    <span class="ws-meta">To be scheduled</span>
+                  </div>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+          <div class="ws-card-foot"><a href="#calendar">Open full calendar ${icons.arrowRight}</a></div>
+        </div>
+      </section>
+
+      <section class="ws-card" aria-labelledby="ov-act-heading">
+        <div class="ws-card-head">
+          <h2 id="ov-act-heading"><a href="#activity">Recent Activity</a></h2>
+        </div>
+        <div class="ws-card-body">
+          <div class="ws-list">
+            ${recent.map(item => `
+              <a class="ws-act-row" href="${esc(item.href)}">
+                <span class="ws-act-date">${esc(prettyDate(item.date, true))}</span>
+                <div>
+                  <strong>${esc(item.title)}</strong>
+                  <span class="ws-meta">${esc(item.kind)}${item.focus_ids.length ? ' · ' + item.focus_ids.map(id => esc(focusMap.get(id)?.title || id)).join(', ') : ''}</span>
+                </div>
+                <span class="ws-row-arrow">${icons.chevron}</span>
+              </a>
+            `).join('')}
+          </div>
+          <div class="ws-card-foot"><a href="#activity">View all activity ${icons.arrowRight}</a></div>
+        </div>
+      </section>
+
+      <section class="ws-card ws-card--wide ws-tools-strip" aria-labelledby="ov-tools-heading">
+        <div class="ws-tools-strip-head">
+          <h2 id="ov-tools-heading"><a href="#records">Tools / Key Links</a></h2>
+          <a class="ws-head-link" href="#records">Record Explorer (${records.length}) ${icons.arrowRight}</a>
+        </div>
+        <div class="ws-tools-row">
+          ${tools.map(t => `
+            <a class="ws-tool-tile ${t.featured ? 'ws-tool-tile--warm' : ''}" href="${esc(t.href)}">
+              <span class="ws-tool-ico">${t.featured ? icons.chart : icons.file}</span>
+              <div>
+                <strong>${esc(t.title)}</strong>
+                <span>${esc(t.meta)}</span>
+              </div>
+              <span class="ws-row-arrow">${icons.chevron}</span>
+            </a>
+          `).join('')}
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+const featuredThumbs = {
+  'PUB-2026-001': '/assets/community-cat.jpg',
+  'PUB-2026-003': '/assets/food.webp',
+  'PUB-2026-002': '/assets/community-animal-park.jpg',
+  'NEWS-2026-011': '/assets/shelter.webp',
+  'RESC-2026-009': '/assets/food.webp',
+  'GOV-2026-007': '/assets/dog-after-rescue.jpg',
+  'CARE-2026-002': '/assets/stockton.webp',
+  'EDT-2026-001': '/assets/desk.webp'
+};
+
+let navDepth = 0;
+
+function renderFeaturedThumb(r) {
+  const src = featuredThumbs[r.id];
+  if (src) {
+    return `<img class="ws-featured-thumb" src="${esc(src)}" alt="" width="88" height="88" loading="lazy">`;
+  }
+  return `<div class="ws-featured-icon" aria-hidden="true">${icons.chart}</div>`;
+}
+
+function renderFocusAreaPage(focusId) {
+  const fa = focusMap.get(focusId);
+  if (!fa) return renderOverview();
+
+  const faTasks = sortTasksByDueDate(tasks.filter(t => t.focus_ids.includes(fa.id)));
+  const faEvents = events.filter(e => e.focus_ids.includes(fa.id));
+  const faWatch = watchlist.filter(w => w.focus_ids.includes(fa.id));
+  const faRecords = records.filter(r => r.focus_ids.includes(fa.id));
+  const faActivity = activityFeed.filter(a => a.focus_ids.includes(fa.id)).slice(0, 6);
+  const featured = (fa.featured_record_ids || []).map(id => recordMap.get(id)).filter(Boolean);
+
+  return `
+    ${backBar('#overview')}
+    <div class="ws-fa-header">
+      <div class="ws-fa-title">
+        <span class="ws-fa-icon">${focusIcons[fa.id] || ''}</span>
+        <div>
+          <span class="ws-sublabel">Focus Area</span>
+          <h1>${esc(fa.title)}</h1>
+        </div>
+      </div>
+      <p class="ws-fa-desc">${esc(fa.description)}</p>
+    </div>
+
+    <div class="ws-fa-grid">
+      <div class="ws-fa-main">
+        ${featured.length ? `
+          <section class="ws-card">
+            <div class="ws-card-head"><h2>Featured articles &amp; resources</h2></div>
+            <div class="ws-card-body">
+              <div class="ws-featured-grid">
+                ${featured.map(r => {
+                  const href = !workspaceArticles[r.id] && r.link && r.link.startsWith('/') ? r.link : `#records/${encodeURIComponent(r.id)}`;
+                  return `
+                    <a class="ws-featured-item" href="${esc(href)}">
+                      ${renderFeaturedThumb(r)}
+                      <div class="ws-featured-copy">
+                        <span class="ws-sublabel">${esc(r.type)}</span>
+                        <strong>${esc(r.title)}</strong>
+                        <p>${esc(r.summary)}</p>
+                      </div>
+                    </a>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </section>
+        ` : ''}
+
+        <section class="ws-card">
+          <div class="ws-card-head"><h2>Current Focus</h2></div>
+          <div class="ws-card-body">
+            ${fa.current_focus ? `<p class="ws-desc">${esc(fa.current_focus)}</p>` : ''}
+            ${faWatch.length ? `
+              <div class="ws-dev-list">
+                ${faWatch.map(w => `
+                  <div class="ws-dev-item">
+                    <div class="ws-dev-head">
+                      <a href="#watchlist/${encodeURIComponent(w.id)}"><strong>${esc(w.title)}</strong></a>
+                      <span class="ws-meta">Checked ${esc(prettyDate(w.last_checked, true))}</span>
+                    </div>
+                    <p class="ws-desc">${esc(w.latest_development)}</p>
+                    ${(w.open_questions || []).length ? `
+                      <ul class="ws-history">
+                        ${w.open_questions.map(q => `<li>${esc(q)}</li>`).join('')}
+                      </ul>
+                    ` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        </section>
+
+        <section class="ws-card">
+          <div class="ws-card-head">
+            <h2>Tasks &amp; Calendar</h2>
+            <a class="ws-head-link" href="#tasks">All tasks ${icons.arrowRight}</a>
+          </div>
+          <div class="ws-card-body">
+            <div class="ws-list">
+              ${faTasks.map(t => `
+                <a class="ws-row" href="#tasks/${encodeURIComponent(t.id)}">
+                  <div>
+                    <strong>${esc(t.title)}</strong>
+                    <span class="ws-meta">${esc(statuses[t.status] || t.status)} · ${t.due_at ? 'Due ' + esc(prettyDate(t.due_at, true)) : 'Undated'}</span>
+                  </div>
+                  <span class="ws-row-arrow">${icons.chevron}</span>
+                </a>
+              `).join('')}
+            </div>
+            ${faEvents.length ? `
+              <div class="ws-cal-sub">
+                <span class="ws-sublabel">Calendar</span>
+                ${faEvents.map(e => `
+                  <a class="ws-cal-item" href="#calendar/${encodeURIComponent(e.id)}">
+                    <strong>${esc(e.title)}</strong>
+                    <span>${e.start_at ? esc(prettyDate(e.start_at)) : 'To be scheduled'} · ${esc(confirmationLabels[e.confirmation_status] || e.confirmation_status)}</span>
+                  </a>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        </section>
+      </div>
+
+      <aside class="ws-fa-side">
+        <section class="ws-card">
+          <div class="ws-card-head"><h2>Recent Activity</h2></div>
+          <div class="ws-card-body">
+            <div class="ws-list">
+              ${faActivity.map(a => `
+                <a class="ws-row" href="${esc(a.href)}">
+                  <div>
+                    <strong>${esc(a.title)}</strong>
+                    <span class="ws-meta">${esc(prettyDate(a.date, true))} · ${esc(a.kind)}</span>
+                  </div>
+                </a>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="ws-card">
+          <div class="ws-card-head">
+            <h2>Supporting Records</h2>
+            <span class="ws-count">${faRecords.length}</span>
+          </div>
+          <div class="ws-card-body">
+            <div class="ws-list">
+              ${faRecords.slice(0, 6).map(r => `
+                <a class="ws-row" href="#records/${encodeURIComponent(r.id)}">
+                  <div>
+                    <strong>${esc(r.title)}</strong>
+                    <span class="ws-meta">${esc(r.id)} · ${esc(r.type)}</span>
+                  </div>
+                  <span class="ws-row-arrow">${icons.chevron}</span>
+                </a>
+              `).join('')}
+            </div>
+            <div class="ws-card-foot"><a href="#records">Open Record Explorer ${icons.arrowRight}</a></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  `;
+}
+
+function backBar(fallbackHref = '#overview') {
+  return `<div class="ws-backbar"><button type="button" class="ws-backlink" data-action="back" data-fallback="${esc(fallbackHref)}">${icons.arrowLeft}<span>Back</span></button></div>`;
+}
+
+function renderTasksView(taskId) {
+  if (taskId) {
+    const t = taskMap.get(taskId);
+    if (!t) return renderTasksView(null);
+    return `
+      ${backBar('#tasks')}
+      <article class="ws-card ws-detail-card">
+        <div class="ws-detail-head">
+          <span class="ws-badge ws-badge--${esc(t.status)}">${esc(statuses[t.status] || t.status)}</span>
+          <span class="ws-meta">${esc(t.id)} · ${t.due_at ? 'Due ' + esc(prettyDate(t.due_at)) : 'Undated'}</span>
+        </div>
+        <h1>${esc(t.title)}</h1>
+        ${focusPills(t.focus_ids)}
+        ${t.summary ? `<p class="ws-lead">${esc(t.summary)}</p>` : ''}
+        <div class="ws-detail-block">
+          <h3>Instructions</h3>
+          <p>${esc(t.instructions)}</p>
+        </div>
+        <div class="ws-detail-block">
+          <h3>History</h3>
+          <ul class="ws-history">
+            ${(t.history || []).map(h => `<li><strong>${esc(prettyDate(h.date))}</strong> — ${esc(h.note)}</li>`).join('')}
+          </ul>
+        </div>
+        ${relatedRecordsHtml(t.related_record_ids)}
+      </article>
+    `;
+  }
+
+  const openCount = tasks.filter(t => t.status !== 'done').length;
+  const doneCount = tasks.filter(t => t.status === 'done').length;
+  const sorted = sortTasksByDueDate(tasks).filter(t => {
+    if (taskFilter === 'open' && t.status === 'done') return false;
+    if (taskFilter === 'done' && t.status !== 'done') return false;
+    if (taskFocus !== 'all' && !t.focus_ids.includes(taskFocus)) return false;
+    if (taskQuery) {
+      const hay = (t.id + ' ' + t.title + ' ' + t.summary + ' ' + t.instructions).toLowerCase();
+      if (!hay.includes(taskQuery.toLowerCase())) return false;
+    }
+    return true;
+  });
+
+  return `
+    ${backBar('#overview')}
+    <div class="ws-page-head">
+      <h1>Tasks</h1>
+      <p class="ws-subtitle">${openCount} open · ${doneCount} completed · ordered by due date (undated items follow dated work)</p>
+    </div>
+    <div class="ws-toolbar">
+      <div class="ws-filter-group" role="group" aria-label="Task status filter">
+        <button type="button" class="ws-chip ${taskFilter === 'open' ? 'is-active' : ''}" data-task-filter="open">Open (${openCount})</button>
+        <button type="button" class="ws-chip ${taskFilter === 'done' ? 'is-active' : ''}" data-task-filter="done">Done (${doneCount})</button>
+        <button type="button" class="ws-chip ${taskFilter === 'all' ? 'is-active' : ''}" data-task-filter="all">All (${tasks.length})</button>
+      </div>
+      <div class="ws-toolbar-right">
+        <select class="ws-select" aria-label="Filter tasks by focus area" data-task-focus>
+          <option value="all"${taskFocus === 'all' ? ' selected' : ''}>All focus areas</option>
+          ${focusAreas.map(f => `<option value="${esc(f.id)}"${taskFocus === f.id ? ' selected' : ''}>${esc(f.title)}</option>`).join('')}
+        </select>
+        <input type="search" class="ws-input" placeholder="Filter tasks…" aria-label="Filter tasks" value="${esc(taskQuery)}" data-task-search>
+      </div>
+    </div>
+    <section class="ws-card">
+      <div class="ws-card-body">
+        <div class="ws-list">
+          ${sorted.length ? sorted.map(t => `
+            <a class="ws-row" href="#tasks/${encodeURIComponent(t.id)}">
+              <div>
+                <strong>${esc(t.title)}</strong>
+                <span class="ws-meta">${esc(statuses[t.status] || t.status)} · ${t.due_at ? 'Due ' + esc(prettyDate(t.due_at, true)) : 'Undated'} · ${esc(t.id)}${t.focus_ids.length ? ' · ' + t.focus_ids.map(id => esc(focusMap.get(id)?.title || id)).join(', ') : ''}</span>
+              </div>
+              <span class="ws-row-arrow">${icons.chevron}</span>
+            </a>
+          `).join('') : '<p class="ws-empty">No matching tasks.</p>'}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderCalendarView(eventId) {
+  if (eventId) {
+    const e = eventMap.get(eventId);
+    if (!e) return renderCalendarView(null);
+    return `
+      ${backBar('#calendar')}
+      <article class="ws-card ws-detail-card">
+        <div class="ws-detail-head">
+          <span class="ws-badge">${esc(confirmationLabels[e.confirmation_status] || e.confirmation_status)}</span>
+          <span class="ws-meta">${esc(e.id)}</span>
+        </div>
+        <h1>${esc(e.title)}</h1>
+        ${focusPills(e.focus_ids)}
+        <p class="ws-lead">${esc(e.description)}</p>
+        <dl class="ws-kv">
+          <dt>Date</dt>
+          <dd>${e.start_at ? esc(prettyDate(e.start_at)) + (e.end_at && e.end_at !== e.start_at ? ' – ' + esc(prettyDate(e.end_at)) : '') : 'To be scheduled'}</dd>
+          <dt>Location</dt>
+          <dd>${esc(e.location || 'Stockton, CA')}</dd>
+          <dt>Participation</dt>
+          <dd>${esc(e.participation || '—')}</dd>
+          ${e.source ? `<dt>Source</dt><dd><a class="text-link" href="${esc(cleanURL(e.source))}" target="_blank" rel="noopener noreferrer">${esc(e.source)}</a></dd>` : ''}
+        </dl>
+        ${relatedRecordsHtml(e.related_record_ids)}
+      </article>
+    `;
+  }
+
+  const confirmed = events.filter(e => e.confirmation_status !== 'unscheduled');
+  const unscheduled = events.filter(e => e.confirmation_status === 'unscheduled');
+
+  return `
+    ${backBar('#overview')}
+    <div class="ws-page-head">
+      <h1>Calendar</h1>
+      <p class="ws-subtitle">Confirmed dates are separated from unscheduled planned activities.</p>
+    </div>
+    <div class="ws-detail-stack">
+      <section class="ws-card"><div class="ws-card-body">${renderCalendarWidget(false)}</div></section>
+      <section class="ws-card">
+        <div class="ws-card-head"><h2>Confirmed &amp; Upcoming (${confirmed.length})</h2></div>
+        <div class="ws-card-body">
+          <div class="ws-list">
+            ${confirmed.map(e => `
+              <a class="ws-row" href="#calendar/${encodeURIComponent(e.id)}">
+                <div>
+                  <strong>${esc(e.title)}</strong>
+                  <span class="ws-meta">${esc(prettyDate(e.start_at))}${e.end_at && e.end_at !== e.start_at ? ' – ' + esc(prettyDate(e.end_at)) : ''} · ${esc(e.location)}</span>
+                </div>
+                <span class="ws-row-arrow">${icons.chevron}</span>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      </section>
+      <section class="ws-card">
+        <div class="ws-card-head"><h2>To be scheduled (${unscheduled.length})</h2></div>
+        <div class="ws-card-body">
+          <div class="ws-list">
+            ${unscheduled.map(e => `
+              <a class="ws-row" href="#calendar/${encodeURIComponent(e.id)}">
+                <div>
+                  <strong>${esc(e.title)}</strong>
+                  <span class="ws-meta">${esc(e.description)}</span>
+                </div>
+                <span class="ws-row-arrow">${icons.chevron}</span>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+function renderActivityView() {
+  const filtered = activityFocus === 'all'
+    ? activityFeed
+    : activityFeed.filter(item => item.focus_ids.includes(activityFocus));
+
+  return `
+    ${backBar()}
+    <div class="ws-page-head">
+      <h1>Recent Activity</h1>
+      <p class="ws-subtitle">Chronological log generated from dated records and task history.</p>
+    </div>
+    <div class="ws-toolbar">
+      <div class="ws-toolbar-right">
+        <select class="ws-select" aria-label="Filter activity by focus area" data-activity-focus>
+          <option value="all"${activityFocus === 'all' ? ' selected' : ''}>All focus areas</option>
+          ${focusAreas.map(f => `<option value="${esc(f.id)}"${activityFocus === f.id ? ' selected' : ''}>${esc(f.title)}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <section class="ws-card">
+      <div class="ws-card-body">
+        <div class="ws-list">
+          ${filtered.map(item => `
+            <a class="ws-row" href="${esc(item.href)}">
+              <div>
+                <strong>${esc(item.title)}</strong>
+                <span class="ws-meta">${esc(prettyDate(item.date))} · ${esc(item.kind)}${item.meta ? ' · ' + esc(item.meta) : ''}</span>
+              </div>
+              <span class="ws-row-arrow">${icons.chevron}</span>
+            </a>
+          `).join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderWatchDetail(watchId) {
+  const w = watchMap.get(watchId);
+  if (!w) return renderOverview();
+  return `
+    ${backBar('#overview')}
+    <article class="ws-card ws-detail-card">
+      <div class="ws-detail-head">
+        <span class="ws-badge">Curated development · Checked ${esc(prettyDate(w.last_checked))}</span>
+        <span class="ws-meta">${esc(w.id)}</span>
+      </div>
+      <h1>${esc(w.title)}</h1>
+      ${focusPills(w.focus_ids)}
+      <p class="ws-lead">${esc(w.description)}</p>
+      <div class="ws-detail-block">
+        <h3>Latest known development</h3>
+        <p>${esc(w.latest_development)}</p>
+      </div>
+      ${(w.open_questions || []).length ? `
+        <div class="ws-detail-block">
+          <h3>Open questions</h3>
+          <ul class="ws-history">
+            ${w.open_questions.map(q => `<li>${esc(q)}</li>`).join('')}
+          </ul>
+        </div>
+      ` : ''}
+      ${relatedRecordsHtml(w.related_record_ids)}
+    </article>
+  `;
+}
+
+function renderRecordsView(recordId) {
+  if (recordId) {
+    const r = recordMap.get(recordId);
+    if (!r) return renderRecordsView(null);
+    const art = workspaceArticles[r.id];
+    if (art) {
+      const relatedTasks = sortTasksByDueDate(
+        tasks.filter(t => (t.related_record_ids || []).includes(r.id) || (t.status !== 'done' && t.focus_ids.some(f => r.focus_ids.includes(f))))
+      ).slice(0, 4);
+      return `
+        ${backBar('#records')}
+        <article class="ws-card ws-detail-card ws-article-card">
+          <div class="ws-detail-head">
+            <span class="ws-badge">${esc(r.type)}</span>
+            <div class="ws-article-actions">
+              <span class="ws-meta">${esc(r.id)}</span>
+              ${r.link ? `<a class="ws-public-link" href="${esc(cleanURL(r.link))}" target="_blank" rel="noopener noreferrer">View on public site ↗</a>` : ''}
+            </div>
+          </div>
+          <h1>${esc(art.title)}</h1>
+          <p class="ws-lead">${esc(art.lead)}</p>
+          <p class="ws-meta" style="margin-bottom:12px">Published ${esc(art.dateDisplay || r.dateDisplay || '')}${r.checked ? ' · Last updated ' + esc(prettyDate(r.checked)) : ''}${art.location ? ' · ' + esc(art.location) : ''}</p>
+          ${focusPills(r.focus_ids)}
+          <div class="ws-article-body">${art.bodyHtml}</div>
+          ${relatedTasks.length ? `
+            <div class="ws-detail-block">
+              <h3>Related tasks</h3>
+              <div class="ws-list">
+                ${relatedTasks.map(t => `
+                  <a class="ws-row" href="#tasks/${encodeURIComponent(t.id)}">
+                    <div>
+                      <strong>${esc(t.title)}</strong>
+                      <span class="ws-meta">${esc(statuses[t.status] || t.status)} · ${esc(t.id)}</span>
+                    </div>
+                    <span class="ws-row-arrow">${icons.chevron}</span>
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+          ${relatedRecordsHtml(r.related_record_ids)}
+          ${(r.sources || []).length ? `
+            <div class="ws-detail-block">
+              <h3>Sources</h3>
+              <ul class="ws-history">
+                ${r.sources.map(s => `<li><a class="text-link" href="${esc(cleanURL(s.url))}"${s.url.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(s.label)}</a></li>`).join('')}
+              </ul>
+            </div>
+          ` : ''}
+          ${r.limitations ? `<div class="ws-detail-block"><h3>Limitations</h3><p>${esc(r.limitations)}</p></div>` : ''}
+        </article>
+      `;
+    }
+    return `
+      ${backBar('#records')}
+      <article class="ws-card ws-detail-card">
+        <div class="ws-detail-head">
+          <span class="ws-badge">${esc(r.type)}</span>
+          <span class="ws-meta">${esc(r.id)}${r.originalId ? ' · ' + esc(r.originalId) : ''}</span>
+        </div>
+        <h1>${esc(r.title)}</h1>
+        ${focusPills(r.focus_ids)}
+        <p class="ws-meta" style="margin-bottom:14px">${esc(r.publisher || 'Crossover Stockton')}${r.dateDisplay ? ' · ' + esc(r.dateDisplay) : ''}${r.checked ? ' · Checked ' + esc(prettyDate(r.checked)) : ''}</p>
+        ${r.summary ? `<p class="ws-lead">${esc(r.summary)}</p>` : ''}
+        ${r.content ? `<div class="ws-detail-block"><h3>Notes</h3><p>${esc(r.content)}</p></div>` : ''}
+        ${(r.attachments || []).length || r.link ? `
+          <div class="ws-detail-block">
+            <h3>Open resource</h3>
+            <div class="ws-pills">
+              ${(r.attachments || []).map(a => `<a class="ws-pill ws-pill--action" href="${esc(cleanURL(a.url))}"${a.url.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(a.label)} ↗</a>`).join('')}
+              ${r.link && !(r.attachments || []).some(a => a.url === r.link) ? `<a class="ws-pill ws-pill--action" href="${esc(cleanURL(r.link))}"${r.link.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>Open source ↗</a>` : ''}
+            </div>
+          </div>
+        ` : ''}
+        ${(r.rows || []).length ? `
+          <div class="ws-detail-block">
+            <h3>Recorded figures</h3>
+            <dl class="ws-kv">
+              ${r.rows.map(row => `<dt>${esc(row.label)}</dt><dd>${esc(row.value)} ${esc(row.unit || '')}${row.note ? ' — ' + esc(row.note) : ''}</dd>`).join('')}
+            </dl>
+          </div>
+        ` : ''}
+        ${r.limitations ? `<div class="ws-detail-block"><h3>Limitations</h3><p>${esc(r.limitations)}</p></div>` : ''}
+        ${(r.sources || []).length ? `
+          <div class="ws-detail-block">
+            <h3>Sources</h3>
+            <ul class="ws-history">
+              ${r.sources.map(s => `<li><a class="text-link" href="${esc(cleanURL(s.url))}"${s.url.startsWith('http') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(s.label)}</a></li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
+        ${(r.custody || []).length ? `
+          <div class="ws-detail-block">
+            <h3>Provenance &amp; custody</h3>
+            <ul class="ws-history">${r.custody.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+          </div>
+        ` : ''}
+        ${relatedRecordsHtml(r.related_record_ids)}
+      </article>
+    `;
+  }
+
+  const types = Array.from(new Set(records.map(r => r.type))).sort();
+  const filtered = records.filter(r => {
+    if (recordTypeFilter !== 'all' && r.type !== recordTypeFilter) return false;
+    if (recordFocus !== 'all' && !r.focus_ids.includes(recordFocus)) return false;
+    if (recordQuery) {
+      const hay = (r.id + ' ' + r.title + ' ' + r.summary + ' ' + r.publisher + ' ' + r.type).toLowerCase();
+      if (!hay.includes(recordQuery.toLowerCase())) return false;
+    }
+    return true;
+  });
+
+  return `
+    ${backBar('#overview')}
+    <div class="ws-page-head">
+      <h1>Record Explorer</h1>
+      <p class="ws-subtitle">Browse and filter ${records.length} public records, articles, proposals, and datasets.</p>
+    </div>
+    <div class="ws-toolbar">
+      <div class="ws-toolbar-right">
+        <select class="ws-select" aria-label="Filter records by type" data-record-type>
+          <option value="all"${recordTypeFilter === 'all' ? ' selected' : ''}>All types (${records.length})</option>
+          ${types.map(t => `<option value="${esc(t)}"${recordTypeFilter === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}
+        </select>
+        <select class="ws-select" aria-label="Filter records by focus area" data-record-focus>
+          <option value="all"${recordFocus === 'all' ? ' selected' : ''}>All focus areas</option>
+          ${focusAreas.map(f => `<option value="${esc(f.id)}"${recordFocus === f.id ? ' selected' : ''}>${esc(f.title)}</option>`).join('')}
+        </select>
+        <input type="search" class="ws-input" placeholder="Filter records…" aria-label="Filter records" value="${esc(recordQuery)}" data-record-search>
+      </div>
+    </div>
+    <section class="ws-card">
+      <div class="ws-card-body">
+        <div class="ws-list">
+          ${filtered.length ? filtered.map(r => `
+            <a class="ws-row" href="#records/${encodeURIComponent(r.id)}">
+              <div>
+                <strong>${esc(r.title)}</strong>
+                <span class="ws-meta">${esc(r.id)} · ${esc(r.type)} · ${esc(r.publisher || 'Crossover')}${r.date ? ' · ' + esc(prettyDate(r.date, true)) : ''}</span>
+              </div>
+              <span class="ws-row-arrow">${icons.chevron}</span>
+            </a>
+          `).join('') : '<p class="ws-empty">No matching records.</p>'}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderSearchView() {
+  const results = globalSearchWorkspace(globalQuery, { focusAreas, tasks, events, watchlist, records });
+  return `
+    ${backBar()}
+    <div class="ws-page-head">
+      <h1>Search results</h1>
+      <p class="ws-subtitle">${globalQuery ? `${results.length} matches for “${esc(globalQuery)}” across focus areas, tasks, calendar, developments, and records.` : 'Type in the search box to search across the entire Reality Workspace.'}</p>
+    </div>
+    <section class="ws-card">
+      <div class="ws-card-body">
+        <div class="ws-list">
+          ${results.length ? results.map(item => `
+            <a class="ws-row" href="${esc(item.href)}">
+              <div>
+                <strong>${esc(item.title)}</strong>
+                <span class="ws-meta">${esc(item.kind)} · ${esc(item.meta)}</span>
+              </div>
+              <span class="ws-row-arrow">${icons.chevron}</span>
+            </a>
+          `).join('') : '<p class="ws-empty">No matching items found.</p>'}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function parseHash() {
+  const raw = location.hash.replace(/^#/, '').trim();
+  if (!raw) return { section: 'overview', id: null };
+  const parts = raw.split('/').filter(Boolean).map(p => {
+    try { return decodeURIComponent(p); } catch { return p; }
+  });
+  const head = parts[0];
+  if (head === 'help' || head === 'pathways' || head === 'dashboard') return { section: 'overview', id: null };
+  if (head === 'evidence' || head === 'evidence-room') {
+    if (parts[1] === 'r' && parts[2]) return { section: 'records', id: parts[2] };
+    return { section: 'records', id: null };
+  }
+  if (head === 'tasks' && parts[1] === 't' && parts[2]) return { section: 'tasks', id: parts[2] };
+
+  if (['overview', 'focus', 'tasks', 'calendar', 'activity', 'watchlist', 'records', 'search'].includes(head)) {
+    return { section: head, id: parts[1] || null };
+  }
+  return { section: 'overview', id: null };
+}
+
+function updateActiveNav(section, id) {
+  const target = section === 'focus' && id ? `focus:${id}` : section;
+  document.querySelectorAll('#ws-nav .ws-nav-item').forEach(el => {
+    if (el.dataset.nav === target) el.setAttribute('aria-current', 'page');
+    else el.removeAttribute('aria-current');
+  });
+}
+
+function render() {
+  const { section, id } = parseHash();
+  const page = $('#page');
+  const titles = {
+    overview: 'Reality Workspace · Crossover',
+    focus: (id && focusMap.get(id) ? focusMap.get(id).title : 'Focus Area') + ' · Reality Workspace',
+    tasks: 'Tasks · Reality Workspace',
+    calendar: 'Calendar · Reality Workspace',
+    activity: 'Recent Activity · Reality Workspace',
+    watchlist: 'Development · Reality Workspace',
+    records: 'Record Explorer · Reality Workspace',
+    search: 'Search · Reality Workspace'
+  };
+  document.title = titles[section] || titles.overview;
+  updateActiveNav(section, id);
+
+  if (section === 'focus') page.innerHTML = renderFocusAreaPage(id);
+  else if (section === 'tasks') page.innerHTML = renderTasksView(id);
+  else if (section === 'calendar') page.innerHTML = renderCalendarView(id);
+  else if (section === 'activity') page.innerHTML = renderActivityView();
+  else if (section === 'watchlist') page.innerHTML = renderWatchDetail(id);
+  else if (section === 'records') page.innerHTML = renderRecordsView(id);
+  else if (section === 'search') page.innerHTML = renderSearchView();
+  else page.innerHTML = renderOverview();
+}
+
+function triggerGlobalSearch(value) {
+  globalQuery = value;
+  if (location.hash !== '#search') {
+    location.hash = '#search';
+  } else {
+    render();
+  }
+}
+
+document.addEventListener('click', event => {
+  const backBtn = event.target.closest('[data-action="back"]');
+  if (backBtn) {
+    if (navDepth > 0) {
+      history.back();
+    } else {
+      location.hash = backBtn.dataset.fallback || '#overview';
+    }
     return;
   }
-  if (!db || !(e.target instanceof Element)) return;
-  const el = e.target.closest('button,a');
-  if (!el) return;
-  if (el.id === 'find') { searchQuery = ''; go(child('search')); return; }
-  if (el.id === 'menu') { go(child('menu')); return; }
-  if (el.id === 'chapter') { go(child('chapter')); return; }
-  if (el.dataset.overlay) { if (el.dataset.overlay === 'search') searchQuery = ''; go(child(el.dataset.overlay)); return; }
-  if (el.dataset.view) { selectView(el.dataset.view); return; }
-  const a = el.dataset.action;
-  if (a === 'back') { popPanel(); return; }
-  if (a === 'close') {
-    if (Number.isInteger(history.state?.closeDistance) && history.state.closeDistance > 0) history.go(-history.state.closeDistance); else if (route.stack.length === 1) popPanel(); else go(route.section, { replace: true }); return;
+  if (event.target.closest('#ws-menu-btn')) {
+    const sb = $('#ws-sidebar');
+    if (sb?.classList.contains('is-open')) closeDrawer();
+    else openDrawer();
+    return;
   }
-  if (a === 'clear-filters') { clearFilters(); dirty = true; if (route.top?.kind === 'filters') popPanel(); else render(); return; }
-  if (a === 'clear-task') { taskQuery = ''; taskFilter = 'all'; refresh(); return; }
-  if (el.dataset.taskStatus) { taskFilter = el.dataset.taskStatus; document.querySelectorAll('.filter-pill').forEach(b => { const on = b.dataset.taskStatus === taskFilter; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); }); $('#task-results').innerHTML = taskResults(); return; }
-  if (a === 'clear-record') { evidenceQuery = ''; evidenceFilter = 'All'; refresh(); return; }
-  if (a === 'source-refresh') { void refreshSource(); return; }
-  if (el.matches('a[href="#main"]') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
-    e.preventDefault(); $('#main').focus(); return;
+  if (event.target.closest('#ws-backdrop')) {
+    closeDrawer();
+    return;
   }
-  if (el.matches('a[href^="#"]') && !el.target && !el.hasAttribute('download') && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
-    const dest = el.getAttribute('href').replace(/^[#/]+/, '');
-    e.preventDefault(); go(dest);
+  if (event.target.closest('#ws-nav a')) {
+    closeDrawer();
   }
-});
-document.addEventListener('input', e => {
-  const el = e.target;
-  if (el.id === 'task-q') { taskQuery = el.value; $('#task-results').innerHTML = taskResults(); }
-  if (el.id === 'record-q') { evidenceQuery = el.value; $('#record-results').innerHTML = recordResults(); }
-  if (el.id === 'global-q') { searchQuery = el.value; $('#search-hits').innerHTML = searchHits(); }
-});
-document.addEventListener('change', e => {
-  const el = e.target;
-  if (el.id === 'task-filter') { taskFilter = el.value; $('#task-results').innerHTML = taskResults(); }
-  if (el.id === 'record-filter') { evidenceFilter = el.value; $('#record-results').innerHTML = recordResults(); }
-  if (el.id === 'board-stage') { boardStage = el.value; document.querySelectorAll('.board-col').forEach((col, i) => col.classList.toggle('mobile-on', stageNames[i] === boardStage)); }
-  if (el.id === 'task-state' && tBy(route.top?.id) && Object.hasOwn(statuses, el.value)) {
-    const saved = storeWork(v => { v.status[route.top.id] = el.value; });
-    render(); message(saved ? 'Task status saved' : 'Task status updated for this session');
-  }
-});
-document.addEventListener('submit', e => {
-  const form = e.target;
-  if (!['filters-form', 'note-form', 'candidate-form', 'update-form', 'new-task-form'].includes(form.id)) return;
-  e.preventDefault(); const fields = new FormData(form);
-  if (form.id === 'filters-form') {
-    filter.stage = String(fields.get('stage') || 'All'); filter.contrib = String(fields.get('contrib') || 'All'); filter.text = $('#path-filter-q').value.trim();
-    if (filter.stage !== 'All') boardStage = filter.stage;
-    dirty = true; popPanel(); return;
-  }
-  if (form.id === 'note-form') {
-    const note = String(fields.get('note') || '').trim().slice(0, 2000);
-    if (!note) { $('#field-note').focus(); return; }
-    const id = route.top.id;
-    const saved = storeWork(v => { v.notes[id] = [...(v.notes[id] || []), { date: new Date().toISOString(), text: note }]; });
-    panelScroll.set(route.hash, window.scrollY); render(); message(saved ? 'Field note saved' : 'Field note added for this session'); return;
-  }
-  if (form.id === 'update-form') {
-    const p = parentPath(); if (!p) return;
-    const stage = $('#edit-stage').value, condition = String(fields.get('condition') || '').trim(), howToHelp = String(fields.get('steps') || '').trim();
-    if (!condition) { message('Enter the current condition.'); return; }
-    const selected = new Set(fields.getAll('criterion')), now = new Date().toISOString();
-    const criteriaMet = Object.fromEntries(db.config.confidenceCriteria.filter(c => c.key !== 'recent').map(c => [c.key, selected.has(c.key)]));
-    const stamp = fields.has('checkedNow') ? now : p.availabilityCheckedAt;
-    if (stage === 'Established' && p.stage !== 'Established' && !ready({ ...p, stage, criteriaMet: { ...p.criteriaMet, ...criteriaMet }, availabilityCheckedAt: stamp, actionDetails: { ...p.actionDetails, howToHelp } }, db.asOf)) {
-      const error = $('#update-error'); error.textContent = 'To establish this route, record its steps, confirm completion or organization verification, and check current availability.'; error.focus(); return;
+  if (event.target.closest('#ws-mobile-search-btn')) {
+    const ov = $('#ws-search-overlay');
+    const inp = $('#ws-mobile-search-input');
+    if (ov) ov.hidden = false;
+    if (inp) {
+      inp.value = globalQuery;
+      inp.focus();
     }
-    if (fields.has('checkedNow')) criteriaMet.recent = true;
-    const evidenceId = $('#edit-evidence').value;
-    const saved = storeWork(v => {
-      const prev = v.pathEdits[p.id] || {};
-      v.pathEdits[p.id] = {
-        ...prev, stage, condition, criteriaMet: { ...prev.criteriaMet, ...criteriaMet }, actionDetails: { ...prev.actionDetails, howToHelp },
-        ...(stamp ? { availabilityCheckedAt: stamp } : {}), evidenceIds: [...new Set([...(prev.evidenceIds || []), ...(evidenceId ? [evidenceId] : [])])]
-      };
-    });
-    popPanel(); message(saved ? 'Pathway update saved' : 'Pathway updated for this session'); return;
+    return;
   }
-  if (form.id === 'new-task-form') {
-    const title = String(fields.get('title') || '').trim(), pathway = $('#task-path').value;
-    if (!title || !pBy(pathway)) { message('Enter a task title and choose a pathway.'); return; }
-    const t = { id: 'TASK-' + crypto.randomUUID().slice(0, 8).toUpperCase(), title, pathway, type: $('#task-type').value, status: 'open', basis: [], summary: '', instructions: String(fields.get('details') || '').trim() };
-    const saved = storeWork(v => v.newTasks.push(t));
-    if (parentPath()) popPanel(); else { taskFilter = 'all'; taskQuery = ''; go('tasks/t/' + segment(t.id), { replace: true }); }
-    message(saved ? 'Task saved in this browser' : 'Task added for this session'); return;
+  if (event.target.closest('#ws-search-close')) {
+    const ov = $('#ws-search-overlay');
+    if (ov) ov.hidden = true;
+    return;
   }
-  const title = String(fields.get('title') || '').trim(), org = String(fields.get('org') || '').trim(), condition = String(fields.get('condition') || '').trim();
-  if (!title || !org || !condition) { message('Enter a title, organization or area, and a next check.'); return; }
-  const id = 'LOCAL-' + crypto.randomUUID().slice(0, 8).toUpperCase();
-  const candidate = { id, title, org, condition, stage: 'Exploring', contributions: [$('#new-contrib').value], criteriaMet: {}, linkedEvidence: [], checklist: [], actionDetails: {} };
-  const saved = storeWork(v => v.candidates.push(candidate));
-  clearFilters(); boardStage = 'Exploring';
-  go('pathways/p/' + segment(id), { replace: true }); message(saved ? 'Pathway saved in this browser' : 'Pathway added for this session');
+  const calBtn = event.target.closest('[data-cal]');
+  if (calBtn) {
+    if (calBtn.dataset.cal === 'prev') {
+      calMonth--;
+      if (calMonth < 0) { calMonth = 11; calYear--; }
+    } else {
+      calMonth++;
+      if (calMonth > 11) { calMonth = 0; calYear++; }
+    }
+    render();
+    return;
+  }
+  const taskFilterBtn = event.target.closest('[data-task-filter]');
+  if (taskFilterBtn) {
+    taskFilter = taskFilterBtn.dataset.taskFilter;
+    render();
+  }
 });
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && route?.top) { e.preventDefault(); popPanel(); return; }
-  if (!db || e.key !== '/' || e.ctrlKey || e.altKey || e.metaKey || /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
-  e.preventDefault(); if (route.top?.kind === 'search') $('#global-q').focus(); else { searchQuery = ''; go(child('search')); }
-});
-if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-window.addEventListener('popstate', render);
-window.addEventListener('hashchange', render);
-window.addEventListener('storage', e => { if (!db) return; if (e.key === editKey) { edits = readEdits(); reindex(); refresh(); } });
-function start() {
-  try {
-    seed = {
-      sha: '3ca68291fcb95e91afcb0bebde506934f6805750',
-      asOf: '2026-11-20',
-      pathways: structuredClone(initialPathways),
-      config: structuredClone(trackerConfig),
-      tasks: normalizeTasks(catalogSource, ledgerData),
-      records: structuredClone(STREETWATCH_RECORDS)
-    };
-    if (!validSnapshot(seed)) throw new Error('Invalid snapshot');
-    const cached = safeGet(cachedKey);
-    db = validSnapshot(cached) && Date.parse(cached.asOf) >= Date.parse(seed.asOf) ? cached : seed;
-    reindex(); render();
-  } catch {
-    $('#page').innerHTML = '<h1>Pathway tracker</h1><p>The tracker data could not be loaded.</p><button id="retry" class="btn primary">Try again</button>';
-    $('#retry').onclick = start;
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    closeDrawer();
+    const ov = $('#ws-search-overlay');
+    if (ov && !ov.hidden) ov.hidden = true;
   }
-}
-start();
+});
+
+document.addEventListener('change', event => {
+  const t = event.target;
+  if (t.matches('[data-task-focus]')) { taskFocus = t.value; render(); }
+  else if (t.matches('[data-record-type]')) { recordTypeFilter = t.value; render(); }
+  else if (t.matches('[data-record-focus]')) { recordFocus = t.value; render(); }
+  else if (t.matches('[data-activity-focus]')) { activityFocus = t.value; render(); }
+});
+
+document.addEventListener('input', event => {
+  const t = event.target;
+  if (t.id === 'ws-global-search' || t.id === 'ws-mobile-search-input') {
+    const other = t.id === 'ws-global-search' ? $('#ws-mobile-search-input') : $('#ws-global-search');
+    if (other) other.value = t.value;
+    triggerGlobalSearch(t.value);
+    return;
+  }
+  if (t.matches('[data-task-search]')) {
+    taskQuery = t.value;
+    const pos = t.selectionStart;
+    render();
+    const next = $('[data-task-search]');
+    if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+  } else if (t.matches('[data-record-search]')) {
+    recordQuery = t.value;
+    const pos = t.selectionStart;
+    render();
+    const next = $('[data-record-search]');
+    if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+  }
+});
+
+window.addEventListener('hashchange', () => {
+  navDepth++;
+  closeDrawer();
+  render();
+  window.scrollTo(0, 0);
+});
+
+render();

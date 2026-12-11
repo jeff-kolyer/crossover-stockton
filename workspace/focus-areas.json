@@ -1,0 +1,43 @@
+[
+  {
+    "id": "community-cats",
+    "title": "Community Cats",
+    "description": "Through consciousness, we realize we've been part of the community cats' world all along. As awareness deepens, care becomes local, practical, and organized.",
+    "image": "/assets/community-cat.jpg",
+    "image_alt": "A tabby community cat sitting outdoors in dappled sunlight",
+    "featured_record_ids": [
+      "PUB-2026-001",
+      "PUB-2026-003",
+      "PUB-2026-002",
+      "DATA-2026-002"
+    ],
+    "current_focus": "We are examining how Stockton Municipal Code defines community cats alongside Ripon's restrictions on feeding stray and feral cats. Alongside public records analysis, we are exploring how practical tools—such as sighting logs, feeding consistency notes, and caregiver coordination—could support local care without exposing sensitive colony locations or personal details."
+  },
+  {
+    "id": "stray-dogs",
+    "title": "Street Dogs",
+    "description": "Connecting awareness of dogs' real circumstances in Stockton with practical care, shelter capacity, and accessible veterinary and rescue pathways.",
+    "image": "/assets/food.webp",
+    "image_alt": "Fresh water and kibble bowls prepared outdoors for dogs",
+    "featured_record_ids": [
+      "DATA-2026-002",
+      "NEWS-2026-011",
+      "RESC-2026-009",
+      "GOV-2026-007"
+    ],
+    "current_focus": "Following the receipt of 7,183 Animal Services field-call records and 2024–2025 kennel reports, we are validating the Animal Services Data Explorer, following up with Stockton Animal Services on volunteer and Doggie Day Out onboarding, and tracking Stockton shelter expansion and Canine Campus proposals."
+  },
+  {
+    "id": "pet-friendly-housing",
+    "title": "Pet-Friendly Housing",
+    "description": "Exploring the relationship between housing access, people, and their animals across emergency, transitional, and permanent housing in Stockton and San Joaquin County.",
+    "image": "/assets/shelter.webp",
+    "image_alt": "A person spending quiet time beside a companion dog",
+    "featured_record_ids": [
+      "CARE-2026-002",
+      "DATA-2026-001",
+      "EDT-2026-001"
+    ],
+    "current_focus": "We are documenting how housing barriers and pet restrictions contribute to animal abandonment and shelter intake, starting with St. Mary's Pathways pet-inclusive unit listings and San Joaquin County Point-in-Time survey data."
+  }
+]

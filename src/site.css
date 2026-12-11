@@ -2082,11 +2082,9 @@ p {
   border-radius: 12px;
   text-decoration: none;
   color: inherit;
-  transition: transform .18s, border-color .18s;
 }
 
 .practice-card:hover {
-  transform: translateY(-2px);
   border-color: #a0aa99;
 }
 
@@ -2120,11 +2118,6 @@ p {
   display: inline-block;
   vertical-align: -0.18em;
   flex-shrink: 0;
-  transition: transform .15s ease;
-}
-
-a:hover .ico-arrow {
-  transform: translateX(2px);
 }
 
 .nav-work {

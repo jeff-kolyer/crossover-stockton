@@ -17,7 +17,6 @@ test('editorial pages, sources, and tracker routes remain usable', async ({ page
     ['/community-animal-park', 'The Community Animal Park'],
     ['/community-cat', 'The Community Cat'],
     ['/ripon-dilemma', 'The Ripon Dilemma'],
-    ['/work', 'See clearly. Act locally.'],
     ['/about', 'How Crossover works in Stockton.']
   ]) {
     await page.goto(route);
@@ -31,20 +30,18 @@ test('editorial pages, sources, and tracker routes remain usable', async ({ page
   await expect(page.getByRole('heading', { name: 'Three possibilities.' })).toBeVisible();
   await expect(page.locator('main')).toContainText('Stewardship in practice.');
 
-  await page.goto('/workspace.html#pathways');
-  await expect(page.locator('#page')).toContainText('Tracked pathways');
-  await expect(page.locator('.site-header')).toContainText('Home');
-  await expect(page.locator('.site-header')).toContainText('The Work');
-  await expect(page.locator('.site-header')).not.toContainText('← The Work');
-  await expect(page.locator('#work-tabs a')).toHaveCount(3);
+  await page.goto('/workspace.html');
+  await expect(page.locator('#page')).toContainText('Reality Workspace');
+  await expect(page.locator('.ws-topbar')).toContainText('crossover');
+  await expect(page.locator('#ws-nav .ws-nav-item')).toHaveCount(7);
   await page.reload();
-  await expect(page.locator('#page')).toContainText('Tracked pathways');
-  await page.locator('#work-tabs a[href="#tasks"]').click();
+  await expect(page.locator('#page')).toContainText('Reality Workspace');
+  await page.locator('#page a[href="#tasks"]').first().click();
   await expect(page).toHaveURL(/workspace\.html#tasks$/);
   await expect(page.locator('#page')).toContainText('Tasks');
-  await page.locator('#work-tabs a[href="#evidence"]').click();
-  await expect(page).toHaveURL(/workspace\.html#evidence$/);
-  await expect(page.locator('#page')).toContainText('Evidence');
+  await page.goto('/workspace.html#records');
+  await expect(page).toHaveURL(/workspace\.html#records$/);
+  await expect(page.locator('#page')).toContainText('Record Explorer');
 });
 
 test('public navigation and layout fit each viewport', async ({ page }, testInfo) => {
@@ -58,32 +55,16 @@ test('public navigation and layout fit each viewport', async ({ page }, testInfo
     await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'About' })).toBeHidden();
     await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'The Work' }).click();
   }
-  await expect(page).toHaveURL(/\/work$/);
+  await expect(page).toHaveURL(/\/workspace\.html$/);
   const dimensions = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
-  expect(dimensions.scroll, `Public site overflows at ${testInfo.project.name}`).toBeLessThanOrEqual(dimensions.width + 1);
+  expect(dimensions.scroll, `Workspace overflows at ${testInfo.project.name}`).toBeLessThanOrEqual(dimensions.width + 1);
 
-  const publicHeader = await page.evaluate(() => {
-    const h = document.querySelector('.site-header')?.getBoundingClientRect();
-    const s = document.querySelector('.identity-text strong');
-    const a = document.querySelector('.public-nav a');
-    return {
-      height: Math.round(h?.height || 0),
-      brandFont: s ? getComputedStyle(s).fontSize : '',
-      navFont: a ? getComputedStyle(a).fontSize : ''
-    };
-  });
-  await page.goto('/workspace.html#pathways');
-  const workHeader = await page.evaluate(() => {
-    const h = document.querySelector('.site-header')?.getBoundingClientRect();
-    const s = document.querySelector('.identity-text strong');
-    const a = document.querySelector('.public-nav a');
-    return {
-      height: Math.round(h?.height || 0),
-      brandFont: s ? getComputedStyle(s).fontSize : '',
-      navFont: a ? getComputedStyle(a).fontSize : ''
-    };
-  });
-  expect(workHeader).toEqual(publicHeader);
+  await page.goto('/work');
+  await expect(page).toHaveURL(/\/workspace\.html$/);
+  await page.goto('/about');
+  await expect(page.locator('.site-header')).toBeVisible();
+  await page.goto('/workspace.html');
+  await expect(page.locator('.ws-topbar')).toBeVisible();
 });
 
 test('homepage links to Animal Services Explorer and CSV dataset is accessible', async ({ page, request }, testInfo) => {
@@ -93,7 +74,7 @@ test('homepage links to Animal Services Explorer and CSV dataset is accessible',
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Where ideas meet reality.' })).toBeVisible();
   const workLink = page.getByRole('link', { name: /Explore local work/i });
-  await expect(workLink).toHaveAttribute('href', '/work');
+  await expect(workLink).toHaveAttribute('href', '/workspace.html');
 
   await page.goto('/community-cat');
   await expect(page.getByRole('heading', { name: 'The Community Cat' })).toBeVisible();
@@ -153,18 +134,18 @@ test('homepage links to Animal Services Explorer and CSV dataset is accessible',
   expect(csvLines.length).toBe(7184);
   expect(csvLines[0]).toBe('"Date","Type","Subtype","Status","Resolution","ZIP","Animals"');
 
-  await page.goto('/workspace.html#pathways/p/PW-04/t/WORK-2026-011');
-  const taskExplorerLink = page.locator('#panel').getByRole('link', { name: 'Open Animal Services Explorer' });
+  await page.goto('/workspace.html#records/DATA-2026-002');
+  const taskExplorerLink = page.locator('#page').getByRole('link', { name: /Open Animal Services Explorer/ });
   await expect(taskExplorerLink).toBeVisible();
   await expect(taskExplorerLink).toHaveAttribute('href', '/explore/animal-care/');
 
-  await page.goto('/workspace.html#evidence');
-  await page.locator('#record-filter').selectOption('Crossover article');
-  await expect(page.locator('#record-results')).toContainText('The Community Cat');
-  await page.locator('#record-filter').selectOption('Proposal');
-  await expect(page.locator('#record-results')).toContainText('The Community Animal Park');
-  await page.locator('#record-filter').selectOption('All');
-  await page.locator('#record-q').fill('Community Cat');
-  await expect(page.locator('#record-results')).toContainText('PUB-2026-001');
+  await page.goto('/workspace.html#records');
+  await page.locator('[data-record-type]').selectOption('Crossover article');
+  await expect(page.locator('#page')).toContainText('The Community Cat');
+  await page.locator('[data-record-type]').selectOption('Proposal');
+  await expect(page.locator('#page')).toContainText('The Community Animal Park');
+  await page.locator('[data-record-type]').selectOption('all');
+  await page.locator('[data-record-search]').fill('Community Cat');
+  await expect(page.locator('#page')).toContainText('PUB-2026-001');
   expect(errors).toEqual([]);
 });

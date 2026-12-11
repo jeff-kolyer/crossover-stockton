@@ -1,12 +1,13 @@
 import { pages } from './pages.js';
 
 const $ = selector => document.querySelector(selector);
-const legacy = /^\/(help|pathways|tasks|evidence|evidence-room)(\/|$)/;
+const legacy = /^\/(work|help|pathways|tasks|evidence|evidence-room)(\/|$)/;
 
 function render() {
   const path = location.pathname.replace(/\/$/, '') || '/';
   if (legacy.test(path)) {
-    location.replace('/workspace.html#' + path.slice(1).replace(/^evidence-room/, 'evidence'));
+    const mapped = path.slice(1).replace(/^(work|help|pathways)(\/.*)?$/, 'overview').replace(/^evidence(-room)?\/r\//, 'records/').replace(/^evidence(-room)?$/, 'records');
+    location.replace('/workspace.html' + (mapped === 'overview' ? '' : '#' + mapped));
     return;
   }
   const page = pages[path] || pages['/'];

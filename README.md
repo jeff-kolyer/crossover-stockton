@@ -1,63 +1,41 @@
 # Crossover Stockton
 
-*From thinking to being. From separation to reality.*
+*From thinking to being. From scarcity to stewardship.*
 
-Crossover Stockton is an independent civic organization developing and verifying practical pathways to meet needs in Stockton, California. The local issue #61 draft leads with one scrolling story, The Animal Outside the Door. The Work and philosophy remain available as optional deeper reading; the working pathway tracker remains at `/workspace.html#help`.
-
-The Work page reads the committed pathway records. It marks the community-cat shelter idea as an uncommitted proposal linked to issue #60. Use the tracker for full evidence, stage calculations, and browser-local fieldwork edits. The previous prototype is preserved at `/preview/previous-prototype.html` for review. This redesign has not been published.
+Crossover Stockton is an independent civic organization in Stockton, California exploring the shift from evolutionary survival conditioning and scarcity toward conscious stewardship of existence. The public philosophy website lives at `/` (with `/crossover`, `/post-scarcity`, `/stewardship`, `/community-cat`, `/ripon-dilemma`, `/community-animal-park`, `/about`, and `/explore/animal-care/`), and **Reality Workspace** lives at `/workspace.html`.
 
 For the underlying philosophy behind this work, see [PHILOSOPHY.md](PHILOSOPHY.md).
 
-## How the tracker works
+## Reality Workspace
 
-The workspace at `/workspace.html` is organized into four counted sections in the top navigation bar (with **About & methodology** and Light/Dark appearance controls in the left menu drawer):
+`/workspace.html` is a public, read-only, full-screen operational workspace with a left sidebar (`Overview`, `Tasks`, `Calendar`, `Record Explorer`, and the three Focus Areas), global search, and a mobile drawer/search header:
 
-| Section | Role |
-|---|---|
-| **Help Today** (`/workspace.html#help`) | Surfaces only verified, repeatable routes ready for action today, with confirmed steps and an availability check under 48 hours old. |
-| **Pathways** (`/workspace.html#pathways`) | Tracks all prospective and active routes (`PW-*`) across **Cards**, **List** (default on phones `<= 700px`), and **Board** (default on desktop `> 700px`) views, with stage, contribution, and text filters. |
-| **Tasks** (`/workspace.html#tasks`) | Tracks concrete fieldwork, follow-ups, source reviews, and organization contacts (`WORK-*`) linked back to pathways and supporting evidence. |
-| **Evidence** (`/workspace.html#evidence`) | Searchable source catalog of public records, field activities, and work plans (`SHEL-*`, `GOV-*`, `CPRA-*`, `FLD-*`, `WORK-*`, etc.), including source links, custody history, and explicit limitations. |
+| Section | Route | Role |
+|---|---|---|
+| **Overview** | `/workspace.html#overview` | Aggregates focus-area previews, open tasks, calendar, recent activity, curated developments, and the Animal Services Data Explorer. |
+| **Focus Areas** | `/workspace.html#focus/<id>` | Three enduring areas (`community-cats`, `stray-dogs`, `pet-friendly-housing`) with stewardship descriptions, featured resources, current focus, and filtered tasks, calendar, developments, and records. |
+| **Tasks** | `/workspace.html#tasks` | Open and completed work (`WORK-*`), ordered by due date with undated work clearly indicated. |
+| **Calendar** | `/workspace.html#calendar` | Month view and agenda separating confirmed event dates from unscheduled planned activities. |
+| **Record Explorer** | `/workspace.html#records` | Searchable, filterable catalog of public records, Crossover articles, proposals, and datasets. |
 
-### Pathway states
+## Authoritative repository data (`workspace/`)
 
-Pathways move across four descriptive states — not a mandatory linear sequence:
+Five authoritative JSON files in `workspace/` serve as the single source of truth:
 
-- **Exploring** — Checking whether a practical, legitimate route to help exists.
-- **Blocked** — A documented specific obstacle to an otherwise viable contribution currently prevents participation. An unanswered application alone is a waiting task, not a Blocked pathway.
-- **Enabling** — Active work is underway to remove a bottleneck or clarify raw records.
-- **Established** — Confirmed open, repeatable, documented with clear steps, and verified within the last 48 hours.
+- `workspace/focus-areas.json` — `id`, `title`, `description`
+- `workspace/tasks.json` — `id`, `title`, `instructions`, `focus_ids`, `status`, `created_at`, `due_at`, `completed_at`, `related_record_ids`, `history`
+- `workspace/events.json` — `id`, `title`, `description`, `focus_ids`, `start_at`, `end_at`, `timezone`, `location`, `participation`, `confirmation_status`, `source`, `related_record_ids`
+- `workspace/watchlist.json` — `id`, `title`, `description`, `focus_ids`, `latest_development`, `last_checked`, `open_questions`, `related_record_ids`
+- `workspace/records.json` — `id`, `title`, `type`, `focus_ids`, `date`, `summary`, `sources`, `limitations`, `attachments`, `related_record_ids`
 
-### Example: Doggie Day Out / Stockton Animal Services
-
-Sending a volunteer application or asking Stockton Animal Services about **Doggie Day Out** is **evidence of an attempt** (`FLD-2026-002`, `FLD-2026-004`). Following up to confirm whether and how new volunteers can book an outing is a **task** (`WORK-2026-005`). Only after the route is confirmed accessible with usable steps and a fresh availability check does the **pathway** (`PW-01`) move from **Exploring** to **Established** and appear in **Help Today**.
-
-### Verification standard
-
-A published listing or video lead is not treated as proof of current access. **Help Today** currently starts with **0 verified pathways** — an honest operational state reflecting that advertised or reported avenues have not yet been verified as open and repeatable within the 48-hour freshness window. Each record in **Evidence** separates verified facts, unconfirmed leads, failed or unanswered attempts, and scope limitations.
-
-### Present scope
-
-Crossover can develop pathways for any kind of community need in Stockton without a fixed project or topic hierarchy. Existing street-dog and shelter-access records (`PW-01`, `PW-02`, `PW-04`) serve as the initial working cases.
-
-## Data and operation
-
-- **Authoritative repository data (`src/data/`)**:
-  - `pathways.json` — pathway records (`PW-*`), stages, criteria flags (`criteriaMet`), `linkedEvidence` IDs, `actionDetails`, and `checklist` references.
-  - `catalog-source.json` — `44` source records (`32` evidence, `5` activities, `7` tasks), validated against schemas in `src/schemas/`.
-  - `curated-records.json` — `9` curated records.
-  - `record-id-ledger.json` — maps all `53` source IDs to stable public display IDs.
-  - `tracker-config.json` — valid stages, contribution categories, and confidence scoring criteria.
-- **Generated build artifacts**: `scripts/build-streetwatch-data.mjs` compiles `public/data/records.json` and `src/generated/records.js` (`STREETWATCH_RECORDS`).
-- **Browser-local workspace edits**: Creating pathways, adding tasks, updating task statuses/pathway stages, saving field notes, and switching Light/Dark appearance persist in the user's browser `localStorage` (`crossover-field-work-1`, `crossover-field-prefs-1`, `crossover-field-source-1`) and do not write back to the Git repository. The **Refresh from GitHub** action in **About & methodology** can pull newer committed snapshots from `main`.
-- **Image credits**: See [docs/IMAGE_CREDITS.md](docs/IMAGE_CREDITS.md) for image attribution and license details.
+Markdown articles remain in `src/content/articles/` and datasets/explorers remain in `public/explore/animal-care/`. Build scripts compile `public/data/records.json` and `src/generated/articles.js` as derived artifacts.
 
 ## Development
 
 ```sh
 npm install
-npm run dev       # build StreetWatch data and start Vite dev server
+npm run dev       # build generated data and start Vite dev server
 npm run check:data
-npm run build     # validate catalog, build StreetWatch data, Vite production bundle + 404.html
-npm run test:ui   # run Playwright UI invariants across 9 desktop, tablet, and mobile viewports
+npm run build     # validate workspace JSON, build derived artifacts, Vite bundle + prerendered routes
+npm run test:ui   # run Playwright UI tests across 9 desktop, tablet, and mobile viewports
 ```

@@ -1,4 +1,3 @@
-import pathways from './data/pathways.json' with { type: 'json' };
 import { homePage } from './home.js';
 import { communityAnimalPark } from './article-park.js';
 import { articlePages } from './generated/articles.js';
@@ -204,7 +203,7 @@ function stewardship() {
               <p>Reimagining animal care as a shared community purpose.</p>
             </div>
           </a>
-          <a class="practice-card" href="/work">
+          <a class="practice-card" href="/workspace.html#focus/stray-dogs">
             <img src="/assets/dog-after-rescue.jpg" alt="Rescued dog resting peacefully with a caregiver" width="320" height="224" loading="lazy">
             <div>
               <h3>Caring for street dogs <span class="practice-arrow" aria-hidden="true">${arrowRight}</span></h3>
@@ -215,28 +214,18 @@ function stewardship() {
         <div class="reading">
           <p>We begin where we are, with what is real. Through the work, we discover what further work is needed.</p>
           <p><strong>From surviving existence to embracing its care.</strong></p>
-          <div class="actions" style="margin-top:24px"><a class="home-pill-primary" href="/work">Explore our work in Stockton ${arrowRight}</a></div>
+          <div class="actions" style="margin-top:24px"><a class="home-pill-primary" href="/workspace.html">Explore our work in Stockton ${arrowRight}</a></div>
         </div>
       </div>
     </section>
   `;
 }
 
-function work() {
-  const rows = pathways.map(pathway => `<a class="investigation-row" href="/workspace.html#pathways/p/${encodeURIComponent(pathway.id)}"><span class="status">${esc(pathway.stage)}</span><strong>${esc(pathway.title)}</strong><span class="investigation-org">${esc(pathway.org)}</span><span class="investigation-open">Open pathway <span aria-hidden="true">→</span></span></a>`).join('');
-  return intro('The Work · Stockton', 'See clearly. Act locally.', 'We observe how care is organized in Stockton, learn from those already doing the work, and discover where we can contribute.') +
-    `<section class="section editorial-section soft-band"><div class="wrap"><div class="reading"><h2>Pathways in progress.</h2><p>We explore how care already happens and develop new ways for people and technology to contribute.</p></div><div class="investigation-list">${rows}</div></div></section>` +
-    `<section class="section editorial-section"><div class="wrap reading"><h2>Explore the work.</h2><p>Follow our progress, see what we’ve learned, and discover what remains to be done.</p><div class="work-deep-links"><a href="/workspace.html#pathways">Pathways <span aria-hidden="true">→</span></a><a href="/workspace.html#tasks">Tasks <span aria-hidden="true">→</span></a><a href="/workspace.html#evidence">Evidence <span aria-hidden="true">→</span></a></div></div></section>`;
-}
-
 function about() {
-  return intro('About', 'How Crossover works in Stockton.', 'Crossover explores the shift from scarcity to stewardship, grounded in practical local work. Every pathway, task, and evidence record is kept separate so we never mistake an outreach attempt for care delivered.') +
-    section('', 'How pathways work', '<p>A pathway is a specific, practical way someone could make a difference in Stockton. Each pathway carries one of four stages:</p>' +
-      '<p><strong>Exploring</strong> — We are checking whether the contribution is needed, practical, and appropriate.</p>' +
-      '<p><strong>Blocked</strong> — A verified bottleneck stands in the way of an otherwise promising route.</p>' +
-      '<p><strong>Enabling</strong> — Preparatory work—such as reviewing 7,183 public field-call records—that helps clarify what is happening before direct action.</p>' +
-      '<p><strong>Established</strong> — Confirmed steps that have been verified firsthand or directly with the organization involved.</p>') +
-    section('soft-band', 'Tasks and evidence', '<p>Tasks track the concrete calls, visits, and record reviews still needed. Evidence holds the public documents, local reporting, and firsthand observations behind each claim—along with their limits.</p>' +
+  return intro('About', 'How Crossover works in Stockton.', 'Crossover explores the shift from thinking to being and from scarcity to stewardship, grounded in practical local work in Stockton, California.') +
+    section('', 'Reality Workspace', '<p>Our local work is organized in Reality Workspace across five authoritative JSON collections in GitHub: <strong>Focus Areas</strong>, <strong>Tasks</strong>, <strong>Calendar</strong>, <strong>Watchlist</strong>, and <strong>Records</strong>.</p>' +
+      '<p>Focus areas organize our attention across Community Cats, Stray Dogs, and Pet-Friendly Housing without artificial scores or completion stages. Every task, event, watch item, and record can connect to one or more focus areas.</p>') +
+    section('soft-band', 'Tasks and public records', '<p>Tasks track the concrete calls, visits, and record reviews still needed. Records hold the public documents, local reporting, datasets, and firsthand observations behind each claim—along with their limits.</p>' +
       `<p class="source-note">${external(repo, 'Browse the source repository')}</p>`) +
     section('', 'Contact on LinkedIn', `<p>Follow field updates, read notes from Stockton, or get in touch directly on LinkedIn.</p><p class="onward">${external('https://www.linkedin.com/in/jeff-kolyer', 'Connect with us on LinkedIn →')}</p>`);
 }
@@ -268,11 +257,6 @@ export const pages = {
     render: communityAnimalPark
   },
   ...Object.fromEntries(Object.entries(articlePages).map(([route, a]) => [route, { title: a.title, description: a.description, render: () => a.html }])),
-  '/work': {
-    title: 'The Work',
-    description: 'We observe how care is organized in Stockton, learn from those already doing the work, and discover where we can contribute.',
-    render: work
-  },
   '/about': {
     title: 'About',
     description: 'How Crossover works in Stockton: pathways, tasks, evidence, and how to get in touch.',

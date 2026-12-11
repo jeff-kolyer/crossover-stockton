@@ -10,7 +10,7 @@ export function homePage() {
         <p class="lead">Crossover explores how changes in consciousness and technology could enable us to move beyond the struggle for survival and make the care of existence itself our primary purpose.</p>
         <div class="actions">
           <a class="home-pill-primary" href="/crossover">Explore the idea ${arrowRight}</a>
-          <a class="home-pill-secondary" href="/work">Our work in Stockton ${arrowUpRight}</a>
+          <a class="home-pill-secondary" href="/workspace.html">Our work in Stockton ${arrowUpRight}</a>
         </div>
       </div>
     </section>
@@ -53,7 +53,7 @@ export function homePage() {
           <h2>Where ideas meet reality.</h2>
           <p>Putting our purpose into practice. In Stockton, California, we investigate unmet needs and develop practical ways to address them.</p>
           <div class="actions">
-            <a class="home-pill-primary" href="/work">Explore local work ${arrowUpRight}</a>
+            <a class="home-pill-primary" href="/workspace.html">Explore local work ${arrowUpRight}</a>
           </div>
         </div>
       </section>

@@ -1,81 +1,145 @@
 export const repo = 'https://github.com/jeff-kolyer/crossover-stockton';
-export const stageNames = ['Exploring','Blocked','Enabling','Established'];
-export const stages = {
-  Exploring: 'A possible route is being checked with the people who can confirm it.',
-  Blocked: 'A documented obstacle currently prevents someone from helping.',
-  Enabling: 'Work is underway to remove a specific obstacle.',
-  Established: 'A repeatable route has been demonstrated and documented.'
+
+export const statuses = {
+  open: 'Open',
+  in_progress: 'In progress',
+  waiting: 'Waiting',
+  done: 'Done'
 };
-export const statuses = {open:'Open',in_progress:'In progress',waiting:'Waiting',done:'Done'};
-export const taskIcons = {open:'circle',in_progress:'working',waiting:'waiting',done:'checkcircle'};
-export const typeNames = {source_review:'Source review',field_observation:'Field observation',organization_contact:'Organization contact',follow_up:'Follow-up'};
-export const sections = {help:'Help Today',pathways:'Pathways',tasks:'Tasks',evidence:'Evidence'};
-export const recordType = r => {
-  if (r.id.startsWith('WORK-')) return 'Task';
-  if (/^(FLD|PLAN)-/.test(r.id)) return 'Field observation';
-  if (/^(SHEL|GOV|CPRA)-/.test(r.id)) return 'Public record';
-  if (/^(NEWS|RESC|CARE)-/.test(r.id)) return 'External reporting';
-  if (r.kind === 'Proposal') return 'Proposal';
-  if (/^(EDT|ART)-/.test(r.id) || r.kind === 'Crossover article') return 'Crossover article';
-  return 'Public record';
+
+export const confirmationLabels = {
+  confirmed: 'Confirmed',
+  planned: 'Planned',
+  unscheduled: 'To be scheduled'
 };
-export const typeIcon = category => ({ Task: 'clipboard', 'Field observation': 'note' }[category] || 'file');
-const cardCopy = {
-  'PW-01': {match:'Volunteer at Stockton Animal Services', title:'Volunteer at the animal shelter', summary:'Check how volunteers can walk shelter dogs or take one out for the day.', image:'shelter', alt:'A volunteer beside a shelter dog', official:'GOV-2026-007'},
-  'PW-02': {match:'Direct kibble & clean water drop-off for street dogs', title:'Food and water for street dogs', summary:'Confirm what supplies are needed and how to get them to the dogs.', image:'food', alt:'Food being poured into bowls for dogs', official:'RESC-2026-005'},
-  'PW-04': {match:'Understanding the animal care gap', title:'Understanding the animal care gap', summary:'Explore 7,183 redacted field-call cases and 2024–2025 shelter statistics.', image:'desk', alt:'Records and a notebook laid out on a desk'}
-};
-export function presentation(p, seed) {
-  const entry=cardCopy[p.id];
-  if (!entry || entry.match!==p.title) return {title:p.title,summary:p.actionDetails?.whatNeeded || p.condition || '',image:null};
-  const sameCondition=seed?.pathways?.find(x=>x.id===p.id)?.condition===p.condition;
-  return {...entry,summary:sameCondition?entry.summary:(p.actionDetails?.whatNeeded||p.condition||'')};
-}
-export const freshWindow = 48*60*60000;
-export function checkedTime(p,sourceDate) {
-  const value=p.availabilityCheckedAt || p.lastCheckedAt || (p.criteriaMet?.recent?p.updatedAt:'');
-  const exact=Date.parse(value || '');
-  if (Number.isFinite(exact)) return exact;
-  if (p.freshness==='fresh' && Number.isFinite(p.freshMins) && p.freshMins>=0) return Date.parse(sourceDate)-p.freshMins*60000;
-  return NaN;
-}
-export function ready(p, sourceDate, now=Date.now()) {
-  if (p.stage!=='Established' || !p.criteriaMet?.steps || !(p.criteriaMet.confirmed || p.criteriaMet.completed) || !p.actionDetails?.howToHelp?.trim()) return false;
-  const age=now-checkedTime(p,sourceDate);
-  return age>=0 && age<freshWindow;
-}
-export function score(p, config) {
-  return (config.confidenceCriteria || []).reduce((n,c)=>n+(p.criteriaMet?.[c.key]?c.points:0),0);
-}
-export function prettyDate(s, short=false) {
+
+export function prettyDate(s, short = false) {
   if (!s || !/^\d{4}-\d{2}-\d{2}/.test(s)) return 'Undated';
-  const v=new Date(s.slice(0,10)+'T12:00:00Z');
-  return Number.isNaN(v.valueOf())?'Undated':v.toLocaleDateString('en-US',{month:'short',day:'numeric',...(short?{}:{year:'numeric'}),timeZone:'UTC'});
+  const v = new Date(s.slice(0, 10) + 'T12:00:00Z');
+  if (Number.isNaN(v.valueOf())) return 'Undated';
+  return v.toLocaleDateString('en-US', {
+    month: short ? 'short' : 'long',
+    day: 'numeric',
+    ...(short ? {} : { year: 'numeric' }),
+    timeZone: 'UTC'
+  });
 }
-const validDate = d => /^\d{4}-\d{2}-\d{2}/.test(d||'')?d:'';
-export function newest(records) {
-  return [...records].sort((a,b)=>validDate(b.date).localeCompare(validDate(a.date)) || a.id.localeCompare(b.id));
+
+export function monthLabel(year, month) {
+  const v = new Date(Date.UTC(year, month, 15));
+  return v.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
-export function normalizeTasks(catalog, ledger) {
-  const ids=new Map(ledger.entries.map(e=>[e.sourceId,e.displayId]));
-  return catalog.tasks.map(t=>({id:ids.get(t.id)||t.id,title:t.title,status:t.status,type:t.type,summary:t.list_context||'',instructions:t.instructions||'',basis:(t.basis_record_ids||[]).map(id=>ids.get(id)||id),started:t.started_at||'',completed:t.completed_at||'',url:t.artifact_url||'',urlLabel:t.artifact_label||''}));
+
+export function isoDate(year, month, day) {
+  return `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
-export function validSnapshot(data) {
-  if (!data || !/^[a-f0-9]{40}$/.test(data.sha) || !Array.isArray(data.config?.confidenceCriteria)) return false;
-  return ['pathways','tasks','records'].every(key=>Array.isArray(data[key]) && data[key].every(x=>x?.id && x?.title) && new Set(data[key].map(x=>x.id)).size===data[key].length);
+
+export function sortTasksByDueDate(list) {
+  return [...list].sort((a, b) => {
+    const aDone = a.status === 'done' ? 1 : 0;
+    const bDone = b.status === 'done' ? 1 : 0;
+    if (aDone !== bDone) return aDone - bDone;
+    if (a.due_at && b.due_at) return a.due_at.localeCompare(b.due_at);
+    if (a.due_at) return -1;
+    if (b.due_at) return 1;
+    return (b.created_at || '').localeCompare(a.created_at || '') || a.id.localeCompare(b.id);
+  });
 }
-async function readJSON(url,signal) {
-  const res=await fetch(url,{signal,cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer'});
-  if (!res.ok) throw new Error('Source returned '+res.status);
-  return res.json();
+
+export function buildCalendarMonth(year, month, events) {
+  const first = new Date(Date.UTC(year, month, 1));
+  const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  const prevMonthDays = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const startOffset = (first.getUTCDay() + 6) % 7;
+  const cells = [];
+
+  for (let i = startOffset - 1; i >= 0; i--) {
+    const d = prevMonthDays - i;
+    const prevM = month === 0 ? 11 : month - 1;
+    const prevY = month === 0 ? year - 1 : year;
+    cells.push({ day: d, iso: isoDate(prevY, prevM, d), outside: true, events: [] });
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const iso = isoDate(year, month, d);
+    const matching = events.filter(e => {
+      if (e.confirmation_status === 'unscheduled' || !e.start_at) return false;
+      const start = e.start_at.slice(0, 10);
+      const end = (e.end_at || e.start_at).slice(0, 10);
+      return iso >= start && iso <= end;
+    });
+    cells.push({ day: d, iso, outside: false, events: matching });
+  }
+  let nextDay = 1;
+  while (cells.length % 7 !== 0) {
+    const nextM = month === 11 ? 0 : month + 1;
+    const nextY = month === 11 ? year + 1 : year;
+    cells.push({ day: nextDay, iso: isoDate(nextY, nextM, nextDay), outside: true, events: [] });
+    nextDay++;
+  }
+  return cells;
 }
-export async function checkRepository(current,signal) {
-  const commit=await readJSON('https://api.github.com/repos/jeff-kolyer/crossover-stockton/commits/main',signal);
-  if (commit.sha===current.sha) return current;
-  if (!/^[a-f0-9]{40}$/.test(commit.sha)) throw new Error('Invalid source revision');
-  const base='https://raw.githubusercontent.com/jeff-kolyer/crossover-stockton/'+commit.sha+'/';
-  const [pathways,config,catalog,ledger,records]=await Promise.all(['src/data/pathways.json','src/data/tracker-config.json','src/data/catalog-source.json','src/data/record-id-ledger.json','public/data/records.json'].map(f=>readJSON(base+f,signal)));
-  const next={sha:commit.sha,asOf:commit.commit.committer.date,pathways,config,tasks:normalizeTasks(catalog,ledger),records};
-  if (!validSnapshot(next)) throw new Error('Incomplete source data');
-  return next;
+
+export function buildActivityFeed(records, tasks) {
+  const items = [];
+  for (const r of records) {
+    if (!r.date || !/^\d{4}-\d{2}-\d{2}/.test(r.date)) continue;
+    if (r.type === 'Task') continue;
+    items.push({
+      id: `rec-${r.id}`,
+      date: r.date.slice(0, 10),
+      title: r.title,
+      kind: r.type,
+      focus_ids: r.focus_ids || [],
+      href: `#records/${encodeURIComponent(r.id)}`,
+      meta: r.publisher || ''
+    });
+  }
+  for (const t of tasks) {
+    for (const h of t.history || []) {
+      if (!h.date || !/^\d{4}-\d{2}-\d{2}/.test(h.date)) continue;
+      items.push({
+        id: `task-${t.id}-${h.date}-${h.status}`,
+        date: h.date.slice(0, 10),
+        title: h.status === 'done' ? `${t.title} — completed` : t.title,
+        kind: 'Task update',
+        focus_ids: t.focus_ids || [],
+        href: `#tasks/${encodeURIComponent(t.id)}`,
+        meta: h.note || statuses[h.status] || h.status
+      });
+    }
+  }
+  return items.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
+}
+
+export function globalSearchWorkspace(query, { focusAreas, tasks, events, watchlist, records }) {
+  const q = String(query || '').trim().toLowerCase();
+  if (!q) return [];
+  const results = [];
+
+  for (const fa of focusAreas) {
+    if (`${fa.id} ${fa.title} ${fa.description} ${fa.current_focus || ''}`.toLowerCase().includes(q)) {
+      results.push({ kind: 'Focus Area', title: fa.title, meta: 'Focus area', href: `#focus/${encodeURIComponent(fa.id)}`, focus_ids: [fa.id] });
+    }
+  }
+  for (const t of tasks) {
+    if (`${t.id} ${t.title} ${t.summary || ''} ${t.instructions || ''}`.toLowerCase().includes(q)) {
+      results.push({ kind: 'Task', title: t.title, meta: `${statuses[t.status] || t.status} · ${t.id}`, href: `#tasks/${encodeURIComponent(t.id)}`, focus_ids: t.focus_ids });
+    }
+  }
+  for (const e of events) {
+    if (`${e.id} ${e.title} ${e.description || ''} ${e.location || ''}`.toLowerCase().includes(q)) {
+      results.push({ kind: 'Calendar', title: e.title, meta: e.start_at ? prettyDate(e.start_at) : 'To be scheduled', href: `#calendar/${encodeURIComponent(e.id)}`, focus_ids: e.focus_ids });
+    }
+  }
+  for (const w of watchlist) {
+    if (`${w.id} ${w.title} ${w.description || ''} ${w.latest_development || ''}`.toLowerCase().includes(q)) {
+      results.push({ kind: 'Development', title: w.title, meta: `Last checked ${prettyDate(w.last_checked, true)}`, href: `#watchlist/${encodeURIComponent(w.id)}`, focus_ids: w.focus_ids });
+    }
+  }
+  for (const r of records) {
+    if (`${r.id} ${r.originalId || ''} ${r.title} ${r.type} ${r.publisher || ''} ${r.summary || ''}`.toLowerCase().includes(q)) {
+      results.push({ kind: r.type, title: r.title, meta: `${r.id}${r.date ? ' · ' + prettyDate(r.date, true) : ''}`, href: `#records/${encodeURIComponent(r.id)}`, focus_ids: r.focus_ids });
+    }
+  }
+  return results;
 }

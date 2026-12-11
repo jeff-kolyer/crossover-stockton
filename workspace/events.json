@@ -1,0 +1,62 @@
+[
+  {
+    "id": "EVT-2027-001",
+    "title": "Animal Balance scheduled Stockton spay/neuter clinic",
+    "description": "Three-day scheduled spay/neuter clinic listed by Animal Balance in Stockton.",
+    "focus_ids": [
+      "community-cats",
+      "stray-dogs"
+    ],
+    "start_at": "2027-02-26",
+    "end_at": "2027-02-28",
+    "timezone": "America/Los_Angeles",
+    "location": "Stockton, CA",
+    "participation": "monitoring",
+    "confirmation_status": "confirmed",
+    "source": "https://www.animalbalance.org/",
+    "related_record_ids": [
+      "CARE-2027-001",
+      "GOV-2026-001"
+    ]
+  },
+  {
+    "id": "EVT-2026-001",
+    "title": "St. Mary's field visit",
+    "description": "Planned visit to St. Mary's Dining Room / Pathways to understand pet-inclusive shelter access and street dog needs.",
+    "focus_ids": [
+      "pet-friendly-housing",
+      "stray-dogs"
+    ],
+    "start_at": null,
+    "end_at": null,
+    "timezone": "America/Los_Angeles",
+    "location": "Stockton, CA",
+    "participation": "planned",
+    "confirmation_status": "unscheduled",
+    "source": null,
+    "related_record_ids": [
+      "CARE-2026-002",
+      "WORK-2026-002"
+    ]
+  },
+  {
+    "id": "EVT-2026-002",
+    "title": "Doggie Day Out inquiry & volunteer follow-up",
+    "description": "Pending follow-up with Stockton Animal Services on volunteer onboarding and Doggie Day Out scheduling.",
+    "focus_ids": [
+      "stray-dogs"
+    ],
+    "start_at": null,
+    "end_at": null,
+    "timezone": "America/Los_Angeles",
+    "location": "Stockton Animal Services",
+    "participation": "planned",
+    "confirmation_status": "unscheduled",
+    "source": null,
+    "related_record_ids": [
+      "GOV-2026-007",
+      "FLD-2026-004",
+      "WORK-2026-005"
+    ]
+  }
+]

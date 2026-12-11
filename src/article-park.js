@@ -124,6 +124,6 @@ export function communityAnimalPark() {
       <p>Land, zoning, clinical staff, and future AI/robotics support verified against real budgets.</p>
     </div>
   </div>
-  <p class="onward"><a href="/stewardship">Back to Stewardship →</a> &nbsp;·&nbsp; <a href="/work">See the Stockton work →</a></p>
+  <p class="onward"><a href="/stewardship">Back to Stewardship →</a> &nbsp;·&nbsp; <a href="/workspace.html">Open Reality Workspace →</a></p>
 </div></section>`;
 }

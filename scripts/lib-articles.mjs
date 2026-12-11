@@ -100,15 +100,45 @@ function renderArticleHtml(meta, body) {
   return `${hero}\n${bodyHtml}\n${footer}`;
 }
 
+function renderWorkspaceBodyHtml(body) {
+  const sections = [];
+  let current = { heading: null, lines: [] };
+  for (const line of body.split(/\r?\n/)) {
+    if (line.startsWith('## ')) {
+      if (current.heading || current.lines.some(l => l.trim())) sections.push(current);
+      current = { heading: line.slice(3).trim(), lines: [] };
+    } else {
+      current.lines.push(line);
+    }
+  }
+  if (current.heading || current.lines.some(l => l.trim())) sections.push(current);
+  return sections.map(s => {
+    const h2 = s.heading ? `<h2>${esc(s.heading)}</h2>` : '';
+    return `${h2}${renderBlocks(s.lines)}`;
+  }).join('\n');
+}
+
 export async function loadMarkdownArticles(dir = 'src/content/articles') {
   const files = (await readdir(dir)).filter(f => f.endsWith('.md')).sort();
   const pages = {};
+  const workspaceArticles = {};
   const records = [];
   for (const file of files) {
     const raw = await readFile(`${dir}/${file}`, 'utf8');
     const { meta, body } = parseFrontmatter(raw);
     const html = renderArticleHtml(meta, body);
+    const bodyHtml = renderWorkspaceBodyHtml(body);
     pages[meta.slug] = { title: meta.title, description: meta.lead, html };
+    workspaceArticles[meta.id] = {
+      id: meta.id,
+      slug: meta.slug,
+      title: meta.title,
+      lead: meta.lead,
+      date: meta.date,
+      dateDisplay: meta.dateDisplay,
+      location: meta.location,
+      bodyHtml
+    };
     records.push({
       id: meta.id,
       title: meta.title,
@@ -131,5 +161,5 @@ export async function loadMarkdownArticles(dir = 'src/content/articles') {
       originalId: `MD-${file.replace(/\.md$/, '').toUpperCase()}`
     });
   }
-  return { pages, records };
+  return { pages, workspaceArticles, records };
 }

@@ -1,20 +1,17 @@
 import { test, expect } from '@playwright/test';
 
-test('workspace loads Pathways by default, displays all three counted tabs, and fits every viewport without overflow', async ({ page }, testInfo) => {
+test('Reality Workspace full-screen shell, navigation, and global search work without overflow', async ({ page }, testInfo) => {
   await page.goto('/workspace.html');
-  await expect(page).toHaveTitle('Pathways · Crossover Stockton');
-  await expect(page.locator('.site-header')).toContainText('crossover');
-  await expect(page.locator('.site-header')).toContainText('The Work');
+  await expect(page).toHaveTitle('Reality Workspace · Crossover');
+  await expect(page.getByRole('heading', { name: 'Reality Workspace' })).toBeVisible();
+  await expect(page.locator('body')).not.toContainText('New note');
 
-  // Three counted tabs: Pathways (3), Open Tasks (9), Evidence (60)
-  await expect(page.locator('#work-tabs a')).toHaveCount(3);
-  await expect(page.locator('#work-tabs')).toContainText('3');
-  await expect(page.locator('#work-tabs')).toContainText('9');
-  await expect(page.locator('#work-tabs')).toContainText('60');
-
-  // Pathways board renders all 3 pathway cards and the first is visible
-  await expect(page.locator('.path-card')).toHaveCount(3);
-  await expect(page.locator('.path-card').first()).toBeVisible();
+  // Overview focus cards and Animal Services Data Explorer link
+  await expect(page.locator('.ws-focus-card')).toHaveCount(3);
+  await expect(page.locator('#page')).toContainText('Community Cats');
+  await expect(page.locator('#page')).toContainText('Street Dogs');
+  await expect(page.locator('#page')).toContainText('Pet-Friendly Housing');
+  await expect(page.locator('#page a[href="/explore/animal-care/"]').first()).toBeVisible();
 
   const width = testInfo.project.use.viewport!.width;
   const size = await page.evaluate(() => ({
@@ -23,89 +20,80 @@ test('workspace loads Pathways by default, displays all three counted tabs, and 
   }));
   expect(size.scroll, `Page overflows at ${width}px`).toBeLessThanOrEqual(size.viewport + 1);
 
-  const navFit = await page.evaluate(() => {
-    const nav = document.getElementById('work-tabs');
-    if (!nav) return null;
-    const items = Array.from(nav.querySelectorAll('a'));
-    const clipped = items.some((el) => el.scrollWidth > el.clientWidth + 1);
-    return { scroll: nav.scrollWidth, client: nav.clientWidth, clipped };
-  });
-  expect(navFit).not.toBeNull();
-  expect(navFit!.scroll, `Work tabs overflow at ${width}px`).toBeLessThanOrEqual(navFit!.client + 1);
-  expect(navFit!.clipped, `Work tab clipped at ${width}px`).toBe(false);
+  if (width < 900) {
+    // Mobile: hamburger drawer and autofocus global search overlay
+    await page.locator('#ws-menu-btn').click();
+    await expect(page.locator('#ws-sidebar')).toHaveClass(/is-open/);
+    await page.locator('#ws-nav a[href="#focus/community-cats"]').click();
+    await expect(page).toHaveURL(/workspace\.html#focus\/community-cats$/);
+    await expect(page.locator('#ws-sidebar')).not.toHaveClass(/is-open/);
+
+    await page.locator('#ws-mobile-search-btn').click();
+    await expect(page.locator('#ws-search-overlay')).toBeVisible();
+    await expect(page.locator('#ws-mobile-search-input')).toBeFocused();
+    await page.locator('#ws-mobile-search-input').fill('Ripon');
+    await expect(page).toHaveURL(/workspace\.html#search$/);
+    await expect(page.locator('#page')).toContainText('The Ripon Dilemma');
+  } else {
+    // Desktop: Crossover brand link to /, Reality Workspace pill, persistent sidebar, and global search
+    await expect(page.locator('.ws-brand')).toHaveAttribute('href', '/');
+    await expect(page.locator('.ws-topbar-pill')).toHaveText('Reality Workspace');
+    await expect(page.locator('#ws-nav .ws-nav-item')).toHaveCount(7);
+    await page.locator('#ws-global-search').fill('Ripon');
+    await expect(page).toHaveURL(/workspace\.html#search$/);
+    await expect(page.locator('#page')).toContainText('The Ripon Dilemma');
+  }
 });
 
-test('Evidence -> record panel Back & Close preserve scroll and opener focus', async ({ page }) => {
-  await page.goto('/workspace.html#evidence');
-  await expect(page).toHaveURL(/workspace\.html#evidence$/);
-  await expect(page).toHaveTitle('Evidence · Crossover Stockton');
-  await expect(page.locator('#record-results')).toContainText('60 records');
+test('Focus area pages, Tasks, Calendar, and legacy redirects work cleanly', async ({ page }) => {
+  await page.goto('/workspace.html#focus/community-cats');
+  await expect(page.locator('[data-action="back"]')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Community Cats');
+  await expect(page.locator('#page')).toContainText('Featured articles & resources');
+  await expect(page.locator('#page')).toContainText('Current Focus');
+  await expect(page.locator('#page')).toContainText('Tasks & Calendar');
+  await expect(page.locator('#page')).toContainText('The Community Cat');
 
-  await page.evaluate(() => window.scrollTo(0, 320));
-  const savedScroll = await page.evaluate(() => window.scrollY);
-  expect(savedScroll).toBeGreaterThan(100);
+  // Opening an article from inside the workspace renders it within the workspace shell
+  await page.locator('#page a[href="#records/PUB-2026-001"]').first().click();
+  await expect(page).toHaveURL(/workspace\.html#records\/PUB-2026-001$/);
+  await expect(page.locator('#page [data-action="back"]')).toBeVisible();
+  await expect(page.locator('#page .ws-public-link')).toHaveAttribute('href', '/community-cat');
+  await expect(page.locator('#page .ws-article-body')).toContainText('Section 6.04.020');
+  await expect(page.locator('#page')).toContainText('Related tasks');
 
-  const firstRecordLink = page.locator('#record-results a[href^="#evidence/r/"]').nth(2);
-  await firstRecordLink.evaluate((el) => (el as HTMLElement).focus({ preventScroll: true }));
-  await firstRecordLink.click();
-  await expect(page.locator('#panel')).toBeVisible();
-  await expect(page.locator('#work-tabs')).toBeHidden();
-  await expect(page.locator('#panel [data-action="back"]')).toBeVisible();
-  await expect(page.locator('#panel [data-action="close"]')).toBeVisible();
+  // Tasks view & search
+  await page.goto('/workspace.html#tasks');
+  await expect(page).toHaveTitle('Tasks · Reality Workspace');
+  await expect(page.locator('#page')).toContainText('9 open');
+  await page.locator('[data-task-search]').fill('CBS');
+  await expect(page.locator('#page')).toContainText('Contact CBS reporter Charlie Lapastora');
+  await page.locator('a[href="#tasks/WORK-2026-007"]').click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Contact CBS reporter Charlie Lapastora');
+  await expect(page.locator('#page')).toContainText('Instructions');
+  await expect(page.locator('#page')).toContainText('Related records');
 
-  await page.locator('#panel [data-action="back"]').click();
-  await expect(page.locator('#panel')).toBeHidden();
-  await expect(page.locator('#work-tabs')).toBeVisible();
-  expect(Math.abs((await page.evaluate(() => window.scrollY)) - savedScroll)).toBeLessThanOrEqual(5);
+  // Calendar view distinguishes confirmed vs unscheduled
+  await page.goto('/workspace.html#calendar');
+  await expect(page.locator('#page')).toContainText('Confirmed & Upcoming');
+  await expect(page.locator('#page')).toContainText('Animal Balance scheduled Stockton spay/neuter clinic');
+  await expect(page.locator('#page')).toContainText('To be scheduled');
+  await expect(page.locator('#page')).toContainText("St. Mary's field visit");
 
-  await firstRecordLink.evaluate((el) => (el as HTMLElement).focus({ preventScroll: true }));
-  await firstRecordLink.click();
-  await expect(page.locator('#panel')).toBeVisible();
-  await page.locator('#panel [data-action="close"]').click();
-  await expect(page.locator('#panel')).toBeHidden();
-  await expect(page).toHaveTitle('Evidence · Crossover Stockton');
-  await expect(firstRecordLink).toBeFocused();
-  expect(Math.abs((await page.evaluate(() => window.scrollY)) - savedScroll)).toBeLessThanOrEqual(5);
+  // Legacy evidence link redirects cleanly to records
+  await page.goto('/workspace.html#evidence/r/SHEL-2024-001');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('2024 animal intake and outcome report');
+  await expect(page.locator('#page')).toContainText('SHEL-2024-001');
 });
 
-test('pathway -> linked record traversal, direct evidence links, and Tasks search work cleanly', async ({ page }) => {
-  await page.goto('/workspace.html#pathways');
-
-  // Open PW-01 and follow linked evidence FLD-2026-002
-  await page.locator('a[href="#pathways/p/PW-01"]').first().click();
-  await expect(page).toHaveURL(/workspace\.html#pathways\/p\/PW-01$/);
-  await expect(page.locator('#panel-title')).toHaveText('Volunteer at Stockton Animal Services');
-  await page.locator('#panel a[href$="/r/FLD-2026-002"]').click();
-  await expect(page.locator('#panel')).toContainText('FLD-2026-002');
-  await page.locator('#panel [data-action="back"]').click();
-  await expect(page.locator('#panel-title')).toHaveText('Volunteer at Stockton Animal Services');
-  await page.locator('#panel a[href$="/r/FLD-2026-002"]').click();
-  await page.locator('#panel [data-action="close"]').click();
-  await expect(page.locator('#panel')).toBeHidden();
-  await expect(page).toHaveTitle('Pathways · Crossover Stockton');
-
-  // Direct evidence link in fresh navigation: Back and Close both return to Evidence
-  await page.goto('/workspace.html#evidence/r/SHEL-2024-001');
-  await expect(page.locator('#panel')).toBeVisible();
-  await expect(page.locator('#panel [data-action="back"]')).toBeVisible();
-  await expect(page.locator('#panel [data-action="close"]')).toBeVisible();
-  await expect(page.locator('#panel')).toContainText('2024 animal intake and outcome report');
-  await page.locator('#panel [data-action="back"]').click();
-  await expect(page.locator('#panel')).toBeHidden();
-  await expect(page).toHaveURL(/workspace\.html#evidence$/);
-  await expect(page.locator('#record-results')).toContainText('60 records');
-
-  await page.goto('/workspace.html#evidence/r/SHEL-2024-001');
-  await page.locator('#panel [data-action="close"]').click();
-  await expect(page.locator('#panel')).toBeHidden();
-  await expect(page).toHaveURL(/workspace\.html#evidence$/);
-  await expect(page.locator('#record-results')).toContainText('60 records');
-
-  // Tasks tab and search filter
-  await page.locator('#work-tabs a[href="#tasks"]').click();
-  await expect(page).toHaveURL(/workspace\.html#tasks$/);
-  await expect(page.locator('#task-results')).toContainText('11 tasks');
-  await page.locator('#task-q').fill('CBS');
-  await expect(page.locator('#task-results')).toContainText('1 task');
-  await expect(page.locator('#task-results')).toContainText('CBS');
+test('Record Explorer filter and search work cleanly', async ({ page }) => {
+  await page.goto('/workspace.html#records');
+  await expect(page).toHaveTitle('Record Explorer · Reality Workspace');
+  await page.locator('[data-record-type]').selectOption('Crossover article');
+  await expect(page.locator('#page')).toContainText('The Community Cat');
+  await page.locator('[data-record-type]').selectOption('Proposal');
+  await expect(page.locator('#page')).toContainText('The Community Animal Park');
+  await page.locator('[data-record-type]').selectOption('all');
+  await page.locator('[data-record-search]').fill('Community Cat');
+  await expect(page.locator('#page')).toContainText('PUB-2026-001');
 });
