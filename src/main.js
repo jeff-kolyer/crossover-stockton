@@ -49,6 +49,9 @@ let activityFocus = 'all';
 let globalQuery = '';
 
 const icons = {
+  focus: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>',
+  tasks: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  calendar: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>',
   cat: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/></svg>',
   dog: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5.172C10 3.782 8.423 2.679 6.5 3c-2.823.47-4.113 6.006-4 7 .08.703 1.725 1.722 3.656 1 1.261-.472 1.96-1.45 2.344-2.5"/><path d="M14.267 5.172c0-1.39 1.577-2.493 3.5-2.172 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/><path d="M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444c0-1.061-.162-2.2-.493-3.309"/></svg>',
   home: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
@@ -175,9 +178,9 @@ function renderOverview() {
   const unscheduled = events.filter(e => e.confirmation_status === 'unscheduled');
 
   const tools = [
-    { href: '/explore/animal-care/', title: 'Animal Services Explorer', meta: 'Intake, outcome, and shelter capacity data', featured: true },
-    { href: '#records/SHEL-2024-001', title: '2024 animal intake and outcome report', meta: 'SHEL-2024-001 · Municipal report' },
-    { href: '#records/PUB-2026-001', title: 'The Community Cat', meta: 'Crossover article · Municipal code' }
+    { href: '/explore/animal-care/', title: 'Animal Services Data Explorer', meta: 'Interactive 2024–2025 kennel reports and 7,183 field-call records', featured: true },
+    { href: '#watchlist/WATCH-002', title: 'Stockton Shelter Expansion', meta: 'Expected spring 2027 opening · Checked Nov 10' },
+    { href: '#records/PUB-2026-001', title: 'The Community Cat', meta: 'Crossover article · Municipal Code Section 6.04.020' }
   ];
 
   return `
@@ -186,33 +189,45 @@ function renderOverview() {
         <h1>Reality Workspace</h1>
         <p class="ws-subtitle">Operational workspace for Crossover in Stockton, California.</p>
       </div>
-      <div class="ws-quick-links" aria-label="Workspace quick links">
-        <a class="ws-quick-pill" href="#tasks">${openTasks.length} Open Tasks</a>
-        <a class="ws-quick-pill" href="#calendar">${events.length} Calendar Items</a>
-        <a class="ws-quick-pill" href="#records">${records.length} Records</a>
-        <a class="ws-quick-pill ws-quick-pill--warm" href="/explore/animal-care/">Data Explorer ↗</a>
+      <div class="ws-head-right">
+        <div class="ws-head-month"><span class="ws-gold-dot" aria-hidden="true"></span><span>${esc(monthLabel(calYear, calMonth))}</span></div>
+        <div class="ws-quick-links" aria-label="Workspace summary">
+          <a class="ws-stat-pill" href="#focus/community-cats">${icons.focus || ''}<span>${focusAreas.length} Focus Areas</span></a>
+          <a class="ws-stat-pill" href="#tasks">${icons.tasks || ''}<span>${openTasks.length} Open Tasks</span></a>
+          <a class="ws-stat-pill" href="#calendar">${icons.calendar || ''}<span>${events.length} Calendar</span></a>
+          <a class="ws-stat-pill" href="#records">${icons.file}<span>${records.length} Records</span></a>
+        </div>
       </div>
     </div>
 
     <section class="ws-section" aria-labelledby="ov-focus-heading">
+      <div class="ws-section-head">
+        <h2 id="ov-focus-heading">Focus Areas</h2>
+      </div>
       <div class="ws-focus-cards">
         ${focusAreas.map(fa => {
           const featured = (fa.featured_record_ids || []).slice(0, 3).map(id => recordMap.get(id)).filter(Boolean);
+          const faOpenCount = tasks.filter(t => t.focus_ids.includes(fa.id) && t.status !== 'done').length;
+          const faRecCount = records.filter(r => r.focus_ids.includes(fa.id)).length;
           return `
             <article class="ws-focus-card">
               <a class="ws-focus-img-link" href="#focus/${encodeURIComponent(fa.id)}">
                 <img src="${esc(fa.image)}" alt="${esc(fa.image_alt || fa.title)}" width="640" height="360" loading="lazy">
               </a>
               <div class="ws-focus-card-body">
-                <h3><a href="#focus/${encodeURIComponent(fa.id)}"><span class="ws-focus-badge">${focusIcons[fa.id] || ''}</span><span>${esc(fa.title)}</span></a></h3>
+                <h3><a href="#focus/${encodeURIComponent(fa.id)}">${esc(fa.title)}</a></h3>
                 <p>${esc(fa.description)}</p>
-                <div class="ws-focus-links">
+                <div class="ws-focus-bullets">
                   ${featured.map(r => `
-                    <a class="ws-mini-link" href="${!workspaceArticles[r.id] && r.link && r.link.startsWith('/') ? esc(r.link) : '#records/' + encodeURIComponent(r.id)}">
+                    <a class="ws-bullet-link" href="${!workspaceArticles[r.id] && r.link && r.link.startsWith('/') ? esc(r.link) : '#records/' + encodeURIComponent(r.id)}">
+                      <span aria-hidden="true">•</span>
                       <span>${esc(r.title)}</span>
-                      ${icons.chevron}
                     </a>
                   `).join('')}
+                </div>
+                <div class="ws-focus-foot">
+                  <span>${faOpenCount} open ${faOpenCount === 1 ? 'task' : 'tasks'} · ${faRecCount} records</span>
+                  <a href="#focus/${encodeURIComponent(fa.id)}">Open ${icons.arrowRight}</a>
                 </div>
               </div>
             </article>
@@ -228,18 +243,18 @@ function renderOverview() {
           <span class="ws-count ws-count--warm">${openTasks.length} open</span>
         </div>
         <div class="ws-card-body">
-          <div class="ws-list">
+          <div class="ws-task-list">
             ${openTasks.slice(0, 5).map(t => `
-              <a class="ws-row" href="#tasks/${encodeURIComponent(t.id)}">
-                <div>
+              <a class="ws-task-item" href="#tasks/${encodeURIComponent(t.id)}">
+                <span class="ws-task-check" aria-hidden="true"></span>
+                <div class="ws-task-body">
                   <strong>${esc(t.title)}</strong>
-                  <span class="ws-meta">${t.due_at ? 'Due ' + esc(prettyDate(t.due_at, true)) : 'Undated'} · ${t.focus_ids.map(id => esc(focusMap.get(id)?.title || id)).join(', ')}</span>
+                  <span class="ws-meta">${esc(statuses[t.status] || t.status)}${t.due_at ? ' · Due ' + esc(prettyDate(t.due_at, true)) : ''} · ${t.focus_ids.map(id => esc(focusMap.get(id)?.title || id)).join(', ')}</span>
                 </div>
-                <span class="ws-row-arrow">${icons.chevron}</span>
               </a>
             `).join('')}
           </div>
-          <div class="ws-card-foot"><a href="#tasks">View all tasks ${icons.arrowRight}</a></div>
+          <div class="ws-card-foot"><a href="#tasks">View all ${tasks.length} tasks ${icons.arrowRight}</a></div>
         </div>
       </section>
 
@@ -248,30 +263,18 @@ function renderOverview() {
           <h2 id="ov-cal-heading"><a href="#calendar">Calendar &amp; Upcoming</a></h2>
         </div>
         <div class="ws-card-body">
-          <div class="ws-cal-split">
-            ${renderCalendarWidget(true)}
-            <div class="ws-cal-upcoming">
-              <span class="ws-sublabel">Upcoming</span>
+          ${renderCalendarWidget(true)}
+          ${confirmedUpcoming.length ? `
+            <div class="ws-cal-sub">
+              <span class="ws-sublabel">Next confirmed</span>
               ${confirmedUpcoming.map(e => `
-                <a class="ws-upcoming-row" href="#calendar/${encodeURIComponent(e.id)}">
-                  <span class="ws-date-box">${esc(prettyDate(e.start_at, true))}</span>
-                  <div>
-                    <strong>${esc(e.title)}</strong>
-                    <span class="ws-meta">${esc(prettyDate(e.start_at))}${e.end_at && e.end_at !== e.start_at ? ' – ' + esc(prettyDate(e.end_at)) : ''}</span>
-                  </div>
-                </a>
-              `).join('')}
-              ${unscheduled.map(e => `
-                <a class="ws-upcoming-row" href="#calendar/${encodeURIComponent(e.id)}">
-                  <span class="ws-date-box ws-date-box--muted">TBD</span>
-                  <div>
-                    <strong>${esc(e.title)}</strong>
-                    <span class="ws-meta">To be scheduled</span>
-                  </div>
+                <a class="ws-cal-highlight" href="#calendar/${encodeURIComponent(e.id)}">
+                  <strong>${esc(e.title)}</strong>
+                  <span>${esc(prettyDate(e.start_at))}${e.end_at && e.end_at !== e.start_at ? ' – ' + esc(prettyDate(e.end_at)) : ''} · ${esc(e.location)}</span>
                 </a>
               `).join('')}
             </div>
-          </div>
+          ` : ''}
           <div class="ws-card-foot"><a href="#calendar">Open full calendar ${icons.arrowRight}</a></div>
         </div>
       </section>
@@ -281,15 +284,14 @@ function renderOverview() {
           <h2 id="ov-act-heading"><a href="#activity">Recent Activity</a></h2>
         </div>
         <div class="ws-card-body">
-          <div class="ws-list">
+          <div class="ws-timeline">
             ${recent.map(item => `
-              <a class="ws-act-row" href="${esc(item.href)}">
-                <span class="ws-act-date">${esc(prettyDate(item.date, true))}</span>
-                <div>
+              <a class="ws-timeline-item" href="${esc(item.href)}">
+                <span class="ws-timeline-dot" aria-hidden="true"></span>
+                <div class="ws-timeline-body">
                   <strong>${esc(item.title)}</strong>
-                  <span class="ws-meta">${esc(item.kind)}${item.focus_ids.length ? ' · ' + item.focus_ids.map(id => esc(focusMap.get(id)?.title || id)).join(', ') : ''}</span>
+                  <span class="ws-meta">${esc(prettyDate(item.date, true))} · ${esc(item.kind)}${item.focus_ids.length ? ' · ' + item.focus_ids.map(id => esc(focusMap.get(id)?.title || id)).join(', ') : ''}</span>
                 </div>
-                <span class="ws-row-arrow">${icons.chevron}</span>
               </a>
             `).join('')}
           </div>
@@ -297,9 +299,9 @@ function renderOverview() {
         </div>
       </section>
 
-      <section class="ws-card ws-card--wide ws-tools-strip" aria-labelledby="ov-tools-heading">
+      <section class="ws-section ws-card--wide" aria-labelledby="ov-tools-heading">
         <div class="ws-tools-strip-head">
-          <h2 id="ov-tools-heading"><a href="#records">Tools / Key Links</a></h2>
+          <h2 id="ov-tools-heading"><a href="#records">Research Tools, Developments &amp; Records</a></h2>
           <a class="ws-head-link" href="#records">Record Explorer (${records.length}) ${icons.arrowRight}</a>
         </div>
         <div class="ws-tools-row">
@@ -351,50 +353,31 @@ function renderFocusAreaPage(focusId) {
   const faActivity = activityFeed.filter(a => a.focus_ids.includes(fa.id)).slice(0, 6);
   const featured = (fa.featured_record_ids || []).map(id => recordMap.get(id)).filter(Boolean);
 
+  const faOpenCount = faTasks.filter(t => t.status !== 'done').length;
+
   return `
     ${backBar('#overview')}
-    <div class="ws-fa-header">
-      <div class="ws-fa-title">
-        <span class="ws-fa-icon">${focusIcons[fa.id] || ''}</span>
-        <div>
-          <span class="ws-sublabel">Focus Area</span>
-          <h1>${esc(fa.title)}</h1>
-        </div>
+    <div class="ws-fa-hero">
+      <div class="ws-fa-hero-copy">
+        <span class="ws-sublabel">Focus Area</span>
+        <h1>${esc(fa.title)}</h1>
+        <p class="ws-fa-desc">${esc(fa.description)}</p>
+        <p class="ws-meta" style="margin-top:4px">${faOpenCount} open ${faOpenCount === 1 ? 'task' : 'tasks'} · ${faRecords.length} supporting records</p>
       </div>
-      <p class="ws-fa-desc">${esc(fa.description)}</p>
+      <div class="ws-fa-hero-media">
+        <img src="${esc(fa.image)}" alt="${esc(fa.image_alt || fa.title)}" width="640" height="360">
+      </div>
     </div>
 
     <div class="ws-fa-grid">
       <div class="ws-fa-main">
-        ${featured.length ? `
-          <section class="ws-card">
-            <div class="ws-card-head"><h2>Featured articles &amp; resources</h2></div>
-            <div class="ws-card-body">
-              <div class="ws-featured-grid">
-                ${featured.map(r => {
-                  const href = !workspaceArticles[r.id] && r.link && r.link.startsWith('/') ? r.link : `#records/${encodeURIComponent(r.id)}`;
-                  return `
-                    <a class="ws-featured-item" href="${esc(href)}">
-                      ${renderFeaturedThumb(r)}
-                      <div class="ws-featured-copy">
-                        <span class="ws-sublabel">${esc(r.type)}</span>
-                        <strong>${esc(r.title)}</strong>
-                        <p>${esc(r.summary)}</p>
-                      </div>
-                    </a>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-          </section>
-        ` : ''}
-
         <section class="ws-card">
           <div class="ws-card-head"><h2>Current Focus</h2></div>
           <div class="ws-card-body">
             ${fa.current_focus ? `<p class="ws-desc">${esc(fa.current_focus)}</p>` : ''}
             ${faWatch.length ? `
               <div class="ws-dev-list">
+                <span class="ws-sublabel">Active investigations</span>
                 ${faWatch.map(w => `
                   <div class="ws-dev-item">
                     <div class="ws-dev-head">
@@ -420,14 +403,14 @@ function renderFocusAreaPage(focusId) {
             <a class="ws-head-link" href="#tasks">All tasks ${icons.arrowRight}</a>
           </div>
           <div class="ws-card-body">
-            <div class="ws-list">
+            <div class="ws-task-list">
               ${faTasks.map(t => `
-                <a class="ws-row" href="#tasks/${encodeURIComponent(t.id)}">
-                  <div>
+                <a class="ws-task-item" href="#tasks/${encodeURIComponent(t.id)}">
+                  <span class="ws-task-check" aria-hidden="true"></span>
+                  <div class="ws-task-body">
                     <strong>${esc(t.title)}</strong>
                     <span class="ws-meta">${esc(statuses[t.status] || t.status)} · ${t.due_at ? 'Due ' + esc(prettyDate(t.due_at, true)) : 'Undated'}</span>
                   </div>
-                  <span class="ws-row-arrow">${icons.chevron}</span>
                 </a>
               `).join('')}
             </div>
@@ -444,6 +427,29 @@ function renderFocusAreaPage(focusId) {
             ` : ''}
           </div>
         </section>
+
+        ${featured.length ? `
+          <section class="ws-card">
+            <div class="ws-card-head"><h2>Publications &amp; Resources</h2></div>
+            <div class="ws-card-body">
+              <div class="ws-featured-grid">
+                ${featured.map(r => {
+                  const href = !workspaceArticles[r.id] && r.link && r.link.startsWith('/') ? r.link : `#records/${encodeURIComponent(r.id)}`;
+                  return `
+                    <a class="ws-featured-item" href="${esc(href)}">
+                      ${renderFeaturedThumb(r)}
+                      <div class="ws-featured-copy">
+                        <span class="ws-sublabel">${esc(r.type)}</span>
+                        <strong>${esc(r.title)}</strong>
+                        <p>${esc(r.summary)}</p>
+                      </div>
+                    </a>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </section>
+        ` : ''}
       </div>
 
       <aside class="ws-fa-side">
@@ -916,6 +922,15 @@ function updateActiveNav(section, id) {
     if (el.dataset.nav === target) el.setAttribute('aria-current', 'page');
     else el.removeAttribute('aria-current');
   });
+  const bTarget = ['overview', 'tasks', 'calendar', 'records'].includes(section) ? section : 'more';
+  document.querySelectorAll('#ws-bottom-nav .ws-bottom-item').forEach(el => {
+    if (el.dataset.bnav === bTarget) el.setAttribute('aria-current', 'page');
+    else el.removeAttribute('aria-current');
+  });
+  const tc = $('#nav-tasks-count');
+  const cc = $('#nav-cal-count');
+  if (tc) tc.textContent = String(tasks.filter(t => t.status !== 'done').length);
+  if (cc) cc.textContent = String(events.length);
 }
 
 function render() {
@@ -963,7 +978,7 @@ document.addEventListener('click', event => {
     }
     return;
   }
-  if (event.target.closest('#ws-menu-btn')) {
+  if (event.target.closest('#ws-menu-btn') || event.target.closest('#ws-more-btn')) {
     const sb = $('#ws-sidebar');
     if (sb?.classList.contains('is-open')) closeDrawer();
     else openDrawer();

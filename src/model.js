@@ -97,11 +97,12 @@ export function buildActivityFeed(records, tasks) {
   for (const t of tasks) {
     for (const h of t.history || []) {
       if (!h.date || !/^\d{4}-\d{2}-\d{2}/.test(h.date)) continue;
+      if (h.note === 'Tracked in workspace') continue;
       items.push({
         id: `task-${t.id}-${h.date}-${h.status}`,
         date: h.date.slice(0, 10),
         title: h.status === 'done' ? `${t.title} — completed` : t.title,
-        kind: 'Task update',
+        kind: h.status === 'done' ? 'Completed work' : 'Task update',
         focus_ids: t.focus_ids || [],
         href: `#tasks/${encodeURIComponent(t.id)}`,
         meta: h.note || statuses[h.status] || h.status

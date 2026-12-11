@@ -21,7 +21,14 @@ test('Reality Workspace full-screen shell, navigation, and global search work wi
   expect(size.scroll, `Page overflows at ${width}px`).toBeLessThanOrEqual(size.viewport + 1);
 
   if (width < 900) {
-    // Mobile: hamburger drawer and autofocus global search overlay
+    // Mobile: bottom navigation (Home, Tasks, Calendar, Records, More), hamburger drawer, and autofocus global search overlay
+    await expect(page.locator('#ws-bottom-nav .ws-bottom-item')).toHaveCount(5);
+    await expect(page.locator('#ws-bottom-nav')).toContainText('Home');
+    await expect(page.locator('#ws-bottom-nav')).toContainText('Tasks');
+    await expect(page.locator('#ws-bottom-nav')).toContainText('Calendar');
+    await expect(page.locator('#ws-bottom-nav')).toContainText('Records');
+    await expect(page.locator('#ws-bottom-nav')).toContainText('More');
+
     await page.locator('#ws-menu-btn').click();
     await expect(page.locator('#ws-sidebar')).toHaveClass(/is-open/);
     await page.locator('#ws-nav a[href="#focus/community-cats"]').click();
@@ -49,9 +56,9 @@ test('Focus area pages, Tasks, Calendar, and legacy redirects work cleanly', asy
   await page.goto('/workspace.html#focus/community-cats');
   await expect(page.locator('[data-action="back"]')).toBeVisible();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Community Cats');
-  await expect(page.locator('#page')).toContainText('Featured articles & resources');
   await expect(page.locator('#page')).toContainText('Current Focus');
   await expect(page.locator('#page')).toContainText('Tasks & Calendar');
+  await expect(page.locator('#page')).toContainText('Publications & Resources');
   await expect(page.locator('#page')).toContainText('The Community Cat');
 
   // Opening an article from inside the workspace renders it within the workspace shell
