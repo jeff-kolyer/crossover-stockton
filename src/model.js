@@ -66,38 +66,19 @@ function shortTypeLabel(type) {
   return type || 'Record';
 }
 
-export function getLatestWorkForFocus(focusId, records, watchlist) {
-  const candidates = [];
-  for (const r of records) {
-    if (!r.focus_ids?.includes(focusId)) continue;
-    if (r.type === 'Task') continue;
-    const date = r.date || r.checked || '';
-    const isFeaturedType = ['Crossover article', 'Dataset & Explorer', 'Proposal', 'Data', 'External reporting', 'Public record'].includes(r.type) || r.id === 'DATA-2026-002' || r.id === 'CARE-2026-002';
-    if (!date && !isFeaturedType) continue;
-    const href = r.id === 'DATA-2026-002' ? '/explore/animal-care/' : `#records/${encodeURIComponent(r.id)}`;
-    candidates.push({
+export function getCuratedWorkForFocus(focusArea, records) {
+  const byId = new Map(records.map(r => [r.id, r]));
+  const ids = focusArea.featured_record_ids || [];
+  return ids
+    .map(id => byId.get(id))
+    .filter(Boolean)
+    .map(r => ({
       id: r.id,
       title: r.title,
       typeLabel: shortTypeLabel(r.type),
-      date,
-      href,
-      priority: r.id === 'DATA-2026-002' || r.type === 'Crossover article' || r.type === 'Proposal' ? 1 : 0
-    });
-  }
-  for (const w of watchlist) {
-    if (!w.focus_ids?.includes(focusId)) continue;
-    candidates.push({
-      id: w.id,
-      title: w.title,
-      typeLabel: 'Development',
-      date: w.last_checked || '',
-      href: `#watchlist/${encodeURIComponent(w.id)}`,
-      priority: 1
-    });
-  }
-  return candidates
-    .sort((a, b) => b.date.localeCompare(a.date) || b.priority - a.priority || a.title.localeCompare(b.title))
-    .slice(0, 3);
+      date: r.date || r.checked || '',
+      href: r.id === 'DATA-2026-002' ? '/explore/animal-care/' : `#records/${encodeURIComponent(r.id)}`
+    }));
 }
 
 export function buildCalendarMonth(year, month, events) {

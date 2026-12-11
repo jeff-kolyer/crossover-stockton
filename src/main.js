@@ -6,7 +6,7 @@ import {
   monthLabel,
   sortTasksNewestFirst,
   sortTasksByDueDate,
-  getLatestWorkForFocus,
+  getCuratedWorkForFocus,
   buildCalendarMonth,
   buildActivityFeed,
   globalSearchWorkspace
@@ -213,7 +213,7 @@ function renderOverview() {
       </div>
       <div class="ws-focus-cards">
         ${focusAreas.map(fa => {
-          const latest = getLatestWorkForFocus(fa.id, records, watchlist);
+          const curated = getCuratedWorkForFocus(fa, records);
           const faOpenCount = tasks.filter(t => t.focus_ids.includes(fa.id) && t.status !== 'done').length;
           const faRecCount = records.filter(r => r.focus_ids.includes(fa.id)).length;
           return `
@@ -225,7 +225,7 @@ function renderOverview() {
                 <h3><a href="#focus/${encodeURIComponent(fa.id)}">${esc(fa.title)}</a></h3>
                 <p>${esc(fa.description)}</p>
                 <div class="ws-focus-bullets">
-                  ${latest.map(item => `
+                  ${curated.map(item => `
                     <a class="ws-latest-row" href="${esc(item.href)}">
                       <span class="ws-latest-date">${item.date ? esc(prettyDate(item.date, true)) : '—'}</span>
                       <span class="ws-latest-copy">
