@@ -4,7 +4,9 @@ import {
   confirmationLabels,
   prettyDate,
   monthLabel,
+  sortTasksNewestFirst,
   sortTasksByDueDate,
+  getLatestWorkForFocus,
   buildCalendarMonth,
   buildActivityFeed,
   globalSearchWorkspace
@@ -41,6 +43,7 @@ let calYear = 2026;
 let calMonth = 11;
 let taskFilter = 'open';
 let taskFocus = 'all';
+let taskSort = 'newest';
 let taskQuery = '';
 let recordTypeFilter = 'all';
 let recordFocus = 'all';
@@ -171,17 +174,21 @@ function renderCalendarWidget(compact = true, filterFocusId = null) {
   `;
 }
 
-function renderOverview() {
-  const openTasks = sortTasksByDueDate(tasks.filter(t => t.status !== 'done'));
-  const recent = activityFeed.slice(0, 5);
-  const confirmedUpcoming = events.filter(e => e.confirmation_status !== 'unscheduled');
-  const unscheduled = events.filter(e => e.confirmation_status === 'unscheduled');
+function eventBadgeParts(iso) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}/.test(iso)) return { dow: 'TBD', day: '—' };
+  const d = new Date(iso.slice(0, 10) + 'T12:00:00Z');
+  return {
+    dow: d.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }).toUpperCase(),
+    day: String(d.getUTCDate())
+  };
+}
 
-  const tools = [
-    { href: '/explore/animal-care/', title: 'Animal Services Data Explorer', meta: 'Interactive 2024–2025 kennel reports and 7,183 field-call records', featured: true },
-    { href: '#watchlist/WATCH-002', title: 'Stockton Shelter Expansion', meta: 'Expected spring 2027 opening · Checked Nov 10' },
-    { href: '#records/PUB-2026-001', title: 'The Community Cat', meta: 'Crossover article · Municipal Code Section 6.04.020' }
-  ];
+function renderOverview() {
+  const openTasks = sortTasksNewestFirst(tasks.filter(t => t.status !== 'done'));
+  const recent = activityFeed.slice(0, 5);
+  const confirmedUpcoming = [...events.filter(e => e.confirmation_status !== 'unscheduled' && e.start_at)]
+    .sort((a, b) => a.start_at.localeCompare(b.start_at));
+  const unscheduled = events.filter(e => e.confirmation_status === 'unscheduled');
 
   return `
     <div class="ws-page-head ws-page-head--split">
@@ -194,7 +201,7 @@ function renderOverview() {
         <div class="ws-quick-links" aria-label="Workspace summary">
           <a class="ws-stat-pill" href="#focus/community-cats">${icons.focus || ''}<span>${focusAreas.length} Focus Areas</span></a>
           <a class="ws-stat-pill" href="#tasks">${icons.tasks || ''}<span>${openTasks.length} Open Tasks</span></a>
-          <a class="ws-stat-pill" href="#calendar">${icons.calendar || ''}<span>${events.length} Calendar</span></a>
+          <a class="ws-stat-pill" href="#calendar">${icons.calendar || ''}<span>${events.length} Upcoming</span></a>
           <a class="ws-stat-pill" href="#records">${icons.file}<span>${records.length} Records</span></a>
         </div>
       </div>
@@ -202,11 +209,11 @@ function renderOverview() {
 
     <section class="ws-section" aria-labelledby="ov-focus-heading">
       <div class="ws-section-head">
-        <h2 id="ov-focus-heading">Focus Areas</h2>
+        <h2 id="ov-focus-heading">Focus Areas <span class="ws-head-sub">— Latest Work</span></h2>
       </div>
       <div class="ws-focus-cards">
         ${focusAreas.map(fa => {
-          const featured = (fa.featured_record_ids || []).slice(0, 3).map(id => recordMap.get(id)).filter(Boolean);
+          const latest = getLatestWorkForFocus(fa.id, records, watchlist);
           const faOpenCount = tasks.filter(t => t.focus_ids.includes(fa.id) && t.status !== 'done').length;
           const faRecCount = records.filter(r => r.focus_ids.includes(fa.id)).length;
           return `
@@ -218,10 +225,13 @@ function renderOverview() {
                 <h3><a href="#focus/${encodeURIComponent(fa.id)}">${esc(fa.title)}</a></h3>
                 <p>${esc(fa.description)}</p>
                 <div class="ws-focus-bullets">
-                  ${featured.map(r => `
-                    <a class="ws-bullet-link" href="${!workspaceArticles[r.id] && r.link && r.link.startsWith('/') ? esc(r.link) : '#records/' + encodeURIComponent(r.id)}">
-                      <span aria-hidden="true">•</span>
-                      <span>${esc(r.title)}</span>
+                  ${latest.map(item => `
+                    <a class="ws-latest-row" href="${esc(item.href)}">
+                      <span class="ws-latest-date">${item.date ? esc(prettyDate(item.date, true)) : '—'}</span>
+                      <span class="ws-latest-copy">
+                        <span class="ws-latest-title">${esc(item.title)}</span>
+                        <span class="ws-latest-type"> — ${esc(item.typeLabel)}</span>
+                      </span>
                     </a>
                   `).join('')}
                 </div>
@@ -239,22 +249,22 @@ function renderOverview() {
     <div class="ws-overview-grid">
       <section class="ws-card" aria-labelledby="ov-tasks-heading">
         <div class="ws-card-head">
-          <h2 id="ov-tasks-heading"><a href="#tasks">Open Tasks</a></h2>
+          <h2 id="ov-tasks-heading"><a href="#tasks">Open Tasks <span class="ws-head-sub">— Newest First</span></a></h2>
           <span class="ws-count ws-count--warm">${openTasks.length} open</span>
         </div>
         <div class="ws-card-body">
           <div class="ws-task-list">
-            ${openTasks.slice(0, 5).map(t => `
+            ${openTasks.slice(0, 4).map(t => `
               <a class="ws-task-item" href="#tasks/${encodeURIComponent(t.id)}">
                 <span class="ws-task-check" aria-hidden="true"></span>
                 <div class="ws-task-body">
                   <strong>${esc(t.title)}</strong>
-                  <span class="ws-meta">${esc(statuses[t.status] || t.status)}${t.due_at ? ' · Due ' + esc(prettyDate(t.due_at, true)) : ''} · ${t.focus_ids.map(id => esc(focusMap.get(id)?.title || id)).join(', ')}</span>
+                  <span class="ws-meta">${esc(prettyDate(t.created_at, true))} · ${t.focus_ids.map(id => esc(focusMap.get(id)?.title || id)).join(', ')}</span>
                 </div>
               </a>
             `).join('')}
           </div>
-          <div class="ws-card-foot"><a href="#tasks">View all ${tasks.length} tasks ${icons.arrowRight}</a></div>
+          <div class="ws-card-foot"><a href="#tasks">View all ${openTasks.length} open tasks ${icons.arrowRight}</a></div>
         </div>
       </section>
 
@@ -296,25 +306,6 @@ function renderOverview() {
             `).join('')}
           </div>
           <div class="ws-card-foot"><a href="#activity">View all activity ${icons.arrowRight}</a></div>
-        </div>
-      </section>
-
-      <section class="ws-section ws-card--wide" aria-labelledby="ov-tools-heading">
-        <div class="ws-tools-strip-head">
-          <h2 id="ov-tools-heading"><a href="#records">Research Tools, Developments &amp; Records</a></h2>
-          <a class="ws-head-link" href="#records">Record Explorer (${records.length}) ${icons.arrowRight}</a>
-        </div>
-        <div class="ws-tools-row">
-          ${tools.map(t => `
-            <a class="ws-tool-tile ${t.featured ? 'ws-tool-tile--warm' : ''}" href="${esc(t.href)}">
-              <span class="ws-tool-ico">${t.featured ? icons.chart : icons.file}</span>
-              <div>
-                <strong>${esc(t.title)}</strong>
-                <span>${esc(t.meta)}</span>
-              </div>
-              <span class="ws-row-arrow">${icons.chevron}</span>
-            </a>
-          `).join('')}
         </div>
       </section>
     </div>
@@ -529,7 +520,13 @@ function renderTasksView(taskId) {
 
   const openCount = tasks.filter(t => t.status !== 'done').length;
   const doneCount = tasks.filter(t => t.status === 'done').length;
-  const sorted = sortTasksByDueDate(tasks).filter(t => {
+  const baseTasks = taskSort === 'due'
+    ? sortTasksByDueDate(tasks)
+    : taskSort === 'title'
+      ? [...tasks].sort((a, b) => a.title.localeCompare(b.title))
+      : sortTasksNewestFirst(tasks);
+
+  const sorted = baseTasks.filter(t => {
     if (taskFilter === 'open' && t.status === 'done') return false;
     if (taskFilter === 'done' && t.status !== 'done') return false;
     if (taskFocus !== 'all' && !t.focus_ids.includes(taskFocus)) return false;
@@ -544,7 +541,7 @@ function renderTasksView(taskId) {
     ${backBar('#overview')}
     <div class="ws-page-head">
       <h1>Tasks</h1>
-      <p class="ws-subtitle">${openCount} open · ${doneCount} completed · ordered by due date (undated items follow dated work)</p>
+      <p class="ws-subtitle">${openCount} open · ${doneCount} completed</p>
     </div>
     <div class="ws-toolbar">
       <div class="ws-filter-group" role="group" aria-label="Task status filter">
@@ -553,6 +550,11 @@ function renderTasksView(taskId) {
         <button type="button" class="ws-chip ${taskFilter === 'all' ? 'is-active' : ''}" data-task-filter="all">All (${tasks.length})</button>
       </div>
       <div class="ws-toolbar-right">
+        <select class="ws-select" aria-label="Sort tasks" data-task-sort>
+          <option value="newest"${taskSort === 'newest' ? ' selected' : ''}>Newest first</option>
+          <option value="due"${taskSort === 'due' ? ' selected' : ''}>Due date</option>
+          <option value="title"${taskSort === 'title' ? ' selected' : ''}>Title</option>
+        </select>
         <select class="ws-select" aria-label="Filter tasks by focus area" data-task-focus>
           <option value="all"${taskFocus === 'all' ? ' selected' : ''}>All focus areas</option>
           ${focusAreas.map(f => `<option value="${esc(f.id)}"${taskFocus === f.id ? ' selected' : ''}>${esc(f.title)}</option>`).join('')}
@@ -1035,7 +1037,8 @@ document.addEventListener('keydown', event => {
 
 document.addEventListener('change', event => {
   const t = event.target;
-  if (t.matches('[data-task-focus]')) { taskFocus = t.value; render(); }
+  if (t.matches('[data-task-sort]')) { taskSort = t.value; render(); }
+  else if (t.matches('[data-task-focus]')) { taskFocus = t.value; render(); }
   else if (t.matches('[data-record-type]')) { recordTypeFilter = t.value; render(); }
   else if (t.matches('[data-record-focus]')) { recordFocus = t.value; render(); }
   else if (t.matches('[data-activity-focus]')) { activityFocus = t.value; render(); }

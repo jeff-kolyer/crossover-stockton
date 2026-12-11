@@ -8,6 +8,5 @@
     }
   </style>
   <path class="door-stroke" d="M3 35V16a13 13 0 0 1 26 0v19H3Z" stroke-width="1.6"/>
-  <path class="door-stroke" d="M13 35V14L28 6v29Z" fill="#dfbe6b" stroke-width="1.4"/>
-  <circle class="door-knob" cx="24" cy="24" r="1"/>
+  <path class="door-stroke" d="M13 35V22c0-6.5 4.8-11 11-11 2.8 0 5 1.8 5 5V35Z" fill="#dfbe6b" stroke-width="1.5"/>
 </svg>
