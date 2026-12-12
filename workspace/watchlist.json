@@ -6,15 +6,18 @@
     "focus_ids": [
       "community-cats"
     ],
-    "latest_development": "Published initial analysis of Ripon feeding restrictions and community cat stewardship questions.",
-    "last_checked": "2026-12-02",
+    "latest_development": "On December 8, 2026, San Joaquin County Superior Court reportedly granted a Temporary Restraining Order blocking Ripon Ordinance 941 from taking effect on December 10, with a preliminary injunction hearing reported for January 14, 2027.",
+    "last_checked": "2026-12-11",
     "open_questions": [
-      "How is the ordinance enforced in practice for caregivers trapping or feeding cats?",
-      "Are TNR exceptions or registered caregiver pathways available?"
+      "What are the Superior Court case number, judge, department, and exact time for the reported January 14, 2027 preliminary injunction hearing?",
+      "What is the precise scope of the December 8 TRO order, and how is Stouffer Park cat care proceeding in the interim?",
+      "Are TNR exceptions or registered caregiver pathways expanding beyond the existing capacity-capped volunteer group?"
     ],
     "related_record_ids": [
       "PUB-2026-003",
-      "PUB-2026-001"
+      "PUB-2026-001",
+      "GOV-2026-009",
+      "GOV-2026-010"
     ]
   },
   {

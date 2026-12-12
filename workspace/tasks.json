@@ -290,5 +290,32 @@
         "note": "Tracked in workspace"
       }
     ]
+  },
+  {
+    "id": "WORK-2026-015",
+    "originalId": "task-verify-ripon-hearing-and-update-article",
+    "title": "Verify Ripon Ordinance 941 hearing details and check Jan 14 outcome",
+    "type": "follow_up",
+    "summary": "Verify court docket, case number, time, and department before January 14, 2027, then record the hearing outcome and update The Ripon Dilemma.",
+    "instructions": "Before January 14, 2027, verify the San Joaquin County Superior Court case number, judge, department, time, and any schedule changes from the court docket, and obtain the December 8 TRO order if publicly accessible. After the January 14 hearing, record the court's ruling and update The Ripon Dilemma (PUB-2026-003) and Watchlist promptly.",
+    "focus_ids": [
+      "community-cats"
+    ],
+    "status": "open",
+    "created_at": "2026-12-11",
+    "due_at": "2027-01-14",
+    "completed_at": null,
+    "related_record_ids": [
+      "PUB-2026-003",
+      "GOV-2026-009",
+      "GOV-2026-010"
+    ],
+    "history": [
+      {
+        "date": "2026-12-11",
+        "status": "open",
+        "note": "Created follow-up task after December 8 TRO and reported January 14, 2027 preliminary injunction hearing (#70)"
+      }
+    ]
   }
 ]

@@ -110,7 +110,15 @@ function renderArticleHtml(meta, body) {
     ? `<section class="section editorial-section${footBand}"><div class="wrap reading">${sources ? `<div class="question-box"><p><strong>Sources</strong></p><ul class="question-list">${sources}</ul></div>` : ''}${onward}</div></section>`
     : '';
 
-  return `${hero}\n${bodyHtml}\n${footer}`;
+  const parsedUpdates = (meta.updates || []).map(u => {
+    const [date, ...rest] = u.split('|').map(x => x.trim());
+    return { date, note: rest.join(' | ') };
+  }).filter(u => u.date && u.note);
+  const updatesHtml = parsedUpdates.length
+    ? `<section class="section editorial-section"><div class="wrap reading"><div class="question-box"><p><strong>Latest updates</strong></p><ul class="question-list">${parsedUpdates.map(u => `<li><strong>${esc(u.date)}</strong> · ${esc(u.note)}</li>`).join('')}</ul></div></div></section>`
+    : '';
+
+  return `${hero}\n${updatesHtml}\n${bodyHtml}\n${footer}`;
 }
 
 function renderWorkspaceBodyHtml(body) {

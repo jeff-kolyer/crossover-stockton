@@ -3931,10 +3931,10 @@
     ],
     "date": "2026-12-02",
     "dateDisplay": "December 2, 2026",
-    "checked": "2026-12-02",
+    "checked": "2026-12-11",
     "publisher": "Crossover Stockton",
     "status": "published",
-    "summary": "Examines Ripon ordinance restrictions on feeding stray and feral cats and asks how communities can organize care rather than simply outlaw it.",
+    "summary": "Explores Ripon's Ordinance 941 and authorized Stouffer Park volunteer feeding partnership, updated with the December 8, 2026 Temporary Restraining Order pausing enforcement and the reported January 14, 2027 preliminary injunction hearing.",
     "content": null,
     "link": "/ripon-dilemma",
     "sources": [],
@@ -3947,7 +3947,9 @@
       }
     ],
     "related_record_ids": [
-      "PUB-2026-001"
+      "PUB-2026-001",
+      "GOV-2026-009",
+      "GOV-2026-010"
     ],
     "rows": [],
     "custody": [],
@@ -4050,6 +4052,83 @@
       "video",
       "planetary-stewardship",
       "stewardship"
+    ]
+  },
+  {
+    "id": "GOV-2026-009",
+    "originalId": "alleycat-2026-12-02-ripon-lawsuit",
+    "title": "Alley Cat Allies files lawsuit challenging Ripon Ordinance 941",
+    "type": "External reporting",
+    "focus_ids": [
+      "community-cats"
+    ],
+    "date": "2026-12-02",
+    "dateDisplay": "December 2, 2026",
+    "checked": "2026-12-11",
+    "publisher": "Alley Cat Allies",
+    "status": "reported",
+    "summary": "Alley Cat Allies announced a lawsuit filed in San Joaquin County Superior Court against the City of Ripon challenging Ordinance 941's public-property feeding restrictions.",
+    "content": null,
+    "link": "https://www.alleycat.org/alley-cat-allies-files-first-of-its-kind-lawsuit-against-a-california-city-to-prevent-starvation-of-community-cats/",
+    "sources": [
+      {
+        "label": "Alley Cat Allies (Dec. 2, 2026) — Lawsuit announcement",
+        "url": "https://www.alleycat.org/alley-cat-allies-files-first-of-its-kind-lawsuit-against-a-california-city-to-prevent-starvation-of-community-cats/"
+      }
+    ],
+    "limitations": "Secondary account from plaintiff organization's announcement; court complaint and docket entry have not yet been independently obtained.",
+    "attachments": [],
+    "related_record_ids": [
+      "PUB-2026-003",
+      "GOV-2026-010"
+    ],
+    "rows": [],
+    "custody": [],
+    "claims": [],
+    "response": "",
+    "tags": [
+      "ripon",
+      "lawsuit",
+      "community-cat"
+    ]
+  },
+  {
+    "id": "GOV-2026-010",
+    "originalId": "alleycat-2026-12-08-ripon-tro",
+    "title": "San Joaquin County Superior Court grants TRO pausing Ripon Ordinance 941",
+    "type": "External reporting",
+    "focus_ids": [
+      "community-cats"
+    ],
+    "date": "2026-12-08",
+    "dateDisplay": "December 8, 2026",
+    "checked": "2026-12-11",
+    "publisher": "Alley Cat Allies / San Joaquin County Superior Court (reported)",
+    "status": "reported",
+    "summary": "According to Alley Cat Allies, a San Joaquin County Superior Court judge granted a Temporary Restraining Order on December 8, 2026 blocking Ripon Ordinance 941 from taking effect December 10, with a preliminary injunction hearing reported for January 14, 2027.",
+    "content": null,
+    "link": "https://www.alleycat.org/alley-cat-allies-stops-community-cat-feeding-ban-in-ripon-california-from-taking-effect-december-10/",
+    "sources": [
+      {
+        "label": "Alley Cat Allies (Dec. 8, 2026) — TRO announcement",
+        "url": "https://www.alleycat.org/alley-cat-allies-stops-community-cat-feeding-ban-in-ripon-california-from-taking-effect-december-10/"
+      }
+    ],
+    "limitations": "Attributed to plaintiff organization's announcement and secondary news reporting; direct Superior Court order, case number, judge name, and January 14 hearing time/department have not yet been verified from the court docket.",
+    "attachments": [],
+    "related_record_ids": [
+      "PUB-2026-003",
+      "GOV-2026-009"
+    ],
+    "rows": [],
+    "custody": [],
+    "claims": [],
+    "response": "",
+    "tags": [
+      "ripon",
+      "tro",
+      "court",
+      "community-cat"
     ]
   }
 ]

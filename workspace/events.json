@@ -58,5 +58,24 @@
       "FLD-2026-004",
       "WORK-2026-005"
     ]
+  },
+  {
+    "id": "EVT-2027-002",
+    "title": "Ripon Ordinance 941 preliminary injunction hearing (reported)",
+    "description": "Reported preliminary injunction hearing in Alley Cat Allies v. City of Ripon (San Joaquin County Superior Court). Date reported by Alley Cat Allies; time, department, and court docket entry remain to be verified directly.",
+    "focus_ids": [
+      "community-cats"
+    ],
+    "start_at": "2027-01-14",
+    "end_at": "2027-01-14",
+    "timezone": "America/Los_Angeles",
+    "location": "San Joaquin County Superior Court (time/department pending verification)",
+    "participation": "monitoring",
+    "confirmation_status": "planned",
+    "source": "https://www.alleycat.org/alley-cat-allies-stops-community-cat-feeding-ban-in-ripon-california-from-taking-effect-december-10/",
+    "related_record_ids": [
+      "PUB-2026-003",
+      "GOV-2026-010"
+    ]
   }
 ]

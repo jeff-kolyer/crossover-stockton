@@ -79,18 +79,26 @@ test('Focus area pages, Tasks, Calendar, and legacy redirects work cleanly', asy
   await expect(page.locator('#page .ws-article-body')).toContainText('Why we went');
   await expect(page.locator('#page .ws-article-body')).toContainText('Visitor information');
 
-  // The Ripon Dilemma renders centered article layout, CBS Sacramento video embed, and all sources
+  // The Ripon Dilemma renders centered article layout, dated update, CBS Sacramento video embed, and all sources
   await page.goto('/workspace.html#records/PUB-2026-003');
   await expect(page.locator('#page .ws-article-shell')).toBeVisible();
+  await expect(page.locator('#page .ws-updates-box')).toContainText('Temporary Restraining Order');
+  await expect(page.locator('#page .ws-article-body')).toContainText('Court pauses Ordinance 941');
   await expect(page.locator('#page .ws-article-body iframe[src*="x7_BDjM662k"]')).toBeVisible();
   await expect(page.locator('#page .ws-video-fallback a')).toHaveAttribute('href', 'https://www.youtube.com/watch?v=x7_BDjM662k');
   await expect(page.locator('#page')).toContainText('Stocktonia (Nov. 19, 2026)');
+  await expect(page.locator('#page')).toContainText('Alley Cat Allies (Dec. 8, 2026)');
   await expect(page.locator('#page')).toContainText('City of Ripon');
+
+  // Public /ripon-dilemma route shows the same dated update and video from the canonical Markdown source
+  await page.goto('/ripon-dilemma');
+  await expect(page.locator('main')).toContainText('Temporary Restraining Order');
+  await expect(page.locator('main iframe[src*="x7_BDjM662k"]')).toBeVisible();
 
   // Tasks view & search
   await page.goto('/workspace.html#tasks');
   await expect(page).toHaveTitle('Tasks · Reality Workspace');
-  await expect(page.locator('#page')).toContainText('8 open');
+  await expect(page.locator('#page')).toContainText('9 open');
   await page.locator('[data-task-search]').fill('CBS');
   await expect(page.locator('#page')).toContainText('Contact CBS reporter Charlie Lapastora');
   await page.locator('a[href="#tasks/WORK-2026-007"]').click();
@@ -102,6 +110,7 @@ test('Focus area pages, Tasks, Calendar, and legacy redirects work cleanly', asy
   await page.goto('/workspace.html#calendar');
   await expect(page.locator('#page')).toContainText('Confirmed & Upcoming');
   await expect(page.locator('#page')).toContainText('Animal Balance scheduled Stockton spay/neuter clinic');
+  await expect(page.locator('#page')).toContainText('Ripon Ordinance 941 preliminary injunction hearing (reported)');
   await expect(page.locator('#page')).toContainText('To be scheduled');
   await expect(page.locator('#page')).toContainText("St. Mary's field visit");
 
