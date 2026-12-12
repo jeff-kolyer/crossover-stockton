@@ -316,6 +316,7 @@ const featuredThumbs = {
   'PUB-2026-001': '/assets/community-cat.jpg',
   'PUB-2026-003': '/assets/food.webp',
   'PUB-2026-002': '/assets/community-animal-park.jpg',
+  'FLD-2026-001': '/images/reports/stockton-animal-services-first-visit.webp',
   'NEWS-2026-011': '/assets/shelter.webp',
   'RESC-2026-009': '/assets/food.webp',
   'GOV-2026-007': '/assets/dog-after-rescue.jpg',
@@ -782,6 +783,58 @@ function renderRecordsView(recordId) {
                 </div>
               </div>
             ` : ''}
+            ${relatedRecordsHtml(r.related_record_ids)}
+          </article>
+        </div>
+      `;
+    }
+    if (r.sections && r.sections.length) {
+      const sources = r.sources || [];
+      return `
+        <div class="ws-article-shell">
+          ${backBar('#records')}
+          <article class="ws-card ws-detail-card ws-article-card">
+            <div class="ws-detail-head">
+              <span class="ws-badge">${esc(r.type)}</span>
+              <span class="ws-meta">${esc(r.id)}${r.originalId ? ' · ' + esc(r.originalId) : ''}</span>
+            </div>
+            <h1>${esc(r.title)}</h1>
+            ${r.summary ? `<p class="ws-lead">${esc(r.summary)}</p>` : ''}
+            <p class="ws-meta" style="margin-bottom:12px">${esc(r.publisher || 'Crossover Stockton')}${r.dateDisplay ? ' · ' + esc(r.dateDisplay) : ''}${r.location ? ' · ' + esc(r.location) : ''}</p>
+            ${focusPills(r.focus_ids)}
+            ${r.map_url ? `<p style="margin:0 0 14px"><a class="text-link" href="${esc(cleanURL(r.map_url))}" target="_blank" rel="noopener noreferrer">View location on Google Maps ↗</a></p>` : ''}
+            ${r.image ? `
+              <figure class="ws-figure">
+                <img src="${esc(r.image)}" alt="${esc(r.image_alt || r.title)}" width="960" height="540" loading="lazy">
+                ${r.image_caption ? `<figcaption>${esc(r.image_caption)}</figcaption>` : ''}
+              </figure>
+            ` : ''}
+            <div class="ws-article-body">
+              ${r.sections.map(s => `
+                <h2>${esc(s.title)}</h2>
+                ${String(s.body || '').split(/\n\n+/).map(p => `<p>${esc(p.trim())}</p>`).join('')}
+              `).join('')}
+              ${(r.visit_notes || []).length ? `
+                <h2>Visitor information</h2>
+                <div class="ws-visit-notes">
+                  ${r.visit_notes.map(n => `
+                    <div class="ws-visit-note">
+                      <strong>${esc(n.title)}</strong>
+                      <p>${esc(n.body)}</p>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+            ${sources.length ? `
+              <div class="ws-detail-block">
+                <h3>Sources</h3>
+                <ul class="ws-history">
+                  ${sources.map(s => `<li><a class="text-link" href="${esc(cleanURL(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a></li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+            ${r.limitations ? `<div class="ws-detail-block"><h3>Limitations</h3><p>${esc(r.limitations)}</p></div>` : ''}
             ${relatedRecordsHtml(r.related_record_ids)}
           </article>
         </div>

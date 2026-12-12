@@ -62,6 +62,7 @@ function shortTypeLabel(type) {
   if (t.includes('proposal')) return 'Proposal';
   if (t.includes('report')) return 'Report';
   if (t.includes('guidance') || t.includes('service')) return 'Resource';
+  if (t.includes('field report')) return 'Field Report';
   if (t.includes('observation')) return 'Field Note';
   return type || 'Record';
 }

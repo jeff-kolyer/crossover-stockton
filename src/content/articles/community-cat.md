@@ -19,6 +19,16 @@ onward:
   - Explore the Animal Services Data Explorer | /explore/animal-care/
 ---
 
+## Seeing the cat outside the door
+
+Most of us can walk past an outdoor cat every day without really seeing it. That invisibility rarely comes from cruelty. It comes from living inside a mind organized around escaping reality—chasing distraction, avoiding discomfort, and protecting the stories we tell about ourselves.
+
+We do not become aware of the community cat because we decide to be good people, or because we want to feel virtuous. We become aware of the cat through becoming aware of our own escapes.
+
+As our need to escape our own conditioning and unsuffered pain diminishes, what is actually in front of us becomes real. A hungry or injured animal stops being background scenery or a moral project. Care follows naturally from connection to reality, rather than from moral performance.
+
+That shift—from escaping existence to participating in its care—is the crossover itself. In Stockton, it begins with looking honestly at how our community already defines the animals living outside our doors.
+
 There is a curious term in Stockton’s Municipal Code: **the community cat**.
 
 Section 6.04.020 defines a community cat as:
@@ -119,6 +129,6 @@ There is a profound difference.
 
 A cat does not become cared for simply because we call it a community cat.
 
-A community cat should mean an animal cared for by a community.
+A community cat should mean an animal cared for by a community—not out of moral obligation, but because we have stopped looking away from the life right outside our door.
 
-*Part of Crossover Stockton’s ongoing investigation into the animal care gap.*
+*Part of Crossover Stockton’s ongoing investigation into local stewardship.*

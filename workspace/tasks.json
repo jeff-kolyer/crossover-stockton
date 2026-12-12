@@ -250,16 +250,21 @@
     "focus_ids": [
       "community-cats"
     ],
-    "status": "open",
+    "status": "done",
     "created_at": "2026-12-03",
     "due_at": null,
-    "completed_at": null,
+    "completed_at": "2026-12-11",
     "related_record_ids": [],
     "history": [
       {
         "date": "2026-12-03",
         "status": "open",
         "note": "Tracked in workspace"
+      },
+      {
+        "date": "2026-12-11",
+        "status": "done",
+        "note": "Reframed The Community Cat spotlight article to show the crossover (#66)"
       }
     ]
   },

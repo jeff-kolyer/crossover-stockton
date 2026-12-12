@@ -67,7 +67,17 @@ test('Focus area pages, Tasks, Calendar, and legacy redirects work cleanly', asy
   await expect(page.locator('#page [data-action="back"]')).toBeVisible();
   await expect(page.locator('#page .ws-public-link')).toHaveAttribute('href', '/community-cat');
   await expect(page.locator('#page .ws-article-body')).toContainText('Section 6.04.020');
+  await expect(page.locator('#page .ws-article-body')).toContainText('becoming aware of our own escapes');
   await expect(page.locator('#page')).toContainText('Related tasks');
+
+  // Street Dogs features Our first visit to Stockton Animal Services (FLD-2026-001) and renders full field report
+  await page.goto('/workspace.html#focus/stray-dogs');
+  await expect(page.locator('#page a[href="#records/FLD-2026-001"]').first()).toBeVisible();
+  await page.locator('#page a[href="#records/FLD-2026-001"]').first().click();
+  await expect(page).toHaveURL(/workspace\.html#records\/FLD-2026-001$/);
+  await expect(page.locator('#page .ws-figure figcaption')).toContainText('AI-generated reconstruction');
+  await expect(page.locator('#page .ws-article-body')).toContainText('Why we went');
+  await expect(page.locator('#page .ws-article-body')).toContainText('Visitor information');
 
   // The Ripon Dilemma renders centered article layout, CBS Sacramento video embed, and all sources
   await page.goto('/workspace.html#records/PUB-2026-003');
@@ -80,7 +90,7 @@ test('Focus area pages, Tasks, Calendar, and legacy redirects work cleanly', asy
   // Tasks view & search
   await page.goto('/workspace.html#tasks');
   await expect(page).toHaveTitle('Tasks · Reality Workspace');
-  await expect(page.locator('#page')).toContainText('9 open');
+  await expect(page.locator('#page')).toContainText('8 open');
   await page.locator('[data-task-search]').fill('CBS');
   await expect(page.locator('#page')).toContainText('Contact CBS reporter Charlie Lapastora');
   await page.locator('a[href="#tasks/WORK-2026-007"]').click();

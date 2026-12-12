@@ -678,12 +678,13 @@
     "id": "FLD-2026-001",
     "originalId": "crossover-2026-10-14-sas-first-visit",
     "title": "Our first visit to Stockton Animal Services",
-    "type": "field_report",
+    "type": "Field report",
     "focus_ids": [
+      "stray-dogs",
       "community-cats"
     ],
     "date": "2026-10-14",
-    "dateDisplay": "2026-10-14",
+    "dateDisplay": "October 14, 2026",
     "checked": "2026-10-14",
     "publisher": "Crossover Stockton / Jeff Kolyer",
     "status": "Firsthand",
@@ -692,13 +693,18 @@
     "link": null,
     "sources": [
       {
-        "label": "City of Stockton",
+        "label": "City of Stockton — Animal Shelter Construction Management RFP",
         "url": "https://cms3.revize.com/revize/stockton/Documents/Services/Public%20Works/Bid%20Flash%20SEB/P023001RFP/P023001_RFP_ConstructionManagement%20-%20Animal%20Shelter.pdf"
       }
     ],
-    "limitations": "Statements attributed to staff are reported from a brief conversation. Parking, entry procedures, and construction conditions may change.",
+    "limitations": "Firsthand observations from a single October 14, 2026 visit; staff comments reflect a brief conversation, not a comprehensive or independently verified explanation of shelter intake patterns.",
     "attachments": [],
-    "related_record_ids": [],
+    "related_record_ids": [
+      "FLD-2026-002",
+      "GOV-2026-007",
+      "SHEL-2024-002",
+      "NEWS-2026-011"
+    ],
     "rows": [
       {
         "id": "note-1",
@@ -764,6 +770,51 @@
     "response": "",
     "tags": [
       "field_report"
+    ],
+    "image": "/images/reports/stockton-animal-services-first-visit.webp",
+    "image_alt": "AI-generated reconstruction of Stockton Animal Services and the shelter expansion, based on January 2026 Street View imagery",
+    "image_caption": "AI-generated reconstruction of Stockton Animal Services and the shelter expansion, based on January 2026 Street View imagery.",
+    "location": "Stockton Animal Services, 1575 S. Lincoln Street, Stockton, CA 95206",
+    "map_url": "https://www.google.com/maps/search/?api=1&query=1575%20S.%20Lincoln%20Street%2C%20Stockton%2C%20CA%2095206",
+    "sections": [
+      {
+        "title": "Why we went",
+        "body": "We visited Stockton Animal Services to submit a volunteer application, learn about participating in Doggie Day Out, introduce Crossover, and begin understanding the challenges facing dogs in Stockton."
+      },
+      {
+        "title": "What happened",
+        "body": "We delivered the volunteer application and briefly explained Crossover’s investigation into why so many dogs remain without safe placement. We asked staff about the biggest problems facing the shelter. We also provided our contact information and asked that it be passed along to Stockton Street Dogs."
+      },
+      {
+        "title": "What we observed",
+        "body": "The shelter entrance was difficult to locate within the surrounding industrial area and nearby construction activity.\n\nThe public lobby was very cramped and congested during our visit. We estimated the space at approximately five to six feet wide and twelve feet long. A conversation immediately inside the entrance made it difficult for others to enter and move around.\n\nStaff appeared busy. We also observed someone bringing in a dog reportedly because of behavioral difficulties. We did not establish the details of that situation."
+      },
+      {
+        "title": "What staff told us",
+        "body": "When asked about the biggest problem facing the shelter, a staff member identified irresponsible ownership. The staff member also confirmed that abandoned or dumped dogs are a significant issue.\n\nThese statements reflect a brief conversation, not a comprehensive or independently verified explanation of shelter intake patterns."
+      },
+      {
+        "title": "Additional context",
+        "body": "A major expansion of Stockton Animal Services is under construction. City project plans include an expanded public adoption lobby, veterinary facilities, and other improvements.\n\nThe existing cramped lobby may therefore be a temporary condition that the construction is intended to address.\n\nThe shelter remains in an industrial area with limited obvious opportunities for pleasant off-site dog walking nearby. For Doggie Day Out, transportation to another location may be an important practical consideration. Program transportation requirements have not yet been verified."
+      }
+    ],
+    "visit_notes": [
+      {
+        "title": "Parking",
+        "body": "We parked on the street, where plenty of spaces were available during our visit. We left the shelter's parking spaces available for visitors arriving with animals."
+      },
+      {
+        "title": "Finding the entrance",
+        "body": "The public shelter entrance was difficult to locate. It is tucked beside the construction area, with access from the parking lot."
+      },
+      {
+        "title": "Arriving with a dog",
+        "body": "Posted instructions directed visitors to keep their dog in the car and enter the shelter first. Check with staff before bringing an animal inside. Do not leave an animal unattended in a vehicle when heat or other conditions could make it unsafe; call ahead for guidance."
+      },
+      {
+        "title": "Inside the shelter",
+        "body": "The lobby was cramped and congested during our visit. City plans include a new public adoption lobby as part of the ongoing expansion."
+      }
     ]
   },
   {
@@ -2748,6 +2799,7 @@
     "title": "Visited Stockton Animal Services and submitted a volunteer application",
     "type": "Field observation",
     "focus_ids": [
+      "stray-dogs",
       "community-cats"
     ],
     "date": "2026-10-14",
