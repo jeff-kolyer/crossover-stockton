@@ -82,7 +82,8 @@ test('homepage links to Animal Services Explorer and CSV dataset is accessible',
   await expect(page.getByRole('heading', { level: 1 })).toContainText('From disconnection');
   const transformDims = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
   expect(transformDims.scroll, `Transformation overflows at ${testInfo.project.name}`).toBeLessThanOrEqual(transformDims.width + 1);
-  await expect(page.getByRole('link', { name: /Home/i })).toHaveAttribute('href', '/');
+  await expect(page.locator('.brand')).toHaveAttribute('href', '/');
+  await expect(page.getByRole('link', { name: '← Home' })).toHaveAttribute('href', '/');
 
   await page.goto('/community-cat');
   await expect(page.getByRole('heading', { name: 'The Community Cat' })).toBeVisible();
