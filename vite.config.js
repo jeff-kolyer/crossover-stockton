@@ -9,6 +9,8 @@ export default defineConfig({
         server.middlewares.use((req, _res, next) => {
           if (req.url === '/explore/animal-care' || req.url === '/explore/animal-care/') {
             req.url = '/explore/animal-care/index.html';
+          } else if (req.url === '/transformation' || req.url === '/transformation/') {
+            req.url = '/transformation/index.html';
           }
           next();
         });

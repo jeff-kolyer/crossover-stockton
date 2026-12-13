@@ -1609,6 +1609,20 @@ p {
   background: #f1f1ed;
 }
 
+.transformation-feature {
+  margin-bottom: 24px;
+  background: #efeae0;
+}
+
+.transformation-duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  min-height: 260px;
+  height: 100%;
+  background: #e2dccf;
+}
+
 .local-feature img {
   width: 100%;
   height: 100%;
@@ -1772,6 +1786,11 @@ p {
 
   .local-feature {
     grid-template-columns: 1fr;
+  }
+
+  .transformation-duo {
+    min-height: 0;
+    height: auto;
   }
 
   .local-feature img {

@@ -46,6 +46,21 @@ export function homePage() {
         </a>
       </div>
 
+      <section class="local-feature transformation-feature">
+        <div class="transformation-duo">
+          <img src="/assets/dog-before-rescue.jpg" alt="A frightened stray dog hesitating before an offered hand" width="1200" height="800" loading="lazy">
+          <img src="/assets/dog-after-rescue.jpg" alt="A rescued dog resting peacefully on a caregiver's lap" width="1200" height="800" loading="lazy">
+        </div>
+        <div class="local-copy">
+          <div class="eyebrow">The transformation</div>
+          <h2>From disconnection to connection.</h2>
+          <p>A visual exploration of our unconsciousness, what we escape, and how we transform.</p>
+          <div class="actions">
+            <a class="home-pill-primary" href="/transformation/">Explore the transformation ${arrowRight}</a>
+          </div>
+        </div>
+      </section>
+
       <section class="local-feature">
         <img src="/assets/stockton-dog-cat.webp" alt="Illustration of a dog and cat resting together" width="900" height="600" loading="lazy">
         <div class="local-copy">

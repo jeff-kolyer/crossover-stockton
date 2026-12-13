@@ -35,7 +35,7 @@ for (const [route, page] of Object.entries(pages)) {
 const cname = (await readFile('dist/CNAME', 'utf8')).trim();
 if (cname !== 'crossoverstockton.org') throw new Error(`Unexpected CNAME: ${cname}`);
 
-const urls = [...Object.keys(pages), '/workspace.html'].map(route => `  <url><loc>https://${cname}${route}</loc></url>`).join('\n');
+const urls = [...Object.keys(pages), '/transformation/', '/workspace.html'].map(route => `  <url><loc>https://${cname}${route}</loc></url>`).join('\n');
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, 'utf8');
 
 const llms = [
@@ -45,6 +45,7 @@ const llms = [
   '',
   '## Pages',
   ...Object.entries(pages).map(([route, page]) => `- [${page.title}](https://${cname}${route}): ${page.description}`),
+  `- [The Transformation — Crossover](https://${cname}/transformation/): A visual exploration of the crossover: from survival programming and avoidance to awareness, connection and care.`,
   `- [Reality Workspace (Focus Areas, Tasks, Calendar, Watchlist & Records)](https://${cname}/workspace.html): Reality Workspace organizing Crossover's focus areas, tasks, calendar, watchlist, and public records in Stockton.`
 ].join('\n') + '\n';
 await writeFile('dist/llms.txt', llms, 'utf8');
