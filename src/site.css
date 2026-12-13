@@ -1551,7 +1551,7 @@ p {
   display: block;
   width: 45px;
   flex: 0 0 45px;
-  color: #464e43;
+  color: var(--ink);
   padding-top: 4px;
 }
 
@@ -1569,16 +1569,18 @@ p {
 }
 
 .pillar h2 {
-  font-size: 27px;
+  font-size: 30px;
   margin: 6px 0 8px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
 }
 
 .pillar p {
-  font-size: 15px;
+  font-size: 15.5px;
   line-height: 1.5;
-  color: var(--muted);
-  margin: 0 0 13px;
+  color: #3a3f38;
+  margin: 0 0 14px;
 }
 
 .pillar:hover h2 {
