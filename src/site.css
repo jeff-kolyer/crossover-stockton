@@ -1569,10 +1569,9 @@ p {
 }
 
 .pillar h2 {
-  font-size: 30px;
+  font-size: 27px;
   margin: 6px 0 8px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -1657,7 +1656,7 @@ p {
 
 .explore-card h3 {
   font-size: 22px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
   margin: 0 0 5px;
