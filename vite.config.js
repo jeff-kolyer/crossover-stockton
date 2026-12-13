@@ -11,6 +11,8 @@ export default defineConfig({
             req.url = '/explore/animal-care/index.html';
           } else if (req.url === '/transformation' || req.url === '/transformation/') {
             req.url = '/transformation/index.html';
+          } else if (req.url === '/scrooge' || req.url === '/scrooge/') {
+            req.url = '/scrooge/index.html';
           }
           next();
         });

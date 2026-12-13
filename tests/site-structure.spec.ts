@@ -6,7 +6,7 @@ test('editorial pages, sources, and tracker routes remain usable', async ({ page
   await expect(page.getByRole('heading', { name: 'The Crossover' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Post-scarcity' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Stewardship', exact: true })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Where ideas meet reality.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'The Stockton Chapter' })).toBeVisible();
   await expect(page.locator('.identity')).toContainText('crossover');
   await expect(page.locator('.identity svg')).toBeVisible();
 
@@ -72,9 +72,11 @@ test('homepage links to Animal Services Explorer and CSV dataset is accessible',
   page.on('pageerror', err => errors.push(err.message));
 
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'From disconnection to connection.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'The Transformation' })).toBeVisible();
   await expect(page.getByRole('link', { name: /Explore the transformation/i })).toHaveAttribute('href', '/transformation/');
-  await expect(page.getByRole('heading', { name: 'Where ideas meet reality.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Scrooge' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Explore Scrooge/i })).toHaveAttribute('href', '/scrooge/');
+  await expect(page.getByRole('heading', { name: 'The Stockton Chapter' })).toBeVisible();
   const workLink = page.getByRole('link', { name: /Explore local work/i });
   await expect(workLink).toHaveAttribute('href', '/workspace.html');
 
@@ -84,6 +86,12 @@ test('homepage links to Animal Services Explorer and CSV dataset is accessible',
   expect(transformDims.scroll, `Transformation overflows at ${testInfo.project.name}`).toBeLessThanOrEqual(transformDims.width + 1);
   await expect(page.locator('.brand')).toHaveAttribute('href', '/');
   await expect(page.getByRole('link', { name: '← Home' })).toHaveAttribute('href', '/');
+
+  await page.goto('/scrooge/');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const scroogeDims = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
+  expect(scroogeDims.scroll, `Scrooge overflows at ${testInfo.project.name}`).toBeLessThanOrEqual(scroogeDims.width + 1);
+  await expect(page.locator('.brand')).toHaveAttribute('href', '/');
 
   await page.goto('/community-cat');
   await expect(page.getByRole('heading', { name: 'The Community Cat' })).toBeVisible();

@@ -46,30 +46,38 @@ export function homePage() {
         </a>
       </div>
 
-      <section class="local-feature transformation-feature">
-        <div class="transformation-duo">
-          <img src="/assets/dog-before-rescue.jpg" alt="A frightened stray dog hesitating before an offered hand" width="1200" height="800" loading="lazy">
-          <img src="/assets/dog-after-rescue.jpg" alt="A rescued dog resting peacefully on a caregiver's lap" width="1200" height="800" loading="lazy">
+      <section class="explore-further" aria-labelledby="explore-further-heading">
+        <div class="explore-further-head">
+          <div id="explore-further-heading" class="eyebrow">Explore further</div>
         </div>
-        <div class="local-copy">
-          <div class="eyebrow">The transformation</div>
-          <h2>From disconnection to connection.</h2>
-          <p>A visual exploration of our unconsciousness, what we escape, and how we transform.</p>
-          <div class="actions">
-            <a class="home-pill-primary" href="/transformation/">Explore the transformation ${arrowRight}</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="local-feature">
-        <img src="/assets/stockton-dog-cat.webp" alt="Illustration of a dog and cat resting together" width="900" height="600" loading="lazy">
-        <div class="local-copy">
-          <div class="eyebrow">The Stockton chapter · California</div>
-          <h2>Where ideas meet reality.</h2>
-          <p>Putting our purpose into practice. In Stockton, California, we investigate unmet needs and develop practical ways to address them.</p>
-          <div class="actions">
-            <a class="home-pill-primary" href="/workspace.html">Explore local work ${arrowUpRight}</a>
-          </div>
+        <div class="explore-further-grid">
+          <a class="explore-card" href="/transformation/">
+            <img src="/assets/dog-after-rescue.jpg" alt="A rescued dog resting peacefully on a caregiver's lap" width="1200" height="800" loading="lazy">
+            <div class="explore-card-copy">
+              <h3>The Transformation</h3>
+              <p class="explore-card-sub">From disconnection to connection.</p>
+              <p>A visual exploration of our unconsciousness and how we transform.</p>
+              <span class="pillar-link">Explore the transformation ${arrowRight}</span>
+            </div>
+          </a>
+          <a class="explore-card" href="/scrooge/">
+            <img class="explore-thumb-scrooge" src="/assets/scrooge-thumb.webp" alt="Illustration of Ebenezer Scrooge" width="900" height="900" loading="lazy">
+            <div class="explore-card-copy">
+              <h3>Scrooge</h3>
+              <p class="explore-card-sub">From avoidance to care.</p>
+              <p>How confronting what we escape can transform us.</p>
+              <span class="pillar-link">Explore Scrooge ${arrowRight}</span>
+            </div>
+          </a>
+          <a class="explore-card" href="/workspace.html">
+            <img src="/assets/stockton-dog-cat.webp" alt="Illustration of a dog and cat resting together" width="900" height="600" loading="lazy">
+            <div class="explore-card-copy">
+              <h3>The Stockton Chapter</h3>
+              <p class="explore-card-sub">Where ideas meet reality.</p>
+              <p>Investigating unmet needs and practical ways to address them.</p>
+              <span class="pillar-link">Explore local work ${arrowRight}</span>
+            </div>
+          </a>
         </div>
       </section>
 
