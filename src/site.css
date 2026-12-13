@@ -1633,13 +1633,9 @@ p {
   padding: 4px 0;
 }
 
-.explore-card:hover h3,
-.explore-card:hover .pillar-link {
-  color: #284b3d;
-}
-
-.explore-card:hover .pillar-link {
+.explore-card:hover h3 {
   text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .explore-card img {
