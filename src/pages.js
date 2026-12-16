@@ -230,6 +230,92 @@ function about() {
     section('', 'Contact on LinkedIn', `<p>Follow field updates, read notes from Stockton, or get in touch directly on LinkedIn.</p><p class="onward">${external('https://www.linkedin.com/in/jeff-kolyer', 'Connect with us on LinkedIn →')}</p>`);
 }
 
+function teachings() {
+  return `
+    <section class="page-hero">
+      <div class="wrap reading">
+        <p class="eyebrow">Crossover / Teachings</p>
+        <h1>The teachings of Crossover.</h1>
+        <p class="lead">An exploration of our disconnection from reality and the possibility of returning to it.</p>
+        <div class="teachings-pillars" aria-label="Core themes">
+          <span>Awareness</span>
+          <span>Face the pain-body</span>
+          <span>See divinity</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section editorial-section">
+      <div class="wrap teachings-wrap">
+        <p class="eyebrow teachings-group-label">The foundational teachings</p>
+        <div class="teachings-grid">
+          <a class="teaching-card" href="/crossover/crossover-teachings1.html">
+            <img class="teaching-card-thumb" src="/assets/teachings-essay-thumb.webp" alt="A caregiver crouching to offer an open hand to a wary stray dog" width="1200" height="800" loading="lazy">
+            <div class="teaching-card-body">
+              <div class="teaching-card-kicker">Illustrated essay</div>
+              <h2>The Crossover</h2>
+              <p class="teaching-card-sub">Awareness, the pain-body and divinity</p>
+              <p>The complete illustrated essay on the three teachings.</p>
+              <span class="pillar-link">Read the essay ${arrowRight}</span>
+            </div>
+          </a>
+
+          <a class="teaching-card" href="/crossover/crossover-teachings2.html">
+            <img class="teaching-card-thumb" src="/assets/teachings2-stray-dog.jpg" alt="Painterly illustration of a stray dog bolting away in fear from a kneeling caregiver offering an open hand in warm light" width="1200" height="900" loading="lazy">
+            <div class="teaching-card-body">
+              <div class="teaching-card-kicker">Interactive edition</div>
+              <h2>The Crossover</h2>
+              <p class="teaching-card-sub">From Unconsciousness to Reality</p>
+              <p>An immersive exploration of the three teachings.</p>
+              <span class="pillar-link">Open exploration ${arrowRight}</span>
+            </div>
+          </a>
+
+          <a class="teaching-card" href="/religion/crossover-religion-to-reality.html">
+            <img class="teaching-card-thumb" src="/assets/religion-reality-thumb.jpg" alt="A wooden cross silhouetted against mountains and sunrise" width="1200" height="675" loading="lazy">
+            <div class="teaching-card-body">
+              <div class="teaching-card-kicker">Essay</div>
+              <h2>From Religion to Reality</h2>
+              <p class="teaching-card-sub">Christ beyond the egoic mind</p>
+              <p>The significance of Christ beyond the egoic mind.</p>
+              <span class="pillar-link">Read the essay ${arrowRight}</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section editorial-section soft-band">
+      <div class="wrap teachings-wrap">
+        <p class="eyebrow teachings-group-label">Explorations of transformation</p>
+        <div class="teachings-grid teachings-grid--two">
+          <a class="teaching-card" href="/transformation/">
+            <img class="teaching-card-thumb" src="/assets/dog-after-rescue.jpg" alt="A rescued dog resting peacefully on a caregiver's lap" width="1200" height="800" loading="lazy">
+            <div class="teaching-card-body">
+              <div class="teaching-card-kicker">Visual exploration</div>
+              <h2>The Transformation</h2>
+              <p class="teaching-card-sub">From disconnection to connection.</p>
+              <p>A visual exploration of our unconsciousness, what we escape, and how we transform.</p>
+              <span class="pillar-link">Explore the transformation ${arrowRight}</span>
+            </div>
+          </a>
+
+          <a class="teaching-card" href="/scrooge/">
+            <img class="teaching-card-thumb explore-thumb-scrooge" src="/assets/scrooge-thumb.webp" alt="Illustration of Ebenezer Scrooge" width="900" height="900" loading="lazy">
+            <div class="teaching-card-body">
+              <div class="teaching-card-kicker">Essay &amp; audio</div>
+              <h2>The Redemption of Scrooge</h2>
+              <p class="teaching-card-sub">From avoidance to care.</p>
+              <p>How confronting what we escape can transform us.</p>
+              <span class="pillar-link">Explore Scrooge ${arrowRight}</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
 export const pages = {
   '/': {
     title: 'Home',
@@ -250,6 +336,11 @@ export const pages = {
     title: 'Stewardship',
     description: 'Technology can free us from much of the labor of survival. Consciousness transforms what we do with that freedom.',
     render: stewardship
+  },
+  '/teachings': {
+    title: 'Teachings',
+    description: 'An exploration of our disconnection from reality and the possibility of returning to it.',
+    render: teachings
   },
   '/community-animal-park': {
     title: 'The Community Animal Park',

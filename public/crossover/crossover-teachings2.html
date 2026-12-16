@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Crossover: From Unconsciousness to Reality</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0B0C0E',
+            charcoal: '#13151A',
+            slatecard: '#191C23',
+            parchment: '#EAE4D7',
+            mutedstone: '#9C9689',
+            ember: '#D97736',
+            goldleaf: '#C5A059',
+            lucid: '#5E9E8C',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0B0C0E;
+      color: #EAE4D7;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle grain overlay for contemplative editorial feel */
+    .grain-bg::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0C0E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A2E39;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C5A059;
+    }
+  </style>
+</head>
+<body class="grain-bg antialiased selection:bg-ember/30 selection:text-parchment">
+
+  <!-- Top Minimal Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-40 backdrop-blur-md bg-obsidian/80 border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/teachings" class="font-serif text-xl sm:text-2xl tracking-wide text-parchment font-semibold flex items-center gap-2.5" aria-label="Crossover Teachings">
+        <span class="w-2 h-2 rounded-full bg-goldleaf inline-block"></span>
+        The Crossover
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.16em] text-mutedstone">
+        <a href="/teachings" class="hover:text-parchment transition-colors">Teachings</a>
+        <a href="#unconsciousness" class="hover:text-parchment transition-colors">1. Unconsciousness</a>
+        <a href="#pain-body" class="hover:text-parchment transition-colors">2. The Pain-Body</a>
+        <a href="#divinity" class="hover:text-parchment transition-colors">3. Religion to Reality</a>
+        <a href="#lens-explorer" class="hover:text-goldleaf transition-colors">Lens Switcher</a>
+        <a href="#sit-with-this" class="hover:text-parchment transition-colors">Pause</a>
+      </nav>
+      <a href="#lens-explorer" class="md:hidden text-xs uppercase tracking-widest px-3 py-1.5 rounded-full border border-goldleaf/40 text-goldleaf">
+        Explore Lens
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="top" class="relative min-h-screen flex flex-col justify-center pt-24 pb-16 px-4 sm:px-6 overflow-hidden">
+    <!-- Atmospheric Ambient Canvas -->
+    <canvas id="heroCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
+    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/30 via-obsidian/60 to-obsidian pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto text-center space-y-8">
+      <!-- Three-Step Pill -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-4 py-2 rounded-full bg-slatecard/80 border border-white/10 text-xs sm:text-sm tracking-widest uppercase text-goldleaf">
+        <span>1. Awareness</span>
+        <span class="text-mutedstone">→</span>
+        <span>2. Suffer the Pain-Body</span>
+        <span class="text-mutedstone">→</span>
+        <span>3. See Divinity</span>
+      </div>
+
+      <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-semibold tracking-tight text-parchment leading-[1.04]">
+        The Crossover
+      </h1>
+
+      <p class="font-serif italic text-xl sm:text-2xl md:text-3xl text-mutedstone max-w-2xl mx-auto leading-relaxed">
+        “Unconsciousness is simply seeing yourself as ‘bad.’ Every word points to something in reality—not to carry information, but to awaken sight.”
+      </p>
+
+      <!-- Core Thesis Box -->
+      <div class="max-w-3xl mx-auto bg-charcoal/90 backdrop-blur-sm border border-white/10 rounded-2xl p-6 sm:p-8 text-left space-y-4 shadow-2xl">
+        <div class="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-ember font-semibold">
+          <span>The Starting Point of Reality</span>
+        </div>
+        <p class="text-base sm:text-lg text-parchment/90 leading-relaxed">
+          Words like <span class="text-goldleaf font-medium">“bad”</span> or <span class="text-goldleaf font-medium">“sin”</span> (<em>missing the mark</em>) do not carry truth on their own—you must see what they point at in reality. Using “bad” here is not self-hatred or moralizing; it is the sober awareness of our <strong class="text-parchment font-medium">creaturehood</strong>.
+        </p>
+        <p class="text-sm sm:text-base text-mutedstone leading-relaxed">
+          We are apes shaped by evolution, inherently disconnected from reality, whose minds constantly “think” about false data. Most humans assume they are good—spotting the speck in everyone else’s eye while missing the log in their own. Seeing your own wrongness, your false conclusions, and your evolutionary disconnection is the rare threshold of consciousness.
+        </p>
+      </div>
+
+      <div class="pt-4">
+        <a href="#unconsciousness" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-mutedstone hover:text-parchment transition-colors">
+          <span>Begin the Crossing</span>
+          <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: UNCONSCIOUSNESS & THE EVOLUTIONARY PROGRAM -->
+  <section id="unconsciousness" class="py-20 sm:py-28 px-4 sm:px-6 border-t border-white/5">
+    <div class="max-w-5xl mx-auto space-y-16">
+      <div class="reveal space-y-4 max-w-3xl">
+        <p class="text-xs uppercase tracking-[0.22em] text-ember font-semibold">Stage I · Evolutionary Disconnection</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-parchment leading-tight">
+          The Evolutionary Program &amp; The Stray Dog
+        </h2>
+        <p class="text-mutedstone text-lg leading-relaxed">
+          You are working 100% correctly—in the realm of evolution. Evolution wired us to believe we are “one of the good ones” because feeling righteous produces pleasure and survival advantage. Yet awareness means transcending our evolution.
+        </p>
+      </div>
+
+      <!-- Visual Illustration 1: The Stray Dog Metaphor -->
+      <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-charcoal border border-white/10 rounded-3xl p-6 sm:p-10 shadow-xl">
+        <div class="lg:col-span-6">
+          <!-- Painterly Art: The Stray Dog Running From Rescuers -->
+          <figure class="relative rounded-2xl overflow-hidden bg-obsidian border border-white/10 aspect-[4/3]">
+            <img src="/assets/teachings2-stray-dog.jpg" alt="Painterly illustration of a stray dog bolting away in fear from a kneeling caregiver offering an open hand in warm light" class="w-full h-full object-cover" loading="lazy">
+            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-obsidian/95 via-obsidian/70 to-transparent px-5 pt-10 pb-4 text-[11px] uppercase tracking-[0.18em] text-mutedstone">
+              Disconnection from reality caused by evolution
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5">
+          <h3 class="font-serif text-2xl sm:text-3xl text-parchment font-semibold">
+            The Stray Dog Running From Rescuers
+          </h3>
+          <p class="text-parchment/90 leading-relaxed">
+            Hold this image in your mind: a stray dog bolting in terror from the very rescuers kneeling down to save it. Its survival wiring reads help as threat.
+          </p>
+          <p class="text-mutedstone leading-relaxed">
+            Could we be the exact same? Because we are disconnected from reality, our minds process <span class="text-parchment">false data</span>. Even when we genuinely try to do good, our evolutionary blindness makes it turn out bad. Only a few people ever wake up to this disconnection; most remain locked inside the evolutionary program—what Eckhart Tolle calls the <span class="text-goldleaf">egoic mind</span>.
+          </p>
+        </div>
+      </div>
+
+      <!-- The Egoic Mind & Constructs -->
+      <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-slatecard/70 border border-white/10 rounded-2xl p-6 sm:p-8 space-y-4">
+          <div class="text-xs uppercase tracking-widest text-goldleaf">The Egoic Program</div>
+          <h3 class="font-serif text-2xl text-parchment font-semibold">
+            “MY LIFE, MY STUFF, MY STORY”
+          </h3>
+          <p class="text-mutedstone leading-relaxed">
+            In unconsciousness, you mistake mental constructs for solid reality. You treat your personal story, your tribe, and your nation as sacred truths. Identities act as egoic inflation—they give a hit of pleasure whenever you feel superior to an outsider.
+          </p>
+          <p class="text-mutedstone leading-relaxed">
+            Every “country” is an absurd illusion—an arbitrary border enclosing varying degrees of unconsciousness, a handful of rich and powerful rulers, and millions simply trying to make a living. The notion that a nation is “united” under an ideology or religion is pure fiction, and justice itself is an illusion whenever connected power protects its own.
+          </p>
+        </div>
+
+        <div class="bg-slatecard/70 border border-white/10 rounded-2xl p-6 sm:p-8 space-y-4">
+          <div class="text-xs uppercase tracking-widest text-ember">The Illusion of Leadership</div>
+          <h3 class="font-serif text-2xl text-parchment font-semibold">
+            The Enemy Is Unconsciousness
+          </h3>
+          <p class="text-mutedstone leading-relaxed">
+            Media networks are fake—they merely monetize division. You tune into the channel that broadcasts the crimes of your ideological opponents so you can feel righteous.
+          </p>
+          <p class="text-parchment/90 leading-relaxed bg-obsidian/70 border-l-2 border-ember p-4 rounded-r-xl italic">
+            “Your ‘leader’ will never say: ‘You are a sinner and you are avoiding pain’—because the moment they tell you the truth, their power ends. Instead, they must tell you that YOU are the best and keep you in conflict with others so you stay distracted while they remain in comfort, wealth, and power.”
+          </p>
+          <p class="text-mutedstone text-sm leading-relaxed">
+            Every “king” is a primitive absurdity. We do not need more charismatic leaders—we should use AI to build transparent, functional systems that actually work.
+          </p>
+        </div>
+      </div>
+
+      <!-- Two Factions of Unconsciousness: Left & Right -->
+      <div class="reveal space-y-6">
+        <div class="max-w-3xl">
+          <h3 class="font-serif text-3xl text-parchment font-semibold">
+            Two Factions, One Unconsciousness
+          </h3>
+          <p class="text-mutedstone mt-2 leading-relaxed">
+            Political factions are twin escapes from seeing reality. Both sides operate entirely inside the egoic mind, refusing to confront the truth of their own creaturehood.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Left -->
+          <div class="bg-charcoal border border-white/10 rounded-2xl p-6 sm:p-8 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-white/5 text-parchment">The “Left”</span>
+              <span class="text-xs text-mutedstone">Escape via External Blame</span>
+            </div>
+            <h4 class="font-serif text-2xl text-parchment">“THEY Are Bad — Not Me”</h4>
+            <p class="text-mutedstone leading-relaxed">
+              The Left represents utter lostness and an escape from the truth of <strong class="text-parchment">“I AM BAD.”</strong> It has no concept of sin—only “THEY are bad.” Every problem is blamed on an external “oppressor.” The narrative whispers: <em>focus on THEM, not YOU; life would be paradise without THEM.</em>
+            </p>
+            <p class="text-parchment/90 leading-relaxed">
+              In reality, <strong class="text-ember">you are 100% the problem</strong>. Your unconsciousness blinds you to how you generate trash, fund nuclear weapons, and make the machine run—all while believing you are “good” and that voting for other “good” people will fix the world.
+            </p>
+          </div>
+
+          <!-- Right -->
+          <div class="bg-charcoal border border-white/10 rounded-2xl p-6 sm:p-8 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-white/5 text-parchment">The “Right”</span>
+              <span class="text-xs text-mutedstone">Escape via Egoic Religion</span>
+            </div>
+            <h4 class="font-serif text-2xl text-parchment">“Egoic Christianity”</h4>
+            <p class="text-mutedstone leading-relaxed">
+              While the Right retains a surface structure of order that the Left lacks, it is equally lost—built on <strong class="text-parchment">egoic Christianity</strong> and completely disconnected from who Jesus actually is.
+            </p>
+            <p class="text-parchment/90 leading-relaxed">
+              Instead of confronting the self, it turns the Gospels into the very things Jesus warned against: <span class="text-goldleaf">rocky ground, the cares of this world, and the deceitfulness of wealth</span>—wrapping tribal pride and nationalism in religious language.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SUFFERING THE PAIN-BODY (TRUE REPENTANCE) -->
+  <section id="pain-body" class="py-20 sm:py-28 px-4 sm:px-6 bg-charcoal/50 border-t border-white/5">
+    <div class="max-w-5xl mx-auto space-y-14">
+      <div class="reveal space-y-4 max-w-3xl">
+        <p class="text-xs uppercase tracking-[0.22em] text-goldleaf font-semibold">Stage II · Facing the Inner Wound</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-parchment leading-tight">
+          Suffer the Pain-Body: What Repentance Actually Means
+        </h2>
+        <p class="text-mutedstone text-lg leading-relaxed">
+          To “repent” is not joining a religion or reciting beliefs. To repent is <span class="text-parchment">reality</span>. It is waking up to the unconscious coping mechanisms we use to run from the buried pain of our lives.
+        </p>
+      </div>
+
+      <div class="reveal grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Card 1: Coping Mechanisms -->
+        <div class="bg-obsidian border border-white/10 rounded-2xl p-6 sm:p-7 space-y-4">
+          <div class="w-10 h-10 rounded-xl bg-ember/15 border border-ember/30 flex items-center justify-center text-ember font-serif text-xl font-bold">
+            I
+          </div>
+          <h3 class="font-serif text-2xl text-parchment font-semibold">
+            Unmasking Coping Mechanisms
+          </h3>
+          <p class="text-mutedstone text-sm sm:text-base leading-relaxed">
+            In <em>A New Earth</em>, Eckhart Tolle describes facing the <strong class="text-parchment">pain-body</strong>—the accumulated emotional pain we carry and constantly try to outrun. Consider how a person bullies others, secretly hoping they strike back so they finally have an excuse to rage against their missing father.
+          </p>
+          <p class="text-parchment/90 text-sm sm:text-base leading-relaxed">
+            You cannot skip this step. Before you can ever see clearly, you must stop numbing yourself, stop projecting, and <span class="text-goldleaf">feel and suffer the pain</span> you have spent your life avoiding.
+          </p>
+        </div>
+
+        <!-- Card 2: Set Yourself Against No Man -->
+        <div class="bg-obsidian border border-white/10 rounded-2xl p-6 sm:p-7 space-y-4">
+          <div class="w-10 h-10 rounded-xl bg-goldleaf/15 border border-goldleaf/30 flex items-center justify-center text-goldleaf font-serif text-xl font-bold">
+            II
+          </div>
+          <h3 class="font-serif text-2xl text-parchment font-semibold">
+            Set Yourself Against No Man
+          </h3>
+          <p class="text-mutedstone text-sm sm:text-base leading-relaxed">
+            To set yourself against another human being is to remain trapped inside the egoic realm. <strong class="text-parchment">You must be in unconsciousness to hate—literally.</strong> Hate is disconnection from reality as utter fact.
+          </p>
+          <p class="text-parchment/90 text-sm sm:text-base leading-relaxed">
+            When you hate, your egoic mind and pain-body are merely reacting to another ape’s egoic mind and pain-body. With awareness, <span class="text-lucid">you SEE instead of hating</span>. You recognize your own past unconsciousness in your “enemies” and refuse to validate their false egoic constructs.
+          </p>
+        </div>
+
+        <!-- Card 3: Forgiveness as Reality -->
+        <div class="bg-obsidian border border-white/10 rounded-2xl p-6 sm:p-7 space-y-4">
+          <div class="w-10 h-10 rounded-xl bg-lucid/15 border border-lucid/30 flex items-center justify-center text-lucid font-serif text-xl font-bold">
+            III
+          </div>
+          <h3 class="font-serif text-2xl text-parchment font-semibold">
+            Forgiveness Is Reality, Not Choice
+          </h3>
+          <p class="text-mutedstone text-sm sm:text-base leading-relaxed">
+            Yes, you can do good—but you remain a creature of evolution. When you compare evolutionary behavior against truth, that gap is what we call <strong class="text-parchment">sin: missing the mark</strong>. That is the only valid identity.
+          </p>
+          <p class="text-parchment/90 text-sm sm:text-base leading-relaxed">
+            “You are bad. I am bad.” Once you truly see yourself, you forgive others <span class="text-goldleaf">not as a moral choice, but as reality</span>. Forgiveness simply means: <em>I share your badness.</em> Don’t ask for forgiveness—return to reality.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: RELIGION TO REALITY & SEEING DIVINITY -->
+  <section id="divinity" class="py-20 sm:py-28 px-4 sm:px-6 border-t border-white/5">
+    <div class="max-w-5xl mx-auto space-y-16">
+      <div class="reveal space-y-4 max-w-3xl">
+        <p class="text-xs uppercase tracking-[0.22em] text-lucid font-semibold">Stage III · Eyes to See</p>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-parchment leading-tight">
+          From Religion to Reality: Seeing Divinity
+        </h2>
+        <p class="text-mutedstone text-lg leading-relaxed">
+          We have two guiding works. First, <em>A New Earth</em> grounds us in connection to reality. Once our eyes are cleared of egoic illusions, we can finally see the significance of <em>The Gospels</em>—not as a religion, but as divinity living among us and teaching us how to transcend the egoic construct.
+        </p>
+      </div>
+
+      <!-- Visual Illustration 2: The Two Criminals on the Cross & Prodigal Return -->
+      <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-charcoal border border-white/10 rounded-3xl p-6 sm:p-10 shadow-xl">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-block text-xs uppercase tracking-widest text-goldleaf border border-goldleaf/30 px-3 py-1 rounded-full">
+            Jesus Has No Religion
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl text-parchment font-semibold">
+            The Two Criminals &amp; The Prodigal Return
+          </h3>
+          <p class="text-mutedstone leading-relaxed">
+            Jesus is anti-religion and anti-ideology—because no human ever lives up to an ideology; they are all fake. Egoic Christianity, fractured into 500 denominations, tells you simply to “believe.” That is not it. Belief without awakening is just another unconscious escape.
+          </p>
+          <div class="space-y-3 pt-1">
+            <div class="p-4 rounded-xl bg-obsidian/80 border border-white/5">
+              <div class="text-xs uppercase tracking-wider text-ember font-semibold mb-1">The First Criminal (Unconsciousness)</div>
+              <p class="text-sm text-mutedstone leading-relaxed">
+                He mocks: <em>“If you have power, save yourself.”</em> In doing so, he exposes his total unconsciousness—expecting divinity to behave like a self-preserving creature of evolution.
+              </p>
+            </div>
+            <div class="p-4 rounded-xl bg-obsidian/80 border border-lucid/30">
+              <div class="text-xs uppercase tracking-wider text-lucid font-semibold mb-1">The Second Criminal (Awareness &amp; Return)</div>
+              <p class="text-sm text-parchment/90 leading-relaxed">
+                He connects to reality, owns his truth, and returns like the prodigal son. You must do it—you must repent, evolve, and return. Forgiveness is connection and return. God knows if you have returned to reality and Him—and if you do, you are saved like the second criminal, even if society always hates you and calls you “bad.”
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <!-- Painterly Art: Three Crosses at Dusk -->
+          <figure class="relative rounded-2xl overflow-hidden bg-obsidian border border-white/10 aspect-[4/3]">
+            <img src="/assets/teachings2-crosses.jpg" alt="Contemplative painterly illustration of three wooden crosses at twilight, with warm golden light behind the center cross" class="w-full h-full object-cover" loading="lazy">
+            <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-obsidian/95 via-obsidian/70 to-transparent px-5 pt-10 pb-4 text-[11px] uppercase tracking-[0.18em] text-mutedstone">
+              Divinity does not behave like a creature
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE LENS SWITCHER: EGOIC MIND VS. AWARENESS -->
+  <section id="lens-explorer" class="py-20 sm:py-28 px-4 sm:px-6 bg-charcoal/60 border-t border-white/5">
+    <div class="max-w-5xl mx-auto space-y-10">
+      <div class="reveal text-center max-w-2xl mx-auto space-y-4">
+        <p class="text-xs uppercase tracking-[0.22em] text-goldleaf font-semibold">Interactive Reflection</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-parchment">
+          Two Ways of Seeing Reality
+        </h2>
+        <p class="text-mutedstone text-base sm:text-lg">
+          Toggle between the <span class="text-ember">Evolutionary Egoic Program</span> and <span class="text-lucid">Awareness (The Crossover)</span> to inspect how each lens interprets the same human reality.
+        </p>
+
+        <!-- Mode Toggle Buttons -->
+        <div class="pt-3 inline-flex p-1.5 rounded-full bg-obsidian border border-white/10 shadow-inner" role="group" aria-label="Perspective Toggle">
+          <button id="btnEgo" onclick="setLens('ego')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium tracking-wide transition-all bg-ember text-obsidian shadow">
+            Evolutionary Ego
+          </button>
+          <button id="btnBoth" onclick="setLens('both')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium tracking-wide transition-all text-mutedstone hover:text-parchment">
+            Side-by-Side
+          </button>
+          <button id="btnAware" onclick="setLens('aware')" class="px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium tracking-wide transition-all text-mutedstone hover:text-parchment">
+            Awareness (Reality)
+          </button>
+        </div>
+      </div>
+
+      <!-- Topic Selector Tabs -->
+      <div id="topicTabs" class="reveal flex flex-wrap justify-center gap-2 sm:gap-3"></div>
+
+      <!-- Dynamic Comparison Card -->
+      <div id="lensDisplay" class="reveal bg-obsidian border border-white/10 rounded-3xl p-6 sm:p-10 shadow-2xl transition-all duration-300">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING MEDITATION: SIT ON THAT -->
+  <section id="sit-with-this" class="py-24 sm:py-36 px-4 sm:px-6 border-t border-white/5 relative overflow-hidden">
+    <div class="max-w-5xl mx-auto space-y-14">
+      <div class="reveal text-center max-w-3xl mx-auto space-y-6">
+        <p class="text-xs uppercase tracking-[0.25em] text-mutedstone">The Final Image · Stop &amp; Consider</p>
+        <h2 class="font-serif text-4xl sm:text-6xl font-semibold text-parchment leading-tight">
+          People Are at War.<br />
+          <span class="italic text-goldleaf">Their Home Lives Are Exactly the Same.</span>
+        </h2>
+        <p class="text-lg sm:text-xl text-mutedstone leading-relaxed">
+          Sit on that. Their lives are the same. They do the exact same things—waking up, feeding their children, worrying about bills, washing dishes, hoping for peace—while their “countries” are at war.
+        </p>
+      </div>
+
+      <!-- Painterly Diptych Illustration 3: Two Identical Homes Separated by an Imaginary Border -->
+      <div class="reveal bg-charcoal border border-white/10 rounded-3xl p-4 sm:p-8 shadow-2xl">
+        <figure class="rounded-2xl overflow-hidden bg-obsidian border border-white/10">
+          <div class="relative">
+            <img src="/assets/teachings2-same-homes.jpg" alt="Split painterly illustration showing two families in warring countries living identical warm home lives separated only by a thin border line" class="w-full h-auto block" loading="lazy">
+            <div class="pointer-events-none absolute inset-y-0 left-1/2 -translate-x-1/2 flex flex-col items-center justify-center" aria-hidden="true">
+              <span class="px-3 py-1 rounded-full bg-obsidian/90 border border-ember/70 text-[10px] uppercase tracking-[0.18em] text-ember shadow-lg">Fake border</span>
+            </div>
+          </div>
+          <figcaption class="px-5 py-5 border-t border-white/10 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-center text-[11px] uppercase tracking-[0.18em] text-mutedstone">
+              <span>“Nation A” · Same dinner, same love</span>
+              <span>“Nation B” · Same dinner, same love</span>
+            </div>
+            <p class="text-center font-serif italic text-lg text-parchment/90">
+              “Think about this. Do we stop for a moment to consider this?”
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- Quiet Reflection Timer / Stillness Prompt -->
+      <div class="reveal max-w-2xl mx-auto text-center space-y-6 bg-slatecard/60 border border-white/10 rounded-3xl p-8 sm:p-10">
+        <p class="font-serif italic text-2xl sm:text-3xl text-parchment leading-relaxed">
+          “This awareness solves everything, though it will be a long time coming. Do we stop for a moment to consider this?”
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm uppercase tracking-[0.18em] text-goldleaf pt-2">
+          <span>1) Awareness</span>
+          <span>•</span>
+          <span>2) Suffer the Pain-Body</span>
+          <span>•</span>
+          <span>3) See Divinity</span>
+        </div>
+
+        <div class="pt-4">
+          <button id="pauseBtn" onclick="toggleStillness()" class="px-6 py-3 rounded-full bg-parchment text-obsidian font-medium text-sm tracking-wide hover:bg-goldleaf transition-colors">
+            Take 30 Seconds of Stillness
+          </button>
+          <p id="pauseStatus" class="text-xs text-mutedstone mt-3 h-5"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Footer -->
+  <footer class="py-10 px-4 sm:px-6 border-t border-white/5 text-center text-xs text-mutedstone space-y-2">
+    <p class="font-serif italic text-base text-parchment/80">The Crossover — Unconsciousness → The Pain-Body → Religion to Reality</p>
+    <p>See yourself clearly. Set yourself against no man. Return to reality.</p>
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. INTERACTIVE LENS EXPLORER DATA & LOGIC
+    // ==========================================
+    const lensTopics = [
+      {
+        id: 'bad-sin',
+        label: '“Bad” & Sin',
+        egoTitle: 'Moral Superiority & Externalizing',
+        egoBody: '“I am one of the good ones. Badness belongs to criminals, corrupt politicians, and people on the other side. I see the speck in everyone else’s eye and never notice the log in my own.”',
+        awareTitle: 'Creaturehood & Missing the Mark',
+        awareBody: '“I am an ape shaped by evolution, inherently disconnected from reality and running on false data. Sin is simply the gap between my evolutionary behavior and truth—missing the mark. Saying ‘I am bad’ is not shame; it is accurate sight.”'
+      },
+      {
+        id: 'politics-nations',
+        label: 'Countries & Politics',
+        egoTitle: 'Tribal Identity & Media Outrage',
+        egoBody: '“My country is real and united under our values. My political side is fighting for justice against THEIR evil. Watching news about my opponents’ crimes validates how right I am.”',
+        awareTitle: 'Absurd Illusions & Shared Complicity',
+        awareBody: '“Every country is an absurd illusion—a few rich and powerful rulers and millions trying to make a living. Neither Left (‘THEY are bad’) nor Right (‘egoic Christianity’) sees reality. I am 100% the problem when I stay unconscious while generating trash and funding nukes.”'
+      },
+      {
+        id: 'repentance',
+        label: 'Repentance',
+        egoTitle: 'Religious Performance & Distraction',
+        egoBody: '“Repentance means joining a denomination, reciting the right beliefs, or feeling temporary guilt before going right back to my distractions and coping habits.”',
+        awareTitle: 'Facing & Suffering the Pain-Body',
+        awareBody: '“Repentance is reality, not religion. It means becoming aware of the coping mechanisms I use to escape pain—like provoking others so I can rage against an absent father—and actually feeling and suffering that pain until I return like the prodigal son.”'
+      },
+      {
+        id: 'enemies-forgiveness',
+        label: 'Enemies & Forgiveness',
+        egoTitle: 'Hatred & Moral Condescension',
+        egoBody: '“I hate my enemies because they deserve it—or, if I forgive them, it is a noble moral choice I bestow from above while still believing I am better than them.”',
+        awareTitle: 'Seeing Shared Reality (No Choice Needed)',
+        awareBody: '“You must be unconscious to hate—hate is one ape’s pain-body reacting to another’s. With awareness, you SEE your own past unconsciousness in your enemy. Forgiveness is not a choice or morality; it is simply recognizing reality: I share your badness.”'
+      },
+      {
+        id: 'divinity-cross',
+        label: 'Divinity & The Cross',
+        egoTitle: 'The First Criminal’s Demand',
+        egoBody: '“‘If you have power, save yourself.’ Divinity should act like a creature—using power for self-preservation, tribal victory, and worldly comfort.”',
+        awareTitle: 'The Second Criminal’s Return',
+        awareBody: '“Jesus has no religion and no ideology. Divinity entered human suffering without behaving like an evolutionary creature. Like the second criminal, you connect to reality, own your truth, and return—saved even if society always calls you ‘bad.’”'
+      }
+    ];
+
+    let activeTopicId = lensTopics[0].id;
+    let activeLensMode = 'both'; // 'ego', 'aware', or 'both'
+
+    function renderTabs() {
+      const container = document.getElementById('topicTabs');
+      container.innerHTML = lensTopics.map(topic => {
+        const isActive = topic.id === activeTopicId;
+        return `
+          <button
+            onclick="selectTopic('${topic.id}')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm transition-all border ${
+              isActive
+                ? 'bg-parchment text-obsidian border-parchment font-medium shadow'
+                : 'bg-obsidian/70 text-mutedstone border-white/10 hover:text-parchment hover:border-white/25'
+            }"
+          >
+            ${topic.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderLensDisplay() {
+      const topic = lensTopics.find(t => t.id === activeTopicId);
+      const display = document.getElementById('lensDisplay');
+
+      const egoCard = `
+        <div class="p-6 sm:p-8 rounded-2xl bg-charcoal/90 border border-ember/30 space-y-3">
+          <div class="flex items-center gap-2 text-xs uppercase tracking-widest text-ember font-semibold">
+            <span class="w-2 h-2 rounded-full bg-ember"></span>
+            Evolutionary Egoic Program
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl text-parchment font-semibold">${topic.egoTitle}</h3>
+          <p class="text-mutedstone text-base sm:text-lg leading-relaxed">${topic.egoBody}</p>
+        </div>
+      `;
+
+      const awareCard = `
+        <div class="p-6 sm:p-8 rounded-2xl bg-charcoal/90 border border-lucid/40 space-y-3">
+          <div class="flex items-center gap-2 text-xs uppercase tracking-widest text-lucid font-semibold">
+            <span class="w-2 h-2 rounded-full bg-lucid"></span>
+            Awareness · Connection to Reality
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl text-parchment font-semibold">${topic.awareTitle}</h3>
+          <p class="text-parchment/95 text-base sm:text-lg leading-relaxed">${topic.awareBody}</p>
+        </div>
+      `;
+
+      if (activeLensMode === 'ego') {
+        display.innerHTML = `<div class="max-w-2xl mx-auto">${egoCard}</div>`;
+      } else if (activeLensMode === 'aware') {
+        display.innerHTML = `<div class="max-w-2xl mx-auto">${awareCard}</div>`;
+      } else {
+        display.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">${egoCard}${awareCard}</div>`;
+      }
+    }
+
+    function selectTopic(id) {
+      activeTopicId = id;
+      renderTabs();
+      renderLensDisplay();
+    }
+
+    function setLens(mode) {
+      activeLensMode = mode;
+      const btnEgo = document.getElementById('btnEgo');
+      const btnBoth = document.getElementById('btnBoth');
+      const btnAware = document.getElementById('btnAware');
+
+      const baseClass = 'px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium tracking-wide transition-all ';
+      btnEgo.className = baseClass + (mode === 'ego' ? 'bg-ember text-obsidian shadow' : 'text-mutedstone hover:text-parchment');
+      btnBoth.className = baseClass + (mode === 'both' ? 'bg-goldleaf text-obsidian shadow' : 'text-mutedstone hover:text-parchment');
+      btnAware.className = baseClass + (mode === 'aware' ? 'bg-lucid text-obsidian shadow' : 'text-mutedstone hover:text-parchment');
+
+      renderLensDisplay();
+    }
+
+    // ==========================================
+    // 2. STILLNESS TIMER IN CLOSING SECTION
+    // ==========================================
+    let stillnessInterval = null;
+    function toggleStillness() {
+      const btn = document.getElementById('pauseBtn');
+      const status = document.getElementById('pauseStatus');
+
+      if (stillnessInterval) {
+        clearInterval(stillnessInterval);
+        stillnessInterval = null;
+        btn.textContent = 'Take 30 Seconds of Stillness';
+        status.textContent = '';
+        return;
+      }
+
+      let seconds = 30;
+      btn.textContent = 'End Stillness';
+      status.textContent = `Sit quietly with this truth… ${seconds}s`;
+
+      stillnessInterval = setInterval(() => {
+        seconds--;
+        if (seconds <= 0) {
+          clearInterval(stillnessInterval);
+          stillnessInterval = null;
+          btn.textContent = 'Take 30 Seconds of Stillness';
+          status.textContent = 'Awareness is seeing without division.';
+        } else {
+          status.textContent = `Sit quietly with this truth… ${seconds}s`;
+        }
+      }, 1000);
+    }
+
+    // ==========================================
+    // 3. SUBTLE HERO AMBIENT PARTICLE CANVAS
+    // ==========================================
+    function initHeroCanvas() {
+      const canvas = document.getElementById('heroCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width, height, particles;
+
+      function resize() {
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+        particles = Array.from({ length: 42 }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.8 + 0.5,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: (Math.random() - 0.5) * 0.22,
+          alpha: Math.random() * 0.45 + 0.1
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(197, 160, 89, ${p.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    }
+
+    // ==========================================
+    // 4. SCROLL REVEAL OBSERVER & INIT
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTabs();
+      renderLensDisplay();
+      initHeroCanvas();
+
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>

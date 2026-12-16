@@ -1623,6 +1623,131 @@ p {
   gap: 28px;
 }
 
+.explore-further-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+}
+
+.teachings-pillars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 22px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.teachings-pillars span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.teachings-pillars span + span::before {
+  content: '·';
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.teachings-wrap {
+  max-width: 1120px;
+}
+
+.teachings-group-label {
+  background: none;
+  padding: 0;
+  color: #5b6259;
+  margin-bottom: 24px;
+}
+
+.teachings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.teachings-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.teaching-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: #fffcf6;
+}
+
+.teaching-card-thumb {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.teaching-card-thumb.explore-thumb-scrooge {
+  object-position: 92% 25%;
+}
+
+.teaching-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20px 22px 22px;
+}
+
+.teaching-card-kicker {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 650;
+  color: #5b6259;
+  margin-bottom: 6px;
+}
+
+.teaching-card-body h2 {
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.teaching-card:hover .teaching-card-body h2 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.teaching-card-sub {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+
+.teaching-card-body p:last-of-type {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #3a3f38;
+  margin: 0 0 14px;
+}
+
+.teaching-card-body .pillar-link {
+  margin-top: auto;
+}
+
+@media (max-width: 960px) {
+  .teachings-grid,
+  .teachings-grid--two {
+    grid-template-columns: 1fr;
+  }
+}
+
 .explore-card {
   display: grid;
   grid-template-columns: 112px minmax(0, 1fr);

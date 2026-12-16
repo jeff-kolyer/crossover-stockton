@@ -50,23 +50,14 @@ export function homePage() {
         <div class="explore-further-head">
           <div id="explore-further-heading" class="eyebrow">Explore further</div>
         </div>
-        <div class="explore-further-grid">
-          <a class="explore-card" href="/transformation/">
-            <img src="/assets/dog-after-rescue.jpg" alt="A rescued dog resting peacefully on a caregiver's lap" width="1200" height="800" loading="lazy">
+        <div class="explore-further-grid explore-further-grid--two">
+          <a class="explore-card" href="/teachings">
+            <img src="/assets/teachings-essay-thumb.webp" alt="A caregiver crouching to offer an open hand to a wary stray dog" width="1200" height="800" loading="lazy">
             <div class="explore-card-copy">
-              <h3>The Transformation</h3>
-              <p class="explore-card-sub">From disconnection to connection.</p>
-              <p>A visual exploration of our unconsciousness and how we transform.</p>
-              <span class="pillar-link">Explore the transformation ${arrowRight}</span>
-            </div>
-          </a>
-          <a class="explore-card" href="/scrooge/">
-            <img class="explore-thumb-scrooge" src="/assets/scrooge-thumb.webp" alt="Illustration of Ebenezer Scrooge" width="900" height="900" loading="lazy">
-            <div class="explore-card-copy">
-              <h3>Scrooge</h3>
-              <p class="explore-card-sub">From avoidance to care.</p>
-              <p>How confronting what we escape can transform us.</p>
-              <span class="pillar-link">Explore Scrooge ${arrowRight}</span>
+              <h3>Teachings</h3>
+              <p class="explore-card-sub">Unconsciousness, the pain-body and divinity.</p>
+              <p>Essays and visual explorations of our disconnection from reality and the possibility of returning to it.</p>
+              <span class="pillar-link">Explore the teachings ${arrowRight}</span>
             </div>
           </a>
           <a class="explore-card" href="/workspace.html">
@@ -75,7 +66,7 @@ export function homePage() {
               <h3>The Stockton Chapter</h3>
               <p class="explore-card-sub">Where ideas meet reality.</p>
               <p>Investigating unmet needs and practical ways to address them.</p>
-              <span class="pillar-link">Explore local work ${arrowRight}</span>
+              <span class="pillar-link">Explore the work ${arrowRight}</span>
             </div>
           </a>
         </div>
