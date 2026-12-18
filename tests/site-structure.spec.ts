@@ -17,6 +17,7 @@ test('editorial pages, sources, and tracker routes remain usable', async ({ page
     ['/teachings', 'The teachings of Crossover.'],
     ['/community-animal-park', 'The Community Animal Park'],
     ['/community-cat', 'The Community Cat'],
+    ['/cat-at-the-door', 'The Cat at the Door'],
     ['/ripon-dilemma', 'The Ripon Dilemma'],
     ['/about', 'How Crossover works in Stockton.']
   ]) {

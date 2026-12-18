@@ -3962,6 +3962,46 @@
     ]
   },
   {
+    "id": "PUB-2026-004",
+    "originalId": "article-cat-at-the-door",
+    "title": "The Cat at the Door",
+    "type": "Crossover article",
+    "focus_ids": [
+      "community-cats"
+    ],
+    "date": "2026-12-17",
+    "dateDisplay": "December 17, 2026",
+    "checked": "2026-12-17",
+    "publisher": "Crossover Stockton",
+    "status": "published",
+    "summary": "Dec 17 · All remaining food gone; a second distinct cat observed. Food and water replenished.",
+    "content": null,
+    "link": "/cat-at-the-door",
+    "sources": [],
+    "limitations": "Firsthand Stockton field observations and working hypotheses; distinguishes direct sightings from indirect bowl-level clues without inferring hunger, ownership, or health status or disclosing exact locations.",
+    "attachments": [
+      {
+        "label": "Read article",
+        "url": "/cat-at-the-door",
+        "type": "article"
+      }
+    ],
+    "related_record_ids": [
+      "PUB-2026-001",
+      "PUB-2026-003"
+    ],
+    "rows": [],
+    "custody": [],
+    "claims": [],
+    "response": "",
+    "tags": [
+      "community-cat",
+      "conscious-community",
+      "field-journal",
+      "article"
+    ]
+  },
+  {
     "id": "DATA-2026-002",
     "originalId": "explorer-animal-care",
     "title": "Animal Services Data Explorer",
