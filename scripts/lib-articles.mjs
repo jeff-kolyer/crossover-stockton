@@ -139,6 +139,19 @@ function renderWorkspaceBodyHtml(body) {
   }).join('\n');
 }
 
+// Workspace date formatting expects ISO calendar dates; editorial dates may be written in full.
+function workspaceDate(value) {
+  const text = String(value || '').trim();
+  if (!text) return null;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return text;
+  const match = text.match(/^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$/);
+  if (!match) return null;
+  const month = ['January','February','March','April','May','June','July','August','September','October','November','December'].findIndex(m => m.toLowerCase() === match[1].toLowerCase()) + 1;
+  if (!month) return null;
+  const date = new Date(Date.UTC(Number(match[3]), month - 1, Number(match[2])));
+  return date.getUTCMonth() === month - 1 ? date.toISOString().slice(0, 10) : null;
+}
+
 export async function loadMarkdownArticles(dir = 'src/content/articles') {
   const files = (await readdir(dir)).filter(f => f.endsWith('.md')).sort();
   const pages = {};
@@ -165,11 +178,11 @@ export async function loadMarkdownArticles(dir = 'src/content/articles') {
       lead: meta.lead,
       date: meta.date,
       dateDisplay: meta.dateDisplay,
-      updated: meta.updated || null,
+      updated: workspaceDate(meta.updated),
       location: meta.location,
       limits: meta.limits || '',
       sources: parsedSources,
-      updates: parsedUpdates,
+      updates: parsedUpdates.map(update => ({ ...update, date: workspaceDate(update.date) })),
       bodyHtml
     };
     records.push({
