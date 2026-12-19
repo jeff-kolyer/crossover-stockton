@@ -6,13 +6,14 @@ title: The Cat at the Door
 lead: An evolving encounter
 date: 2026-12-17
 dateDisplay: December 17, 2026
-updated: December 17, 2026
+updated: December 18, 2026
 location: Stockton, California
 kind: Crossover article
-summary: Dec 17 · All remaining food gone; a second distinct cat observed. Food and water replenished.
+summary: Dec 18 · Mowing disturbed the feeding station; food use uncertain, little apparent water loss. Food and water replenished.
 limits: Firsthand Stockton field observations and working hypotheses; distinguishes direct sightings from indirect bowl-level clues without inferring hunger, ownership, or health status or disclosing exact locations.
 tags: community-cat, conscious-community, field-journal, stewardship, article
 updates:
+  - December 18, 2026 | Mowing overturned a bowl and disturbed the station. Food use could not be reliably determined; little apparent water loss. No cats seen during the evening check. Fresh food and water provided.
   - December 17, 2026 | All remaining food gone; a second distinct white-and-gray cat observed near the feeding area. Water and food replenished; evening routine targeted for 5–6 PM local time.
   - December 16, 2026 | Corrected prior interval: previous dry food was all gone, ~10 fl oz of ~30 fl oz water missing over ~2 days. Replenished water, wet food, and 1 cup dry food; dark-gray cat absent 1 hour later, then all wet food and ~half dry food gone later that evening.
 onward:
@@ -51,6 +52,8 @@ This log separates direct sightings from indirect bowl-level clues and working h
 - **Dec 15, 2026 (afternoon) — First directly witnessed eating:** Both previous wet and dry food were entirely gone. The slender, solid dark-gray cat was present when fresh food was set out and was **directly observed** beginning to eat the wet food. Water level was not separately recorded.
 - **Dec 16, 2026 — Replenishment, follow-up, and evening check:** Correction for the prior interval: all previously set dry food was gone, and approximately 10 fl oz of ~30 fl oz of water was missing over roughly two days. Refilled roughly 28–30 fl oz of fresh water, one small wet-food serving, and one measuring cup of dry food. Roughly one hour later, the dark-gray cat was not present (monitoring was not continuous). At a subsequent evening check (estimated 1–3 hours after setting food out), the entire wet-food serving and roughly half the dry food (~half cup) were gone; the eater and exact timing were not directly observed.
 - **Dec 17, 2026 (evening) — A second distinct cat:** All remaining dry food from Dec 16 was gone. Some water remained (recent apparent water loss estimated at ~10 fl oz per day, approximate); refilled with ~30 fl oz of fresh water and replenished both wet and dry food. **New direct sighting:** A distinct **white-and-gray cat** (white belly, grayish markings/coat, appearing less thin than the dark-gray cat) was seen near the feeding area; the dark-gray cat was not positively identified at this check. With at least two distinct cats in the area, shared-bowl depletion cannot be attributed to one cat alone.
+
+- **Dec 18, 2026 (evening) — A disturbed feeding station:** A mowing crew had blown items around and overturned a bowl. Little water appeared to be missing, though the disturbance prevented a reliable measurement. The previous dry food was expected to be gone, but food consumption could not be confirmed. No cats were seen during the check, so ear tips could not be inspected. Fresh water, dry food and wet food were replenished, resetting the station for the next observation.
 
 ## Practical notes and routine
 
