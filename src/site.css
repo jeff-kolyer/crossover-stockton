@@ -1219,8 +1219,7 @@ p {
   font-size: clamp(1.45rem, 2.3vw, 1.9rem);
   line-height: 1.22;
   letter-spacing: -.025em;
-  margin-bottom: 16px;
-  max-width: 30ch
+  margin-bottom: 16px
 }
 
 .editorial-section p {
