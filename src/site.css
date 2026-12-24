@@ -410,13 +410,6 @@ p {
   max-width: none
 }
 
-.wrap.reading>h1,
-.wrap.reading>h2,
-.wrap.reading>p,
-.wrap.reading>.lead {
-  max-width: 66ch
-}
-
 .reading h2 {
   margin-top: 0
 }
@@ -1232,8 +1225,7 @@ p {
 
 .editorial-section p {
   font-size: 1rem;
-  line-height: 1.68;
-  max-width: 72ch
+  line-height: 1.68
 }
 
 .editorial-section p:last-child {
