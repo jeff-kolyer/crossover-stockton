@@ -50,7 +50,7 @@ export function homePage() {
         <div class="explore-further-head">
           <div id="explore-further-heading" class="eyebrow">Explore further</div>
         </div>
-        <div class="explore-further-grid explore-further-grid--two">
+        <div class="explore-further-grid">
           <a class="explore-card" href="/teachings">
             <img src="/assets/teachings-essay-thumb.webp" alt="A caregiver crouching to offer an open hand to a wary stray dog" width="1200" height="800" loading="lazy">
             <div class="explore-card-copy">
@@ -67,6 +67,15 @@ export function homePage() {
               <p class="explore-card-sub">Where ideas meet reality.</p>
               <p>Investigating unmet needs and practical ways to address them.</p>
               <span class="pillar-link">Explore the work ${arrowRight}</span>
+            </div>
+          </a>
+          <a class="explore-card" href="/cat-at-the-door">
+            <img src="/assets/community-cat.jpg" alt="Illustration of a community cat outdoors" width="320" height="224" loading="lazy">
+            <div class="explore-card-copy">
+              <h3>The Cat at the Door</h3>
+              <p class="explore-card-sub">An evolving encounter.</p>
+              <p>Meet Chompers and Whisper, two community cats, and follow the story of their care.</p>
+              <span class="pillar-link">Read the article ${arrowRight}</span>
             </div>
           </a>
         </div>
