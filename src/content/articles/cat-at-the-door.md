@@ -46,6 +46,12 @@ This is one possibility of post-scarcity: time and capacity to become present in
 
 **The work discovers the work.**
 
+## Chompers and Whisper — Cats on the Beat
+
+A playful, AI-generated short inspired by the two community cats and their contrasting personalities. Chompers stays for the spotlight; Whisper disappears like a whisper.
+
+::video[Chompers and Whisper — Cats on the Beat](https://www.youtube.com/watch?v=m8RpHdxK3nQ)
+
 ## Field journal
 
 This log separates direct sightings from indirect bowl-level clues and working hypotheses. Bowl depletion alone cannot establish individual consumption, dehydration, hunger, ownership, or health status.
