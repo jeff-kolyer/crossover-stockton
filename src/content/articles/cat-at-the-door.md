@@ -6,17 +6,17 @@ title: The Cat at the Door
 lead: An evolving encounter
 date: 2026-12-17
 dateDisplay: December 17, 2026
-updated: December 23, 2026
+updated: December 24, 2026
 location: Stockton, California
 kind: Crossover article
-summary: Dec 23 · All dry food gone by 2 PM; bowls rescued before weekly leaf blowing. Whisper sighted in the evening; one wet portion offered. Making wet food fair is the new dilemma.
+summary: Dec 24 · All dry food gone; water usage typical; dry food and water replenished. Neither cat sighted. Twin Supper Service completed the previous evening.
 limits: Firsthand Stockton field observations and working hypotheses; distinguishes direct sightings from indirect bowl-level clues without inferring hunger, ownership, or health status or disclosing exact locations.
 tags: community-cat, conscious-community, field-journal, stewardship, article
 updates:
-  - December 23, 2026 | Making Wet Food Fair — Weekly leaf blowing prompted an early check around 2 PM; all dry food was gone, and no cat was seen. Dry food replenished in the evening; Whisper sighted and one wet-food cup provided. Chompers not sighted at that check. Twin Supper Service remains pending; two portions do not guarantee fair access.
+  - December 24, 2026 | Christmas Eve Cat Patrol — All previous dry food was gone and water usage appeared typical. Fresh dry food and water replenished. Neither cat sighted during the check.
+  - December 23, 2026 | Twin Supper Service — All dry food gone at the 2 PM check; bowls retrieved before weekly leaf blowing. Whisper sighted first in the evening and one wet portion offered; Chompers appeared later and a second portion was offered. Twin Supper Service completed, though equal consumption was not verified.
   - December 22, 2026 | Hanging on a Whisker — Both cats seen eating dry food earlier in the day. At the evening check all previous dry food was gone; dry food and water replenished. Neither cat sighted in the evening. No wet food offered; Twin Supper Service remains pending.
   - December 21, 2026 | Chompers and Whisper named and first seen together, fairly close, without apparent conflict. Wet food gone; dry essentially untouched; water loss typical. Water refreshed, no additional wet food offered. Who usually eats the dry food remains unknown; bowl relocation may be a factor.
-  - December 20, 2026 | All previous wet and dry food gone; water loss typical. Food moved to a sheltered spot because of rain. No cats initially seen, but both were sighted separately on later passes.
 onward:
   - Read The Community Cat | /community-cat
   - View Community Cats in Reality Workspace | /workspace.html#focus/community-cats
@@ -79,6 +79,10 @@ This log separates direct sightings from indirect bowl-level clues and working h
 - **Dec 23, 2026 (afternoon and evening) — Making Wet Food Fair:** The sound of the weekly leaf blower prompted an unscheduled check around 2 PM. I retrieved the bowls before the crew could disturb the feeding station. All of the previous dry food was gone, but no cat was seen, so the individual consumers and time of consumption remain unknown. On the evening patrol, I brought two wet-food cups and refilled the dry-food bowl. Whisper, the white-and-gray cat, was sighted and quickly disappeared into hiding. One wet-food cup was opened and left available; I withdrew to give him space. Actual wet-food consumption was not observed. Chompers was not sighted on that check, and the second cup was held in reserve.
 
   The difference between the two cats is becoming clearer. Chompers is comfortable approaching people, rubbing against a leg, and beginning to eat as soon as wet food is placed down. Whisper does not merely keep his distance; when approached, he consistently disappears from view and hides. This creates a new practical dilemma: **How do we make wet food fair?** Even two separate cups may not ensure that each cat receives one portion. A bolder cat could switch between cups or discourage the other from approaching; that is a possibility, not an observed incident. Offering portions at separate locations or times, while allowing Whisper room to approach, may be worth exploring. Twin Supper Service remains pending as of this check. The work discovers the work.
+
+- **Dec 23, 2026 (later evening) — Twin Supper Service completed:** Chompers appeared after the first wet-food cup had been offered to Whisper. A second cup was opened for Chompers. The second portion was partly uneaten at cleanup. Both cats received an opportunity for a wet-food portion; equal consumption was not established. The contrast in their personalities is becoming familiar: Chompers campaigns for contact; Whisper does reconnaissance from the shadows.
+
+- **Dec 24, 2026 (evening) — Christmas Eve Cat Patrol:** All the previous dry food was gone. Apparent water usage was typical, with no exact volume recorded. The dry food and water were replenished. Neither Chompers nor Whisper was sighted during the check. The dry-food bowl has been consistently emptied again in recent days, but individual consumption and whether either cat has sufficient food elsewhere remain unconfirmed.
 
 ## Practical notes and routine
 
