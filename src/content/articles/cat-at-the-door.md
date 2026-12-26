@@ -92,7 +92,7 @@ This log separates direct sightings from indirect bowl-level clues and working h
 
 ## Paw Prints and Parables — A Christmas Reflection
 
-On this rainy Christmas evening, Chompers turned dinner into a parable. The little gray theologian appeared in the fog, waited for his food, and ate his Christmas supper. And he left a parable in his wake.
+On this rainy Christmas evening, Chompers turned dinner into a parable. The little gray theologian appeared in the fog, waited for his food, and ate his Christmas supper. And he left a parable in his wake. Later that Christmas night, a nearly full moon peeked through the clouds over Stockton. The astronomical full moon had occurred two evenings earlier, on December 23 at 5:28 PM Pacific time ([U.S. Naval Observatory lunar phases](https://aa.usno.navy.mil/calculated/moon/phases?date=2026-12-01&format=t&nump=5&submit=Get+Data)).
 
 In the story of the final judgment (Matthew 25:31–46), Jesus identifies himself with the least of these: the hungry, the thirsty, and those in need. We might read this as a way to earn our way into heaven through our actions. But perhaps we have the relationship backwards. From the Crossover perspective, connection to reality is heaven; care is a symptom of that connection. We do not care in order to earn paradise. When we become present to reality, care follows.
 
