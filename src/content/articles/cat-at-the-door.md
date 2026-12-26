@@ -6,17 +6,17 @@ title: The Cat at the Door
 lead: An evolving encounter
 date: 2026-12-17
 dateDisplay: December 17, 2026
-updated: December 24, 2026
+updated: December 25, 2026
 location: Stockton, California
 kind: Crossover article
-summary: Dec 24 · All dry food gone; water usage typical; dry food and water replenished. Neither cat sighted. Twin Supper Service completed the previous evening.
+summary: Dec 25 · A rainy Christmas patrol; soaked kibble replaced and water refreshed. Chompers appeared and enjoyed the last wet-food cup.
 limits: Firsthand Stockton field observations and working hypotheses; distinguishes direct sightings from indirect bowl-level clues without inferring hunger, ownership, or health status or disclosing exact locations.
 tags: community-cat, conscious-community, field-journal, stewardship, article
 updates:
+  - December 25, 2026 | A Chompers Christmas — Rain-soaked kibble discarded; fresh dry food and water replenished. Chompers appeared and ate eagerly after the last wet-food cup was offered. Whisper not sighted during the evening check.
   - December 24, 2026 | Christmas Eve Cat Patrol — All previous dry food was gone and water usage appeared typical. Fresh dry food and water replenished. Neither cat sighted during the check.
   - December 23, 2026 | Twin Supper Service — All dry food gone at the 2 PM check; bowls retrieved before weekly leaf blowing. Whisper sighted first in the evening and one wet portion offered; Chompers appeared later and a second portion was offered. Twin Supper Service completed, though equal consumption was not verified.
   - December 22, 2026 | Hanging on a Whisker — Both cats seen eating dry food earlier in the day. At the evening check all previous dry food was gone; dry food and water replenished. Neither cat sighted in the evening. No wet food offered; Twin Supper Service remains pending.
-  - December 21, 2026 | Chompers and Whisper named and first seen together, fairly close, without apparent conflict. Wet food gone; dry essentially untouched; water loss typical. Water refreshed, no additional wet food offered. Who usually eats the dry food remains unknown; bowl relocation may be a factor.
 onward:
   - Read The Community Cat | /community-cat
   - View Community Cats in Reality Workspace | /workspace.html#focus/community-cats
@@ -83,6 +83,8 @@ This log separates direct sightings from indirect bowl-level clues and working h
 - **Dec 23, 2026 (later evening) — Twin Supper Service completed:** Chompers appeared after the first wet-food cup had been offered to Whisper. A second cup was opened for Chompers. The second portion was partly uneaten at cleanup. Both cats received an opportunity for a wet-food portion; equal consumption was not established. The contrast in their personalities is becoming familiar: Chompers campaigns for contact; Whisper does reconnaissance from the shadows.
 
 - **Dec 24, 2026 (evening) — Christmas Eve Cat Patrol:** All the previous dry food was gone. Apparent water usage was typical, with no exact volume recorded. The dry food and water were replenished. Neither Chompers nor Whisper was sighted during the check. The dry-food bowl has been consistently emptied again in recent days, but individual consumption and whether either cat has sufficient food elsewhere remain unconfirmed.
+
+- **Dec 25, 2026 (evening) — A Chompers Christmas:** Rain unexpectedly soaked the dry food at the feeding station. The soggy kibble was discarded, fresh Meow Mix Original Choice dry food was provided, and the water was refreshed. Chompers appeared during the patrol and waited close by as the food was replenished. The last cup of Meow Mix Seafood Favorites wet food was opened for him, and he was directly observed eating eagerly. Whisper was not sighted during this check. The rain may have made the earlier kibble unappealing, but whether that explains any earlier feeding behavior remains unconfirmed. Tonight's encounter also raises a practical question: how can we keep the food dry during rain, and where do the cats find shelter on cold, wet nights? Chompers had fresh food and water for Christmas; his nighttime shelter remains unknown.
 
 ## Practical notes and routine
 
