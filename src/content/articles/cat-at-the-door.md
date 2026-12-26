@@ -44,6 +44,8 @@ What began as a bowl of water is becoming an evolving encounter with the world i
 
 When we connect to the reality of our community cats, then our lives are enriched.
 
+Not because it’s sentimental, but because attention becomes relationship—and relationship changes what you notice, and what you’re willing to do.
+
 This is one possibility of post-scarcity: time and capacity to become present in reality, discover the needs of other living beings, and care for them. For the broader municipal and community context in Stockton and San Joaquin County, see [The Community Cat](/community-cat).
 
 **The work discovers the work.**
