@@ -98,6 +98,8 @@ In the story of the final judgment (Matthew 25:31–46), Jesus identifies himsel
 
 The rich man who asks Jesus about eternal life (Matthew 19:16–22) walks away rather than relinquish his possessions and follow him. He cannot yet see what he is being offered. He mistakes his wealth for paradise, when paradise, in this reading, is the connection to reality itself. Letting go of what separates us from reality is not the price of admission; it is the beginning of that connection.
 
+Scrooge discovers the same thing on Christmas morning. In buying dinner for the Cratchits and reconnecting with the world around him, he discovers a joy that all his years of accumulating wealth could not give him. In the Crossover reading, this is not a moral choice made to earn a reward. It is the joy of connection to reality, of which care is the natural expression. This is what we mean by **religion to reality**.
+
 Imagine being there and having the opportunity to follow Jesus. The invitation need not belong only to the past. Tonight, there was a cat at the door. There was rain, a bowl of ruined food, and a living being whose needs we could respond to. The care was not a transaction for a future reward. The encounter itself enriched our lives.
 
 Paw prints and parables. The little gray theologian reminds us that connection happens here, in the reality of our own community.
