@@ -42,6 +42,8 @@ The next step is to get to know the individual cats: their markings, ear tips, c
 
 What began as a bowl of water is becoming an evolving encounter with the world in which I live.
 
+When we connect to the reality of our community cats, then our lives are enriched.
+
 This is one possibility of post-scarcity: time and capacity to become present in reality, discover the needs of other living beings, and care for them. For the broader municipal and community context in Stockton and San Joaquin County, see [The Community Cat](/community-cat).
 
 **The work discovers the work.**
