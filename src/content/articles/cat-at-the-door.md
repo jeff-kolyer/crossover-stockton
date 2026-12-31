@@ -6,17 +6,17 @@ title: The Cat at the Door
 lead: An evolving encounter
 date: 2026-12-17
 dateDisplay: December 17, 2026
-updated: December 29, 2026
+updated: December 30, 2026
 location: Stockton, California
 kind: Crossover article
-summary: Dec 29 · The Rain Continues — Wind and rain, a possible Whisper sighting, and questions about neighborhood shelter.
+summary: Dec 30 · A Rainy Reset — Both Chompers and Whisper reappear on a cold, rainy night; fresh dry food and water are replenished.
 limits: Firsthand Stockton field observations and working hypotheses; distinguishes direct sightings from indirect bowl-level clues without inferring hunger, ownership, or health status or disclosing exact locations.
 tags: community-cat, conscious-community, field-journal, stewardship, article
 updates:
+  - December 30, 2026 | A Rainy Reset — A rainy sighting of Whisper prompted a full reset: clean bowl, fresh dry food and fresh water. Both cats appeared later, with Whisper disappearing and Chompers campaigning for contact.
   - December 29, 2026 | The Rain Continues — A rainy, windy patrol yielded a possible Whisper sighting outside an apartment and signs of possible neighborhood shelters. Living arrangements remain unknown.
   - December 28, 2026 | Another Rain-Out — The dry-food bowl was essentially empty when retrieved. Another downpour left no suitable dry feeding location; the bowl was brought in and cleaned. Neither cat was sighted. The food appears to have been consumed before the rain, though this was not directly observed.
   - December 27, 2026 | After the Storm — The Full Reset — The weary wanderers remain unseen. Neither cat was sighted during today’s patrols, including an early-afternoon check. All previous dry food was gone. Debris left by the deluge was cleared, the feeding bowl cleaned, the water fully replaced, and fresh dry food left. A later check is planned to see how much has been nibbled.
-  - December 26, 2026 | The Deluge — The dry-food bowl appeared empty, with no scattered kibble nearby, suggesting the food may have been eaten before the deluge. Cold, driving rain prevented replenishment. An earlier patrol tomorrow, with a hope and a prayer for drier conditions. God save our weary wanderers.
 onward:
   - Read The Community Cat | /community-cat
   - View Community Cats in Reality Workspace | /workspace.html#focus/community-cats
@@ -97,6 +97,8 @@ This log separates direct sightings from indirect bowl-level clues and working h
 - **Dec 28, 2026 (evening) — Another Rain-Out:** The dry-food bowl was essentially empty when retrieved, continuing the pattern of consistent food disappearance. Another downpour left no suitable dry feeding location, so the bowl was brought in and cleaned. Neither Chompers nor Whisper was sighted. Where they shelter during these storms remains a mystery. The encouraging evidence is that the food appears to have been consumed before the rain disrupted operations, although consumption was not directly observed. The Cat Beat continues.
 
 - **Dec 29, 2026 (evening) — The Rain Continues:** On a rainy and windy evening, we ventured out on a reconnaissance patrol to check on our weary wanderers. The water bowl was full, likely from the rain. A cat that could have been Whisper was sighted in an exterior balcony-like area outside an apartment, raising questions about whether Whisper has a home. Neither the cat’s identity nor ownership was confirmed. Boxes near other apartments appeared intentionally placed and may be shelters. Chompers was not sighted. Our purpose remains simple: to be aware of these little rascals and have help available should they need it. Their living arrangements remain unknown.
+
+- **Dec 30, 2026 (evening) — A Rainy Reset:** The rain continued on a cold evening, but this time there was a rainy sighting: Whisper appeared. That prompted a return to the feeding station with fresh dry food. The bowl was cleaned and the water fully replenished — a proper rainy reset. On returning from an excursion, both cats made an appearance. Whisper vanished from view in his usual fashion, while Chompers campaigned for contact at the door. Rather than chomping, he roamed around like a food critic looking for a better course; perhaps he was disappointed that there was no wet-food cup. No wet food was offered, and individual consumption was not confirmed. Both cats have made it through the recent storms and were displaying their familiar behaviors. They may have homes or other places to shelter, but their living arrangements and food sources remain unknown. Our aim is to make fresh food and water available in case they need it, not to assume they are starving. More wet-food cups are planned for the next shopping trip as an occasional treat. The matter is one of awareness.
 
 ## Paw Prints and Parables — A Christmas Reflection
 
