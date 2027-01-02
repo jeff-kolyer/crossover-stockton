@@ -17,7 +17,6 @@ updates:
   - December 31, 2026 | A Soggy New Year’s Eve — Last night’s dry-food serving was found apparently untouched and thoroughly waterlogged despite both cats being present when it was served. Water use appeared normal. The bowl was cleaned, and more food may be put out when the storms end. A glimpse of Whisper, but Chompers remained offstage.
   - December 30, 2026 | A Rainy Reset — A rainy sighting of Whisper prompted a full reset: clean bowl, fresh dry food and fresh water. Both cats appeared later, with Whisper disappearing and Chompers campaigning for contact.
   - December 29, 2026 | The Rain Continues — A rainy, windy patrol yielded a possible Whisper sighting outside an apartment and signs of possible neighborhood shelters. Living arrangements remain unknown.
-  - December 28, 2026 | Another Rain-Out — The dry-food bowl was essentially empty when retrieved. Another downpour left no suitable dry feeding location; the bowl was brought in and cleaned. Neither cat was sighted. The food appears to have been consumed before the rain, though this was not directly observed.
 onward:
   - Read The Community Cat | /community-cat
   - View Community Cats in Reality Workspace | /workspace.html#focus/community-cats
